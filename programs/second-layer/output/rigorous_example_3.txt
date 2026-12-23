@@ -1,0 +1,7 @@
+$ python3 rigorous_numbers.py 7/9 1/9 1/9 2/5 2/5 1/5 11 1
+model P=(7/9,1/9,1/9) q=(2/5,2/5,1/5)
+(a) entropy sandwich n=11: 1.0973467186 <= h <= 1.0973500229   (interval arithmetic, 32s)
+(b) det P = 4/9;  K = -log(q0 q1 q2 det P) in [4.2529495923987, 4.2529495923987]
+    S = chi1 + chi2 = K - 3h in [0.9608995237, 0.9609094366]
+    4h < K (h < S, so KY(h) < 2): False;   5h > K (=> h > S/2 >= chi1: high-entropy regime, KY(h) > 1): True
+    4h - K in [0.136437, 0.13645], so (d) does not apply

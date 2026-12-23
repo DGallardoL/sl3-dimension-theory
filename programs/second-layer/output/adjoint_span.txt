@@ -1,0 +1,10 @@
+$ python3 adjoint_span.py
+N=2, q not uniform                           p=[3, 1] q=[2, 5]: (Z) fails at d in [];  rank Ad = 9 of 9  -> DENSE (proved)  [0.0s]
+N=3, q not uniform                           p=[3, 1, 2] q=[2, 2, 5]: (Z) fails at d in [];  rank Ad = 64 of 64  -> DENSE (proved)  [0.0s]
+N=3, Example 2                               p=[6, 1, 1] q=[17, 17, 6]: (Z) fails at d in [];  rank Ad = 64 of 64  -> DENSE (proved)  [0.0s]
+N=4, (Z) holds                               p=[5, 1, 2, 1] q=[2, 3, 7, 5]: (Z) fails at d in [];  rank Ad = 225 of 225  -> DENSE (proved)  [0.2s]
+N=4, (Z) holds, det P<0                      p=[1, 5, 2, 4] q=[2, 3, 7, 5]: (Z) fails at d in [];  rank Ad = 225 of 225  -> DENSE (proved)  [0.1s]
+N=4, (Z) fails only at d=2 (q0q2=q1q3)       p=[5, 1, 2, 1] q=[1, 2, 6, 3]: (Z) fails at d in [2];  rank Ad = 225 of 225  -> DENSE (proved)  [0.1s]
+N=4, (Z) fails only at d=2, generic p        p=[7, 2, 3, 11] q=[1, 2, 6, 3]: (Z) fails at d in [2];  rank Ad = 225 of 225  -> DENSE (proved)  [0.1s]
+N=4, (Z) fails at d=1 (q0=q2,q1=q3)          p=[5, 1, 2, 1] q=[2, 3, 2, 3]: (Z) fails at d in [1];  rank Ad = 47 of 225  -> not full  [0.2s]
+N=5, q not uniform                           p=[5, 1, 2, 1, 3] q=[2, 3, 3, 3, 3]: (Z) fails at d in [];  rank Ad = 576 of 576  -> DENSE (proved)  [1.7s]

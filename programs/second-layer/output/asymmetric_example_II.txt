@@ -1,0 +1,19 @@
+$ python3 asymmetric_examples.py II
+===== Example II =====
+P = [[7/10, 3/20, 3/20], [1/8, 29/40, 3/20], [3/20, 1/10, 3/4]]
+E = [[43/100, 21/50, 3/20], [7/50, 43/100, 43/100], [9/20, 3/25, 43/100]]
+(1) P > 0 and stochastic, e > 0; det P = 69/200 ~ 0.345000; pi = [43/136, 21/68, 3/8]
+(2) level-4 separation (exact separating-axis tests on 34 bbox-overlapping pairs of the 81 triangles): certified = True (0 failures, 0.0s)
+(3) torus element A = M_01: char. polynomial (integer form) 2000000000000000*t**3 - 327298000000000*t**2 + 12671488915125*t - 139757840964 is irreducible over Q,
+    discriminant > 0 and not a square (Galois group S_3), real roots with moduli in disjoint intervals ~ [0.020677872552678327, 0.029882918190046966, 0.11308820925727471]
+    mover M_0: min proj. distance of images of eigenlines to eigenlines = 0.17875, of eigenplanes to eigenplanes = 0.21625
+    mover M_1: min proj. distance of images of eigenlines to eigenlines = 0.3303, of eigenplanes to eigenplanes = 0.21445
+    mover M_2: min proj. distance of images of eigenlines to eigenlines = 0.19186, of eigenplanes to eigenplanes = 0.33276
+    => the Zariski closure of <N(M_0),N(M_1),N(M_2)> is SL_3(R) (mover M_0).
+(4) 1.09310923608 <= h <= 1.09311232294;  K = 4.73407227386;  S = chi_1+chi_2 in [1.454735305, 1.454744566];  h <= S with margin 0.36162
+    rigorous: dim mu = KY(h) >= 2h/S >= 1.5028195  (> 1, so h > chi_1 is certified)
+    Birkhoff (k=8, stationary weights): chi_1 >= 0.5218916
+    rigorous: dim mu = 1 + (h-chi_1)/(S-chi_1) <= 1.6123434  (decreasing in chi_1 since h < S)
+(5) Monte Carlo (1e6 steps): lambda = [-1.09292 -1.72096 -1.91999], chi_1 = 0.6280, chi_2 = 0.8271; checks lambda_1 + h = +0.0002, sum lambda + K = +0.0002
+    KY(h) ~ 1.5623  (high-entropy regime)
+

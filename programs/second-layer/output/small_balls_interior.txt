@@ -1,0 +1,10 @@
+$ python3 small_balls.py interior 500
+interior: h=0.4094 chi1=0.2530 chi2=0.2563 KY(h)=1.6103  predicted dim=1.6103, H(Y_0|b_0)=0.0000
+  n= 6 D=  4.866                          G=0.114 +- 0.018  A(n)=0.0740 +- 0.0087 nats  capped=0.00 empty=0.000  14s
+  n= 9 D=  9.007 slope 1.380 +- 0.028     G=0.662 +- 0.056  A(n)=0.0418 +- 0.0064 nats  capped=0.00 empty=0.000  14s
+  n=12 D= 13.219 slope 1.404 +- 0.027     G=0.966 +- 0.075  A(n)=0.0279 +- 0.0052 nats  capped=0.00 empty=0.000  15s
+  n=15 D= 17.715 slope 1.499 +- 0.027     G=1.093 +- 0.079  A(n)=0.0209 +- 0.0045 nats  capped=0.01 empty=0.000  16s
+  n=18 D= 22.412 slope 1.566 +- 0.026     G=1.424 +- 0.095  A(n)=0.0173 +- 0.0041 nats  capped=0.17 empty=0.000  18s
+  n=21 D= 27.098 slope 1.562 +- 0.027     G=1.454 +- 0.102  A(n)=0.0134 +- 0.0036 nats  capped=0.28 empty=0.000  22s
+  n=24 D= 31.744 slope 1.549 +- 0.027     G=1.663 +- 0.119  A(n)=0.0097 +- 0.0030 nats  capped=0.41 empty=0.000  27s
+  slope of D from n=9 to n=24: 1.5158 +- 0.0177 (predicted 1.6103); slope of G: 0.0667

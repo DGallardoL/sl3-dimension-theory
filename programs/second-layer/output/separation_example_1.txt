@@ -1,0 +1,2 @@
+$ python3 separation_exact.py 7/10 3/20 3/20 2/5 2/5 1/5 5
+params P=(7/10,3/20,3/20) q=('2/5', '2/5', '1/5') level k=5: SSC certified=True  (exact SAT tests on 79 bbox-overlapping pairs, 0 failures, 0.0s)

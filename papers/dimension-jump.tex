@@ -1,0 +1,1267 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The dimension jump for limit sets of Anosov representations in SL\_n(R)},pdfauthor={Damian Gallardo Loya, Eduardo Medina}}
+
+% ---------------------------------------------------------------- theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\allowdisplaybreaks
+
+% ---------------------------------------------------------------- macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hb}{\mathbb{H}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Lb}{\mathbb{L}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\dH}{\dim_{\mathrm H}}
+\newcommand{\dB}{\dim_{\mathrm B}}
+\newcommand{\udB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\bG}{\partial\Gamma}
+\newcommand{\bbG}{\partial^2\Gamma}
+\newcommand{\tO}{\widetilde{\Omega}}
+\newcommand{\tm}{\widetilde{m}}
+\newcommand{\hg}{\hat{g}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\sA}{s_{\mathrm A}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\vf}{\varphi}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+
+\title[The dimension jump]{The dimension jump for limit sets of Anosov\\ representations in $\SL_n(\R)$}
+\author{Damian Gallardo Loya}
+\author{Eduardo Medina}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 22E40, 37C45; Secondary 28A80, 37D35, 37D40}
+\keywords{Anosov representations, limit sets, Hausdorff dimension, affinity exponent, Ledrappier--Young formula, radial projections}
+
+\begin{abstract}
+Let $\rho_0$ be a faithful convex cocompact representation of a group $\Gamma$ into $\SL_2(\R)$, with critical exponent
+$\delta$, and let $\rho_1=\rho_0\oplus1$ be the corresponding representation into $\SL_n(\R)$, $n\ge3$. The limit set of
+$\rho_1$ lies in a projective line and has dimension $\delta$. Li, Pan and Xu discovered that, for $n=3$ and closed surface
+groups, the limit set of every irreducible representation near $\rho_1$ has dimension close to $3/2$, and not to $1$. We
+determine the dimension of the limit sets of all representations near $\rho_1$, for all $n$ and all $\rho_0$. Up to a small
+error it is $\delta$, $\min\{2\delta,\delta+\frac12\}$ or $2\delta$, according to whether the limit set spans a projective
+line, a projective plane, or a larger subspace. These values are exact for all representations with the same eigenvalue
+moduli as $\rho_1$. In $\SL_3(\R)$ we prove that the dimension of the limit set equals the affinity exponent $\sA$, and is
+attained by a Patterson--Sullivan measure, whenever the limit set is not contained in a line and $\sA\ge3/2$. This covers
+all reducible Anosov representations of closed surface groups that preserve no projective line. For these we express $\sA$
+through the pressure of a harmonic $1$-form on a hyperbolic surface, and give explicit bounds. The results answer several questions of Li, Pan and Xu and a question of Bobb and Farre. The proofs combine
+the Ledrappier--Young formula for Gibbs measures with the radial projection theorems of Orponen--Shmerkin--Wang and Ren.
+Random walks are not used.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%==========================================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The dimension jump}
+Let $\Gamma$ be a finitely generated group and let $\rho_0\colon\Gamma\to\SL_2(\R)$ be a faithful, discrete, convex cocompact
+and non-elementary representation. The limit set of $\rho_0(\Gamma)$ in $\Pb(\R^2)$ has Hausdorff dimension
+$\delta=\delta(\rho_0)\in(0,1]$, the critical exponent of $\rho_0(\Gamma)$, and $\delta=1$ exactly when $\rho_0(\Gamma)$ is
+cocompact. For $n\ge3$ let
+\[\rho_1:=\rho_0\oplus1_{n-2}\colon\Gamma\to\SL_n(\R).\]
+This representation is projective Anosov, and so is every representation $\rho$ close to it. Let $L(\rho)\subset\Pb(\R^n)$
+be the limit set of $\rho$, that is, the closure of the set of attracting fixed points of elements of $\rho(\Gamma)$. It is
+homeomorphic to the limit set of $\rho_0(\Gamma)$. The limit set of $\rho_1$ is contained in a projective line and has
+dimension $\delta$.
+
+When $\rho_0$ is deformed in $\SL_2(\mathbb C)$, the dimension of the limit set is a continuous, and even real analytic, function of the
+representation \cite{Bow79,Rue82,AR97}. Li, Pan and Xu \cite{LPX} discovered that this is false in $\SL_3(\R)$. They proved that if $\Gamma$ is a closed
+surface group and $\eps>0$, then $|\dH L(\rho)-\frac32|\le\eps$ for every \emph{irreducible} $\rho\colon\Gamma\to\SL_3(\R)$
+that is sufficiently close to $\rho_1$, whereas $\dH L(\rho_1)=1$. They asked whether the same is true for reducible representations
+that preserve no projective line, and they proposed to study the phenomenon in $\SL_n(\R)$.
+
+Our first theorem determines the size of the jump in all cases. For $\delta\in(0,1]$ and $r\ge0$ put
+\begin{equation}\label{eq:Dr}
+D_0(\delta)=\delta,\qquad D_1(\delta)=\min\{2\delta,\ \delta+\tfrac12\},\qquad D_r(\delta)=2\delta\quad(r\ge2).
+\end{equation}
+The \emph{projective span} of a set $A\subset\Pb(\R^n)$ is the smallest projective subspace that contains $A$. We write
+$\udB$ for the upper box dimension.
+
+\begin{theorem}\label{thm:jump}
+Let $n\ge3$ and $\rho_1=\rho_0\oplus1_{n-2}$. For every $\eps>0$ there is a neighbourhood $\cO$ of $\rho_1$ in
+$\Hom(\Gamma,\SL_n(\R))$ with the following property. Every $\rho\in\cO$ is projective Anosov, the projective span of
+$L(\rho)$ has dimension $r+1$ for some $0\le r\le n-2$, and
+\[|\dH L(\rho)-D_r(\delta)|\le\eps,\qquad|\udB L(\rho)-D_r(\delta)|\le\eps .\]
+If $\Gamma$ is torsion-free, then every $r\in\{0,\dots,n-2\}$ occurs in every neighbourhood of $\rho_1$.
+\end{theorem}
+
+For closed surface groups $\delta=1$, and the three values are $1$, $\frac32$ and $2$. Thus the limit set of $\rho$ is a
+topological circle of dimension close to $1$, $\frac32$ or $2$, according to whether it spans a line, a plane, or more.
+Let $\Gamma$ be torsion-free. Since $D_1(\delta)>\delta$ for every $\delta\in(0,1]$, the function $\rho\mapsto\dH L(\rho)$ is discontinuous at
+$\rho_1$ for every $n\ge3$. The set of its limit values at $\rho_1$ is $\{\delta,D_1(\delta)\}$ for $n=3$ and
+$\{\delta,D_1(\delta),2\delta\}$ for $n\ge4$; the last two values coincide when $\delta\le\frac12$.
+
+The origin of the numbers $D_r(\delta)$ is easy to explain. The limit set of a representation near $\rho_1$ is covered by about
+$e^{\delta t}$ pieces, each contained in an ellipsoid with one axis of length about $e^{-t}$ and $r$ axes of length about
+$e^{-t/2}$. The best covering of these ellipsoids by balls of equal size gives the upper bound $D_r(\delta)$. Up to a small error it is the affinity
+exponent of the restriction of $\rho$ to the span of its limit set (Proposition~\ref{prop:pinched}). The content of Theorem~\ref{thm:jump} is the lower bound.
+
+\subsection{Representations with the same eigenvalues}
+For a class of representations the values $D_r(\delta)$ are exact. Let $\ell(\gamma)$ be the translation length of
+$\rho_0(\gamma)$ on the hyperbolic plane.
+
+\begin{theorem}\label{thm:iso}
+Let $\rho\colon\Gamma\to\GL_n(\R)$ be a representation such that, for every $\gamma\in\Gamma$, the eigenvalues of
+$\rho(\gamma)$ have moduli $e^{\ell(\gamma)/2},1,\dots,1,e^{-\ell(\gamma)/2}$. Then $\rho$ is projective Anosov, and
+\[\dH L(\rho)=\dB L(\rho)=D_r(\delta),\]
+where $r+1$ is the dimension of the projective span of $L(\rho)$.
+\end{theorem}
+
+For example, let $B\colon\Gamma\to\GL_{n-2}(\R)$ be a representation such that all eigenvalues of all matrices $B(\gamma)$ have
+modulus one, and let
+\begin{equation}\label{eq:blocks}
+\rho(\gamma)=\begin{pmatrix}\rho_0(\gamma)&0\\ c(\gamma)&B(\gamma)\end{pmatrix},
+\end{equation}
+where $c$ is any map that makes $\rho$ a homomorphism. Then the theorem applies. For $B=1$ and a closed surface group,
+the representations \eqref{eq:blocks} all have the same character, but their limit sets have dimension $1$, $\frac32$ or $2$, depending
+on the rank of the classes of the rows of $c$ in $H^1(\Gamma,(\R^2)^*)$ (see Lemma~\ref{lem:span}). Hence the dimension of the limit set
+is not determined by the eigenvalues. The representations that we construct for the last assertion of Theorem~\ref{thm:jump} are also of the form
+\eqref{eq:blocks}. So the exact value $D_r(\delta)$ occurs in every neighbourhood of $\rho_1$.
+
+\subsection{The affinity exponent in \texorpdfstring{$\SL_3(\R)$}{SL3(R)}}
+For $g\in\GL_N(\R)$ let $\sigma_1(g)\ge\dots\ge\sigma_N(g)$ be the singular values, and for $s\ge0$ let
+\begin{equation}\label{eq:phis}
+\vf_s(g):=\Bigl(\prod_{i=2}^{p}\frac{\sigma_i(g)}{\sigma_1(g)}\Bigr)\Bigl(\frac{\sigma_{p+1}(g)}{\sigma_1(g)}\Bigr)^{s-p+1},\qquad
+p=\min\{\max\{\lceil s\rceil,1\},N-1\}.
+\end{equation}
+The \emph{affinity exponent} of a projective Anosov representation $\rho\colon\Gamma\to\GL_N(\R)$ is
+\[\sA(\rho):=\inf\Bigl\{s\ge0:\ \sum_{\gamma\in\Gamma}\vf_s(\rho(\gamma))<\infty\Bigr\}.\]
+It is the analogue of Falconer's affinity dimension \cite{Fal88}. Pozzetti, Sambarino and Wienhard \cite[Theorem~B]{PSW23}
+proved that $\dH L(\rho)\le\sA(\rho)$. In $\SL_3(\R)$ equality holds if $\rho$ is irreducible \cite[Theorem~1.2]{LPX}, but not in general: for $\rho=\rho_1$ and
+$n=3$ one has $\dH L(\rho_1)=\delta<D_1(\delta)=\sA(\rho_1)$.
+
+\begin{theorem}\label{thm:SL3}
+Let $\Gamma$ be a hyperbolic group and let $\rho\colon\Gamma\to\SL_3(\R)$ be a projective Anosov representation whose limit set is not
+contained in a projective line. If $s:=\sA(\rho)\ge\frac32$, then
+\[\dH L(\rho)=\dB L(\rho)=\sA(\rho),\]
+and the Patterson--Sullivan measure on $L(\rho)$ for the linear form
+$\psi_s(z)=(z_1-z_2)+(s-1)(z_1-z_3)$ is exact dimensional of dimension $\sA(\rho)$.
+\end{theorem}
+
+The Patterson--Sullivan measure is defined in Section~\ref{sec:SL3}. We prove the same conclusion under a weaker
+condition, which involves the Lyapunov exponents of this measure (Theorem~\ref{thm:crit}). Near $\rho_1$ this gives the following
+exact version of Theorem~\ref{thm:jump}.
+
+\begin{corollary}\label{cor:exact}
+In Theorem~\ref{thm:jump} suppose that $\delta>\frac12$. Then the neighbourhood $\cO$ can be chosen so that, in addition, for every
+$\rho\in\cO$ whose limit set spans a projective plane $\Pb(W)$,
+\[\dH L(\rho)=\dB L(\rho)=\sA(\rho|_W).\]
+\end{corollary}
+
+\subsection{Reducible representations of closed surface groups}
+Reducible Anosov representations of closed surface groups in $\SL_3(\R)$ were classified by Barbot \cite[Theorem~1.1 and Proposition~4.7]{Bar10}. Up to duality they
+are block triangular, with a Fuchsian block twisted by a character that satisfies an explicit bound (see Remark~\ref{rem:open}). If such a representation preserves a
+projective line, then its limit set is this line. If it preserves a point and no line, then its limit set is a non-Lipschitz
+circle \cite[Theorem~4.4]{Bar10}, \cite{Bar01}. The next theorem computes its dimension. For a closed $1$-form $\omega$ on a closed hyperbolic
+surface $S$ let $P(\omega)$ be the pressure of the function $v\mapsto\omega(v)$ on $T^1S$ for the geodesic flow, and let
+$\|\omega\|^2=\int_S\omega\wedge*\omega=\int_S|\omega|^2$, where $|\omega|$ is the pointwise norm.
+
+\begin{theorem}\label{thm:red}
+Let $\Gamma$ be the fundamental group of a closed orientable surface of genus $g\ge2$, and let
+$\rho\colon\Gamma\to\SL_3(\R)$ be a reducible projective Anosov representation.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item (Barbot \cite{Bar10}) There are a homomorphism $t\colon\Gamma\to(0,\infty)$ and a hyperbolic surface $S$ with $\pi_1(S)=\Gamma$ such that the
+eigenvalues of $\rho(\gamma)$ have moduli $t(\gamma)^{-1/2}e^{\ell(\gamma)/2}$, $t(\gamma)$ and
+$t(\gamma)^{-1/2}e^{-\ell(\gamma)/2}$, where $\ell(\gamma)$ is the length of the closed geodesic of $S$ in the class of $\gamma$.
+\item Let $\omega$ be a closed $1$-form on $S$ with $\int_\gamma\omega=\log t(\gamma)$ for all $\gamma$. Then
+\begin{equation}\label{eq:sAred}
+\sA(\rho)=\tfrac12+P\bigl(\tfrac32\,\omega\bigr)\in\bigl[\tfrac32,2\bigr),
+\end{equation}
+and $\sA(\rho)=\frac32$ if and only if $t\equiv1$.
+\item If $\rho$ preserves no projective line, then $\dH L(\rho)=\dB L(\rho)=\sA(\rho)$. If $\rho$ preserves a projective line, then
+$L(\rho)$ is this line and $\dH L(\rho)=1<\sA(\rho)$.
+\item Suppose that $\omega$ is harmonic. Then
+\begin{equation}\label{eq:bounds}
+1+\sqrt{\frac14+\frac{9\,\|\omega\|^2}{4\Area(S)}}\ \le\ \sA(\rho)\ \le\ 1+\sqrt{\frac14+\frac94\max_S|\omega|^2},\qquad\Area(S)=4\pi(g-1),
+\end{equation}
+and both inequalities are strict if $\omega\ne0$. For fixed $S$, as $\omega\to0$,
+\begin{equation}\label{eq:second}
+\sA(\rho)=\frac32+\frac94\,\frac{\|\omega\|^2}{\Area(S)}+O(\|\omega\|^4).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, if $\rho$ preserves no projective line, then $\dH L(\rho)$ depends only on the moduli of the eigenvalues of
+$\rho$, and not on the (non-zero) extension class. In the proof of (4) we
+show that $\sA(\rho)=1+\sqrt{\frac14-\lambda}$, where, for harmonic $\omega$, $\lambda\le0$ is the principal eigenvalue (the eigenvalue with a positive eigenfunction) of the operator $-\Delta-3\langle\omega,d\,\cdot\,\rangle-\frac94|\omega|^2$ on $S$, with $\Delta=\operatorname{div}\operatorname{grad}$. For small
+semisimple deformations of $\rho_1$, an equation equivalent to \eqref{eq:sAred} and the positivity of the second derivative of $\sA$ are contained in
+\cite[Remark~5.6]{YZ26}. By (2) and (3), $\dH L(\rho)\ge\frac32$ for every reducible Anosov representation $\rho$ that preserves no projective line. In contrast, Yao
+and Zhang \cite[Corollary~1.7]{YZ26} found irreducible representations with $\dH L(\rho)<\frac32$ arbitrarily close to $\rho_1$.
+
+\subsection{Questions of Li, Pan and Xu}
+At the end of the introduction of \cite{LPX} five questions are asked. We state them in our words and list what is known now. The answers to (Q2) and (Q5) are partial. The details are in Section~\ref{sec:answers}.
+\begin{enumerate}[label=(Q\arabic*)]
+\item Let $\Gamma$ be a closed surface group. Is $\dH L(\rho)$ close to $\frac32$ for reducible $\rho$ near $\rho_1$ in $\SL_3(\R)$ that preserve no projective line? --- Yes, by
+Theorem~\ref{thm:jump} with $n=3$ and $r=1$. More precisely, $\dH L(\rho)$ is given by Theorem~\ref{thm:red}.
+\item For which Anosov representations into $\SL_n(\R)$ is $\dH L(\rho)<\sA(\rho)$? --- For closed surface groups and $n=3$, precisely
+for those that preserve a projective line. (Here the irreducible case is \cite[Theorem~1.2]{LPX}.) For closed surface groups and representations near
+$\rho_1$ in $\SL_n(\R)$, $n\ge4$, the difference $\sA(\rho)-\dH L(\rho)$ is at least $\frac12-\eps$ if $L(\rho)$ is contained in a projective plane, and at most
+$\eps$ otherwise.
+\item Is $\sA$ real analytic on the space of Anosov representations into $\SL_3(\R)$? --- Yes for closed surface groups; this was proved by Yao and
+Zhang \cite[Remark~5.5]{YZ26}. We show that the answer is negative for free groups of finite rank at least two, and that analyticity can fail only where $\sA=1$ (Proposition~\ref{prop:analytic}).
+\item Is $\sA>1$ for irreducible Anosov representations in Barbot's component? --- Yes; this follows from a theorem of Yao
+\cite{Yao26}.
+\item Is there a Patterson--Sullivan measure of the same dimension as the limit set? --- Yes if $\sA(\rho)\ge\frac32$ and
+$L(\rho)$ is not contained in a line, and also for all representations in Corollary~\ref{cor:exact}.
+\end{enumerate}
+
+\subsection{Idea of the proof}
+Let $\rho$ be projective Anosov with limit maps $\xi\colon\bG\to\Pb(V)$ and $\xi^*\colon\bG\to\Pb(V^*)$, $\dim V=N$, and let $m$ be an equilibrium state of a
+H\"older function for the geodesic flow of a hyperbolic surface with fundamental group $\Gamma$. In the coordinates of Hopf, $m$ is
+equivalent to a product $\mu^-\otimes\mu^+\otimes dt$ with measures $\mu^\pm$ on $\bG$. We want to compute the dimension of
+$\xi_*\mu^+$, which is carried by $L(\rho)$.
+
+For $y\in\bG$, the flow expands the space $\Pb(V)\setminus\Pb(\ker\xi^*(y))$, and the strongest expansion takes place along the
+projective lines through the point $\xi(y)$. The Ledrappier--Young formula therefore says that the dimension of $\xi_*\mu^+$ is a
+sum $a+b$, where $a$ is the dimension of the conditional measures of $\xi_*\mu^+$ on the lines through $\xi(y)$, and $b$ is a transverse
+dimension, which corresponds to the projection $\pi_y\colon\Pb(V)\setminus\{\xi(y)\}\to\Pb(V/\xi(y))$. Moreover the entropy of $m$ is a combination of $a$ and $b$ with Lyapunov
+exponents as coefficients (Proposition~\ref{prop:LY}). To make this precise we use the smooth flow constructed by Delarue,
+Monclair and Sanders \cite{DMS}, which allows us to quote the theorem of Ledrappier and Young \cite{LY2} for diffeomorphisms.
+
+It remains to bound $b$ from below. The map $\pi_y$ is the \emph{radial projection} with centre $\xi(y)$, and for
+$\mu^-$-almost every $y$ its centre is a typical point of the measure $\xi_*\mu^-$. Orponen, Shmerkin and Wang \cite{OSW24} (in the plane)
+and Ren \cite{Ren23} (in higher dimension) proved that the radial projections of a measure from almost all points of another measure have
+large dimension, unless the measures are concentrated on proper subspaces. For Gibbs measures the exceptional case is
+easily excluded (Lemma~\ref{lem:null}). This gives (Proposition~\ref{prop:proj})
+\[b\ge\min\{d^+,d^-,N-2\},\]
+where $d^\pm$ is the dimension of $\xi_*\mu^\pm$. With the measure of maximal entropy, for which $d^+=d^-$, Theorem~\ref{thm:jump} follows. For
+Theorem~\ref{thm:SL3} we also use the sharp planar estimate $b\ge\min\{1,d^++d^--1\}$ for $d^+>1$ from \cite{OSW24}.
+
+The combination of the Ledrappier--Young formula with a projection theorem for typical directions goes back to Ledrappier's work on graphs \cite{Led92}. For planar self-affine
+sets and measures it was used by Falconer and Kempton \cite{FK18}, Rapaport \cite{Rap18}, and Morris and Shmerkin \cite{MS19}, with theorems on linear projections and with the Furstenberg measure in the
+role of $\xi_*\mu^-$; see also \cite{LPZ26} for self-affine measures in $\R^d$. Here the projections are radial, and both measures live on the same limit set. The argument replaces
+the entropy growth techniques of \cite{BHR19,HR22,LPX} for stationary measures. Its input is one or two deep theorems of geometric measure theory in each dimension. The proofs of
+Theorems~\ref{thm:SL3} and~\ref{thm:red}, of Corollary~\ref{cor:exact}, and of Theorems~\ref{thm:jump} and~\ref{thm:iso} for closed surface groups or $r\le1$ use only published results. The preprint \cite{Ren23} is needed in addition only for Theorems~\ref{thm:jump} and~\ref{thm:iso} in the case $r\ge2$ and
+$\frac12<\delta\le1-\eta_1$, where $\eta_1>0$ is an absolute constant; see Remark~\ref{rem:Ren}.
+
+\subsection{Related work}
+The affinity exponent of Anosov representations was introduced in \cite{PSW23}. Ledrappier and Lessa \cite{LL25} proved a variational principle for the action of Zariski dense Anosov subgroups on partial flags, and used it to bound the Minkowski dimension of limit sets. The equality
+$\dH L(\rho)=\sA(\rho)$ is expected for irreducible representations under suitable assumptions. Besides \cite{LPX}, it is known in several situations with some
+conformality or with Lipschitz limit sets \cite{GMT23,PSW21,PSW23,Sta26,Yao26}. Yao \cite{Yao26} proved that $\dH L(\rho)<d-1$ for projective Anosov
+representations into $\mathrm{PGL}_d(\R)$, $d\geq 3$, and that $\dH L(\rho)=1$ characterizes Hitchin representations among the irreducible Anosov
+representations of closed surface groups in $\mathrm{PGL}_3(\R)$. Yao and Zhang \cite{YZ26} study the slice of irreducible deformations of $\rho_1$
+constructed by Bronstein and Davalo \cite{BD25}, and show that the values of $\dH L(\rho)$ near $\rho_1$ fill a neighbourhood of $\frac32$. Brum, Carvajales and
+Potrie \cite{BCP26} show that every Anosov representation of a surface group into $\SL_3(\R)$ outside the Hitchin component lies in the component of the
+character variety of a representation $\rho_1$. Bobb and Farre \cite{BF26} study representations of the form $\chi\rho\oplus1$, $\chi$ a character, with a cocycle, on the
+\emph{boundary} of the Anosov locus, and note a jump of the dimension there. For block triangular Anosov representations in general see Lahn \cite{Lah25}. In Section~\ref{ss:BF} we answer one of their questions: at these boundary points the dimension of the limit set is not lower semicontinuous. The discontinuity of the dimension of hyperbolic sets of diffeomorphisms goes back to \cite{BDV95}. The
+dimension formula for Weierstrass-type graphs \cite{RS21} is an analogue of the case $r=1$ of Theorem~\ref{thm:iso}.
+
+\subsection{Conventions}
+We write $A\asymp B$ if $C^{-1}B\le A\le CB$ with a constant $C\geq 1$ that depends only on the representation and on the measures under
+consideration. A finite measure $M$ on a metric space is \emph{exact dimensional} of dimension $d$ if
+$\lim_{r\to0}\log M(B(w,r))/\log r=d$ for $M$-almost every $w$. In that case every set of full measure has Hausdorff dimension at least $d$. If $\dH A=\udB A$, then the box dimension of
+$A$ exists and we write $\dB A$ for it.
+
+%==========================================================================================
+\section{Background}\label{sec:back}
+
+\subsection{Convex cocompact surfaces}\label{ss:surf}
+In Sections~\ref{sec:back}--\ref{sec:SL3}, unless otherwise stated, $\Gamma$ is a torsion-free non-elementary group with a fixed faithful convex cocompact
+representation into $\PSL_2(\R)$, the group of orientation-preserving isometries of the hyperbolic plane $\Hb^2$. We let $\Gamma$ act on $\Hb^2$ through this representation and put
+$S=\Gamma\backslash\Hb^2$. We identify $\bG$ with the limit set of $\Gamma$ in $\partial\Hb^2$. It is compact and has no isolated
+points. Let $\bbG=\{(y,x)\in\bG\times\bG:x\ne y\}$.
+
+Let $(g_t)$ be the geodesic flow on $T^1\Hb^2$ and on $T^1S$. The end points of the geodesic defined by $v\in T^1\Hb^2$
+are denoted by $v^\pm=\lim_{t\to\pm\infty}g_tv$. Let $\tO$ be the set of $v\in T^1\Hb^2$ with $v^-,v^+\in\bG$. Then $\Omega=\Gamma\backslash\tO$ is the non-wandering set of the
+geodesic flow on $T^1S$. It is a compact, topologically transitive, locally maximal hyperbolic set. The map $v\mapsto(v^-,v^+)$ and a time coordinate identify
+$\tO$ with $\bbG\times\R$. Let $\iota(v)=-v$ be the flip.
+
+Fix a point $o$ in the convex hull of $\bG$ and put $d(\gamma)=d(o,\gamma o)$. For $R>0$ the \emph{shadow} of $\gamma$ is
+\[\cO_R(\gamma)=\{x\in\bG:\ \text{the ray }[o,x)\text{ meets the closed ball }B(\gamma o,R)\}.\]
+Since $\Gamma$ is convex cocompact, there is $R_0\ge1$ with the following two properties. Every point of every ray $[o,x)$, $x\in\bG$, has
+distance at most $R_0$ from $\Gamma o$. For every $\gamma\in\Gamma$ there are $v\in\tO$ and $t\ge0$ such that
+\begin{equation}\label{eq:fellow}
+\text{the base points of $v$ and of $g_tv$ have distance at most $R_0$ from $o$ and from $\gamma o$, respectively;}
+\end{equation}
+in particular $|t-d(\gamma)|\le2R_0$. When a Gibbs measure is fixed (Section~\ref{ss:gibbs}), we also choose $R_0$ so large that the shadow lemma \cite[Lemma~3.10]{PPS15} holds for
+all $R\ge R_0$. We denote by $\delta$ the critical exponent of the series $\sum_\gamma e^{-sd(\gamma)}$.
+
+\subsection{Projective Anosov representations}\label{ss:anosov}
+Let $V$ be a real vector space of dimension $N\ge2$ and let $\rho\colon\Gamma\to\GL(V)$ be a representation. The flat bundle
+$V_\rho=\Gamma\backslash(\tO\times V)$ over $\Omega$ carries the linear flow $\hg_t[v,w]=[g_tv,w]$. A continuous family of
+Euclidean norms on $V_\rho$ is the same as a continuous family of Euclidean norms $\|\cdot\|_v$, $v\in\tO$, on $V$ with
+$\|\rho(\gamma)w\|_{\gamma v}=\|w\|_v$. We fix such a family, and we choose it H\"older continuous.
+
+\begin{definition}\label{def:anosov}
+The representation $\rho$ is \emph{projective Anosov} if there are a continuous $\hg$-invariant splitting $V_\rho=E\oplus H$ with $\operatorname{rank}E=1$
+and constants $C,c>0$ such that
+\[\frac{\|\hg_tw\|}{\|w\|}\le Ce^{-ct}\,\frac{\|\hg_tw'\|}{\|w'\|}\qquad(v\in\Omega,\ 0\ne w\in E_v,\ 0\ne w'\in H_v,\ t\ge0).\]
+\end{definition}
+
+A representation $\rho$ of an arbitrary hyperbolic group $\Gamma$ is called projective Anosov if it satisfies the condition in
+\ref{A2} below, with the word length of $\gamma$ in place of $d(\gamma)$. This is equivalent to the definition in \cite{GW12},
+see \cite{GGKW17,KLP17,BPS19}, and it holds for $\Gamma$ if and only if it holds for a subgroup of finite index
+\cite[Corollary~3.4]{GW12}. We recall some standard facts; see \cite{Lab06,GW12,BCLS15,GGKW17,KLP17,BPS19}.
+\begin{enumerate}[label=(A\arabic*)]
+\item\label{A1} There are unique continuous $\rho$-equivariant maps $\xi\colon\bG\to\Pb(V)$ and $\xi^*\colon\bG\to\Pb(V^*)$ with $E_v=\xi(v^+)$ and
+$H_v=\ker\xi^*(v^-)$ for $v\in\tO$. They are H\"older continuous, and $\xi(x)\subset\ker\xi^*(y)$ if and only if $x=y$.
+\item\label{A2} $\rho$ is projective Anosov if and only if there are $C,c>0$ with $\sigma_2(\rho(\gamma))\le Ce^{-cd(\gamma)}\sigma_1(\rho(\gamma))$ for
+all $\gamma\in\Gamma$.
+\item\label{A3} The dual representation $\rho^*$ on $V^*$ is projective Anosov with limit maps $\xi^*$ and $\xi$.
+\item\label{A4} For $\gamma\ne1$, $\xi(\gamma^+)$ is the attracting fixed point of $\rho(\gamma)$ in $\Pb(V)$, and its basin of attraction is
+$\Pb(V)\setminus\Pb(\ker\xi^*(\gamma^-))$.
+\item\label{A5} The set of projective Anosov representations is open in $\Hom(\Gamma,\GL(V))$, and the limit maps $\xi$ and $\xi^*$ depend continuously on the
+representation, in the topology of uniform convergence (\cite[Theorem~5.13]{GW12}, applied to the image in $\mathrm{PGL}(V)$).
+\item\label{A6} Let $\rho(\gamma)=k_\gamma\diag(\sigma_1,\dots,\sigma_N)l_\gamma$ with $k_\gamma,l_\gamma$ orthogonal. If $\gamma_j\in\Gamma$,
+$d(\gamma_j)\to\infty$ and $\gamma_j^{-1}o\to y\in\bG$, then the hyperplanes $l_{\gamma_j}^{-1}(e_1^\perp)$ converge to $\ker\xi^*(y)$.
+\end{enumerate}
+The limit set is $L(\rho)=\xi(\bG)$. By \ref{A2} the kernel of $\rho$ is finite, so $\rho$ is faithful because $\Gamma$ is torsion-free. For $v\in\tO$ put
+\[E^+_v=\xi(v^+),\qquad E^-_v=\xi(v^-),\qquad E^0_v=\ker\xi^*(v^+)\cap\ker\xi^*(v^-).\]
+By \ref{A1}, $V=E^+_v\oplus E^0_v\oplus E^-_v$, $\ker\xi^*(v^-)=E^0_v\oplus E^-_v$ and $\ker\xi^*(v^+)=E^+_v\oplus E^0_v$. This defines a continuous
+$\hg$-invariant splitting $V_\rho=E^+\oplus E^0\oplus E^-$ with $\operatorname{rank}E^0=N-2$. By Definition~\ref{def:anosov} at $v$ and at $-v$, the
+bundle $E^0\oplus E^-$ dominates $E^+$, and $E^-$ dominates $E^+\oplus E^0$.
+
+\subsection{The span of the limit set}\label{ss:span}
+Let $\rho$ be projective Anosov and let $W\subset V$ be the smallest linear subspace with $L(\rho)\subset\Pb(W)$. It is $\rho(\Gamma)$-invariant. Let
+$\rho_W\colon\Gamma\to\GL(W)$ be the restriction. Since $E^\pm_v\subset W$ for all $v\in\tO$,
+\begin{equation}\label{eq:W}
+W=E^+_v\oplus(E^0_v\cap W)\oplus E^-_v .
+\end{equation}
+In particular $\dim W\ge2$. The splitting $E\oplus(H\cap W)$ of the subbundle $W_\rho$ satisfies the condition in Definition~\ref{def:anosov}. Hence $\rho_W$
+is projective Anosov, and its limit map is again $\xi$. Its limit set $L(\rho_W)=L(\rho)$ spans $\Pb(W)$. This reduction is
+important for us, because the affinity exponent of $\rho_W$ may be smaller than the affinity exponent of $\rho$.
+
+\subsection{Singular values}
+We fix a Euclidean norm on $V$, with respect to which singular values are computed.
+
+\begin{lemma}\label{lem:sing}
+Let $\rho\colon\Gamma\to\GL(V)$ be a representation. Let $\gamma\in\Gamma$, and let $v\in\tO$ and $t\ge0$ be as in
+\eqref{eq:fellow}. Then the singular values of $\rho(\gamma)$ are equal, up to a multiplicative constant which does not depend on
+$\gamma,v,t$, to the singular values of the inverse of $\hg_t\colon(V,\|\cdot\|_v)\to(V,\|\cdot\|_{g_tv})$. If $\rho$ is projective Anosov, then
+\[\sigma_1(\rho(\gamma))\asymp\|\hg_t|_{E^+_v}\|^{-1},\qquad\sigma_N(\rho(\gamma))\asymp\|\hg_t|_{E^-_v}\|^{-1},\]
+and $\sigma_2(\rho(\gamma)),\dots,\sigma_{N-1}(\rho(\gamma))$ are, up to multiplicative constants, the singular values of $(\hg_t|_{E^0_v})^{-1}$. The same holds if $R_0$ is replaced by a larger number $R$
+in \eqref{eq:fellow}; the constants then depend on $R$.
+\end{lemma}
+
+\begin{proof}
+On $V$ the map $\hg_t$ is the identity, with different norms at $v$ and at $g_tv$. The vectors $v$ and $\gamma^{-1}g_tv$ lie in a fixed compact
+subset of $\tO$. Hence $\|w\|\asymp\|w\|_v$, and $\|\rho(\gamma)^{-1}w\|\asymp\|\rho(\gamma)^{-1}w\|_{\gamma^{-1}g_tv}=\|w\|_{g_tv}$ for $w\in V$. So the
+operator $\rho(\gamma)\colon\rho(\gamma)^{-1}w\mapsto w$ has the same singular values, up to constants, as the identity map from
+$(V,\|\cdot\|_{g_tv})$ to $(V,\|\cdot\|_v)$. This is the first assertion. In the Anosov case the three subbundles make angles that are bounded
+from below, by compactness of $\Omega$. So we may replace the norms by equivalent norms for which $E^+,E^0,E^-$ are orthogonal. This changes the singular
+values by bounded factors, and then they are the union of the singular values of the three restrictions. By domination, those of $E^+$ and $E^-$ are the largest and the smallest one if $t$ is
+large; for bounded $t$ all of them are $\asymp1$.
+\end{proof}
+
+\begin{lemma}\label{lem:ell}
+Let $\rho$ be projective Anosov and $R\ge R_0$. There are a finite set $\Gamma_R\subset\Gamma$ and $C>0$ such that for every
+$\gamma\in\Gamma\setminus\Gamma_R$ and every $1\le p\le N-1$ the set $\xi(\cO_R(\gamma))$ can be covered by at most
+$C\prod_{i=2}^p\sigma_i(\rho(\gamma))/\sigma_{p+1}(\rho(\gamma))$ balls of radius $C\sigma_{p+1}(\rho(\gamma))/\sigma_1(\rho(\gamma))$.
+\end{lemma}
+
+\begin{proof}
+This is contained in \cite[Proposition~3.5 and its proof, Lemma~3.7 and Proposition~3.8]{PSW23}; we recall the argument. Write $\rho(\gamma)=k_\gamma\diag(\sigma_i)l_\gamma$ as in
+\ref{A6}. We claim that there is $c>0$ such that for all but finitely many $\gamma$ and all $x\in\cO_R(\gamma)$, a unit vector $u\in\xi(\gamma^{-1}x)$
+satisfies $|(l_\gamma u)_1|\ge c$. Otherwise there are $\gamma_j$ with $d(\gamma_j)\to\infty$ and $x_j\in\cO_R(\gamma_j)$ such that the lines
+$\xi(\gamma_j^{-1}x_j)$ and the hyperplanes $l_{\gamma_j}^{-1}(e_1^\perp)$ converge to a line contained in a hyperplane. We may assume that $\gamma_j^{-1}o\to y$ and
+$\gamma_j^{-1}x_j\to z$ in $\bG$. The rays $[\gamma_j^{-1}o,\gamma_j^{-1}x_j)$ meet $B(o,R)$, so $y\ne z$. By \ref{A6} the limit hyperplane is $\ker\xi^*(y)$, which
+does not contain $\xi(z)$. This is a contradiction.
+
+Now let $x\in\cO_R(\gamma)$ and let $u$ be as in the claim. The line $\xi(x)$ is spanned by $\rho(\gamma)u=k_\gamma(\sigma_i(l_\gamma u)_i)_i$. In the affine chart
+$\{w_1=1\}$ of $\Pb(V)$, rotated by $k_\gamma$, it is the point with coordinates $\sigma_i(l_\gamma u)_i/(\sigma_1(l_\gamma u)_1)$, $2\le i\le N$, which
+are at most $c^{-1}\sigma_i/\sigma_1$ in absolute value. A box with these side lengths is covered by at most $C\prod_{i=2}^p\sigma_i/\sigma_{p+1}$ cubes of side
+length $\sigma_{p+1}/\sigma_1$.
+\end{proof}
+
+\subsection{The upper bound}
+The next proposition is \cite[Theorem~B]{PSW23}, with the upper box dimension instead of the Hausdorff dimension. The proof is Falconer's \cite{Fal88}.
+
+\begin{proposition}\label{prop:upper}
+If $\rho$ is projective Anosov, then $\udB L(\rho)\le\sA(\rho)$.
+\end{proposition}
+
+\begin{proof}
+If $\sA(\rho)\ge N-1$ there is nothing to prove. Let $\sA(\rho)<s\le N-1$, $s$ not an integer, and let $p=\lceil s\rceil$. Write
+$\sigma_i(\gamma)$ for $\sigma_i(\rho(\gamma))$. For $x\in\bG$ choose $\gamma_0=1,\gamma_1,\gamma_2,\dots$ in $\Gamma$ such that $\gamma_jo$ has distance at most $R_0$ from the point of
+$[o,x)$ at distance $j$ from $o$. The quotients $\sigma_{p+1}(\gamma_j)/\sigma_1(\gamma_j)$ tend to $0$ by \ref{A2}, and the quotient of two consecutive ones is
+bounded from above and below, since $\gamma_j^{-1}\gamma_{j+1}$ belongs to a finite set. For $t>0$ let $\gamma(x,t)$ be the first $\gamma_j$ with
+$\sigma_{p+1}(\gamma_j)/\sigma_1(\gamma_j)\le e^{-t}$. Then $\sigma_{p+1}/\sigma_1\asymp e^{-t}$ at $\gamma(x,t)$, and $x\in\cO_{R_0}(\gamma(x,t))$. The set
+$G_t=\{\gamma(x,t):x\in\bG\}$ is finite, and for large $t$ it does not meet $\Gamma_{R_0}$. By Lemma~\ref{lem:ell}, the number $N(e^{-t})$ of balls of radius $e^{-t}$ needed to cover
+$L(\rho)$ satisfies
+\[N(e^{-t})\le C\sum_{\gamma\in G_t}\prod_{i=2}^p\frac{\sigma_i(\gamma)}{\sigma_{p+1}(\gamma)}
+=C\sum_{\gamma\in G_t}\vf_s(\rho(\gamma))\Bigl(\frac{\sigma_1(\gamma)}{\sigma_{p+1}(\gamma)}\Bigr)^{s}\le C'e^{st}\sum_{\gamma\in\Gamma}\vf_s(\rho(\gamma)).\]
+Hence $\udB L(\rho)\le s$.
+\end{proof}
+
+\subsection{Gibbs measures}\label{ss:gibbs}
+Let $F\colon\Omega\to\R$ be H\"older continuous. We extend $F$ to a bounded H\"older function on $T^1S$ and lift it to $\widetilde F\colon T^1\Hb^2\to\R$.
+Nothing below depends on the extension, because every invariant probability measure on $T^1S$ is supported in $\Omega$. For $p,q\in\Hb^2$ let $\int_p^q\widetilde F$ be the integral of $\widetilde F$ along the
+unit tangent vectors of the geodesic segment from $p$ to $q$. Let
+\[P(F)=\sup_m\Bigl(h(m)+\int F\,dm\Bigr)\]
+be the pressure; here $m$ runs over the $g$-invariant probability measures on $\Omega$, and $h(m)$ is the entropy of $g_1$. We use the
+following facts from \cite{PPS15}, which in our setting go back to Bowen, Ruelle, Patterson, Sullivan and Ledrappier.
+\begin{enumerate}[label=(G\arabic*)]
+\item\label{G1} $P(F)$ is the critical exponent of the series $\sum_{\gamma\in\Gamma}\exp\int_o^{\gamma o}(\widetilde F-u)$ in the variable $u$
+\cite[Theorem~6.1]{PPS15}. In particular $P(0)=\delta$.
+\item\label{G2} There is a unique measure $m_F$ with $h(m_F)+\int F\,dm_F=P(F)$, the \emph{equilibrium state} of $F$. It is ergodic \cite[Theorem~6.1]{PPS15}.
+\item\label{G3} The lift of $m_F$ to $\tO=\bbG\times\R$ is
+$D(v^-,v^+)\,d\mu^-(v^-)\,d\mu^+(v^+)\,dt$, where $D$ is a positive continuous function on $\bbG$ and $\mu^-,\mu^+$ are finite measures
+on $\bG$ with full support \cite[Section~3.7]{PPS15}.
+\item\label{G4} There are numbers $a_\gamma>0$, $\gamma\in\Gamma$, and for every $R\ge R_0$ a constant $C_R$ such that
+\begin{equation}\label{eq:qi}
+C_R^{-1}a_\gamma\,\mu^+(\gamma^{-1}A)\le\mu^+(A)\le C_Ra_\gamma\,\mu^+(\gamma^{-1}A)\qquad\text{for all Borel sets }A\subset\cO_R(\gamma)
+\end{equation}
+(quasi-invariance of Patterson densities; see \cite[Lemma~3.4 and the proof of Lemma~3.10]{PPS15}).
+\item\label{G5} For every $R\ge R_0$, every Borel set $A\subset\bG$ and $\mu^+$-almost every $x\in A$, $\mu^+(A\cap\cO_R(\gamma))/\mu^+(\cO_R(\gamma))\to1$ as
+$d(\gamma)\to\infty$ with $x\in\cO_R(\gamma)$. This is the Lebesgue density theorem for the measure $\mu^+$, which is
+doubling for the visual distance \cite[Proposition~3.12]{PPS15}, because by the shadow lemma \cite[Lemma~3.10]{PPS15} the shadows $\cO_R(\gamma)\ni x$ are comparable in measure to balls with centre $x$.
+\item\label{G6} The equilibrium state of $F\circ\iota$ is $\iota_*m_F$. For this measure the roles of $\mu^-$ and $\mu^+$ are exchanged.
+\end{enumerate}
+The equilibrium state of the function $0$ is the measure of maximal entropy $m_0$. It is invariant under the flip, and $h(m_0)=\delta$.
+
+\subsection{Lyapunov exponents}\label{ss:exp}
+Let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov and let $m$ be an ergodic $g$-invariant probability measure on $\Omega$. We denote the Lyapunov
+exponents of the linear flow $\hg_t$ with respect to $m$ by $-\lambda_1(m)\le-\lambda_2(m)\le\dots\le-\lambda_N(m)$, counted with multiplicity. With this sign, if $m$ is carried by the closed
+orbit of $\gamma$, then $\lambda_i(m)\ell(\gamma)$ is the logarithm of the modulus of the $i$-th eigenvalue of $\rho(\gamma)$, because
+$\hg_{\ell(\gamma)}$ acts on the fibre over this orbit as $\rho(\gamma)^{-1}$. By domination, $-\lambda_1(m)$ is the exponent on $E^+$, $-\lambda_N(m)$ is the exponent on $E^-$, the other ones are the exponents on $E^0$, and
+\[\lambda_1(m)>\lambda_2(m)\ge\dots\ge\lambda_{N-1}(m)>\lambda_N(m)\]
+(for $N=2$ this means $\lambda_1(m)>\lambda_2(m)$). We put
+\[\chi_i(m)=\lambda_1(m)-\lambda_i(m)\qquad(2\le i\le N),\]
+so that $0<\chi_2(m)\le\dots\le\chi_{N-1}(m)<\chi_N(m)$. The numbers $\chi_i(m)$ do not change if $\rho$ is multiplied by a character. Reversing the flow we get
+\begin{equation}\label{eq:flip}
+\lambda_i(\iota_*m)=-\lambda_{N+1-i}(m),\qquad h(\iota_*m)=h(m).
+\end{equation}
+
+%==========================================================================================
+\section{The Ledrappier--Young formula}\label{sec:LY}
+
+For $y\in\bG$ let
+\[\pi_y\colon\Pb(V)\setminus\{\xi(y)\}\to\Pb(V/\xi(y))\]
+be the projection from the point $\xi(y)$. Its fibres are the projective lines through $\xi(y)$, without the point $\xi(y)$.
+
+\begin{proposition}\label{prop:LY}
+Let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov, $\dim V=N\ge2$, and let $m$ be the equilibrium state of a H\"older function, with measures $\mu^\pm$ as in
+\textup{\ref{G3}}. There are numbers $a=a(m)\in[0,1]$ and $b=b(m)\in[0,N-2]$ such that, with $d=d(m)=a+b$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\xi_*\mu^+$ is exact dimensional of dimension $d$.
+\item For $\mu^-$-almost every $y\in\bG$, the conditional measures of $\xi_*\mu^+$ on almost all fibres of $\pi_y$ are exact dimensional of dimension $a$.
+\item $h(m)=a\,\chi_N(m)+\sum_{\chi}b_\chi\,\chi$, where $\chi$ runs through the distinct numbers among $\chi_2(m),\dots,\chi_{N-1}(m)$, the coefficient $b_\chi$ lies
+between $0$ and the multiplicity of $\chi$, and $\sum_\chi b_\chi=b$. In particular
+\begin{equation}\label{eq:LYineq}
+h(m)\le a\,\chi_N(m)+b\,\chi_{N-1}(m)\quad\text{if }N\ge3 .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Reductions.} The assertions do not change if $\rho$ is multiplied by a character, or if $\Gamma$ is replaced by a subgroup $\Gamma'$ of finite index. (The lift of
+$m$ to the corresponding finite cover of $\Omega$, normalized, is the equilibrium state of the lift of $F$. It has the same entropy and the same exponents, and its measures $\mu^\pm$ are in the same measure classes.) So
+we may assume that $\rho(\Gamma)\subset\SL(V)$.
+
+\emph{The flow of Delarue, Monclair and Sanders.} Let
+\[\Lb=\{[v:\alpha]\in\Pb(V\times V^*):\alpha(v)>0\},\qquad\phi^t[v:\alpha]=[e^tv:e^{-t}\alpha].\]
+This is a real analytic manifold with a real analytic flow, which commutes with the action of $\SL(V)$. Representatives will always be normalized by
+$\alpha(v)=1$; then $(v,\alpha)$ is unique up to a common sign. Let
+\[\widetilde\cK=\{[v:\alpha]\in\Lb:\ [v]=\xi(x),\ [\alpha]=\xi^*(y)\ \text{for some}\ (y,x)\in\bbG\}.\]
+By \cite[Theorem~A and Section~3]{DMS}, $\Gamma$ acts freely and properly discontinuously on an open $\phi$-invariant neighbourhood $\widetilde\cM$ of
+$\widetilde\cK$ in $\Lb$, the set $\cK=\Gamma\backslash\widetilde\cK$ is compact, and it is a hyperbolic set for the flow $\phi^t$ on
+the real analytic manifold $\cM=\Gamma\backslash\widetilde\cM$. The unstable bundle at $[v:\alpha]\in\widetilde\cK$ is
+$\ker\alpha\times\{0\}$, and the strong unstable leaf is
+\begin{equation}\label{eq:Wu}
+W^u([v:\alpha])=\{[w:\alpha]:\ w\in V,\ \alpha(w)=1\}.
+\end{equation}
+
+\emph{Comparison with the geodesic flow.} For $v\in\tO$ choose $e_v\in\xi(v^+)$ with $\|e_v\|_v=1$ and $\alpha_v\in\xi^*(v^-)$ with $\alpha_v(e_v)=1$, and put
+$\Psi(v)=[e_v:\alpha_v]\in\widetilde\cK$. The map $\Psi\colon\tO\to\widetilde\cK$ is continuous and $\rho$-equivariant. It satisfies
+$\Psi(g_tv)=\phi^{\tau(v,t)}\Psi(v)$ with $\tau(v,t)=-\log\|\hg_t|_{E^+_v}\|$. Since $\rho(\Gamma)\subset\SL(V)$ and $E^+$ is dominated by $E^0\oplus E^-$, the norm of $\hg_t|_{E^+}$ decays
+exponentially. After replacing the norm on $E^+$ by an average over a sufficiently long time interval we may assume that $t\mapsto\tau(v,t)$ is differentiable with positive H\"older continuous derivative at $t=0$.
+Hence $\Psi$ induces a homeomorphism $\Omega\to\cK$ which maps orbits to orbits and preserves their orientation (cf.\ \cite[Proposition~4.1]{BCLS15}). The measure $m$ corresponds to a $\phi$-invariant ergodic
+probability measure $\bar m$ on $\cK$ with the same transverse measure up to a factor. Since $\int\tau(v,1)\,dm(v)=\lambda_1(m)$, Abramov's formula \cite{Abr59,Tot66} gives
+\begin{equation}\label{eq:abramov}
+h(\bar m)=h(m)/\lambda_1(m).
+\end{equation}
+Next, let $w\in\ker\alpha_v$. Then $d\phi^{\tau}(w,0)=(e^{\tau}w,0)$, and with $\tau=\tau(v,t)$ its norm at $\Psi(g_tv)$ is $e^{\tau(v,t)}\|w\|_{g_tv}=e^{\tau(v,t)}\|\hg_tw\|_{g_tv}$, if we use the norms
+$\|\cdot\|_v$ on $\ker\alpha_v=E^0_v\oplus E^-_v$. Hence the Lyapunov exponents of $\phi^t$ on the unstable bundle with respect to
+$\bar m$ are $\chi_i(m)/\lambda_1(m)$, $2\le i\le N$. The largest one, $\chi_N(m)/\lambda_1(m)$, is simple and belongs to the direction $E^-_v=\xi(v^-)$.
+
+\emph{Compactification.} Let $\cU\subset\cM$ be a relatively compact open neighbourhood of $\cK$ with smooth boundary, and multiply the generator of $\phi^t$ by a smooth function
+that is $1$ in a neighbourhood of $\cK$ and has compact support in $\cU$. The new vector field extends by $0$ to the double of $\overline\cU$. It generates a smooth
+flow $\psi^t$ on this closed manifold. The set $\cK$ is invariant under $\psi^t$, $\psi^t=\phi^t$ on $\cK$, and the local
+unstable manifolds of points of $\cK$ are the same for both flows. By a theorem of Pugh and Shub \cite{PS71} there is $t_0>0$ such that $\bar m$ is ergodic for
+$f:=\psi^{t_0}$.
+
+\emph{Unstable manifolds.} Let $q=[v:\alpha]\in\widetilde\cK$ with $[v]=\xi(x)$ and $[\alpha]=\xi^*(y)$. The map $[w:\alpha]\mapsto[w]$ is a diffeomorphism from $W^u(q)$ onto the affine
+chart
+\[A_y:=\Pb(V)\setminus\Pb(\ker\xi^*(y)),\]
+and it maps $W^u(q)\cap\widetilde\cK$ onto $\xi(\bG\setminus\{y\})$. Since $\xi(y)\subset\ker\alpha$, the leaf contains the line $W^{uu}(q)=\{[v+u:\alpha]:u\in\xi(y)\}$, which corresponds to the fibre of $\pi_y$
+through $\xi(x)$. On $W^u(q)$ the flow is linear in the coordinate $w-v\in\ker\alpha$. Therefore, for $\bar m$-almost every $q$, $W^{uu}(q)$ is, locally, the strong unstable manifold of $f$ which corresponds to the largest exponent.
+
+The function $\beta([v:\alpha])=-\log\|\alpha\|$ satisfies $\beta\circ\phi^t=\beta+t$ and is constant on the leaves \eqref{eq:Wu}. In the coordinates
+$(y,x,\beta)$ on $\widetilde\cK=\bbG\times\R$ the lift of $\bar m$ is, up to a constant factor, $D(y,x)\,d\mu^-(y)\,d\mu^+(x)\,d\beta$, and the leaves $W^u$ are the sets on which $y$ and $\beta$ are constant. Hence the conditional measures of
+$\bar m$ on (pieces of) the leaves $W^u(q)$, transported to $A_y$, are the normalized restrictions of $D(y,\cdot)\,\xi_*\mu^+$. The conditional measures of $\bar m$ on pieces of the lines $W^{uu}(q)$ are, up to
+a continuous positive density and normalization, the restrictions of the conditional measures of $\xi_*\mu^+$ on the fibres of $\pi_y$.
+
+\emph{Conclusion.} We apply the theorem of Ledrappier and Young \cite[Theorem~C$'$]{LY2} to $(f,\bar m)$. Let $\zeta_1>\dots>\zeta_u$ be the distinct positive exponents, and let $W^1\subset\dots\subset W^u$ be the corresponding
+unstable manifolds. The theorem says that the conditional measures of $\bar m$ on the leaves of $W^i$ are exact dimensional of dimension $\delta_i=\sum_{j\le i}\gamma_j$, where $\gamma_j$ lies between $0$ and the multiplicity
+of $\zeta_j$, and that $h(f,\bar m)=\sum_{j\le u}\zeta_j\gamma_j$. In our case the exponents are the numbers $t_0\chi/\lambda_1(m)$, where $\chi$ runs through the values of the $\chi_i(m)$, $\zeta_1=t_0\chi_N(m)/\lambda_1(m)$ is simple, $W^1=W^{uu}$, and
+$h(f,\bar m)=t_0h(\bar m)=t_0h(m)/\lambda_1(m)$ by \eqref{eq:abramov}. Put $a=\gamma_1$ and $b=\sum_{j\ge2}\gamma_j$. Then (iii) holds, and (ii) follows from the case $i=1$. The case $i=u$ says that for $\mu^-$-almost
+every $y$ the measure $D(y,\cdot)\xi_*\mu^+$ on $A_y$ has local dimension $d=a+b$ almost everywhere. Using two different points $y$ we get (i).
+\end{proof}
+
+\begin{corollary}\label{cor:lower}
+$\dH L(\rho)\ge d(m)$ for every equilibrium state $m$ of a H\"older function.
+\end{corollary}
+
+%==========================================================================================
+\section{Proper subspaces are null}\label{sec:null}
+
+\begin{lemma}\label{lem:null}
+Let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov and suppose that $L(\rho)$ spans $\Pb(V)$. Let $m$ be the equilibrium state of a H\"older function. Then
+\[\mu^+(\xi^{-1}(\Pb(Q)))=\mu^-(\xi^{-1}(\Pb(Q)))=0\]
+for every proper linear subspace $Q\subset V$.
+\end{lemma}
+
+\begin{proof}
+By \ref{G6} it is sufficient to consider $\mu^+$. Suppose that the closed set $A=\xi^{-1}(\Pb(Q))$ has positive measure. By \ref{G5} there is $x_0\in A$ that is a density point of $A$ for
+the shadows $\cO_R(\gamma)$, for every $R\in\{R_0,R_0+1,\dots\}$. Choose $\gamma_j\in\Gamma$ with $x_0\in\cO_{R_0}(\gamma_j)$ and $d(\gamma_j)\to\infty$. Passing to a subsequence we may assume that $\gamma_j^{-1}o\to y\in\bG$, and that
+$\rho(\gamma_j)^{-1}Q$ converges to a subspace $Q_\infty$ in the Grassmannian. By \eqref{eq:qi},
+\begin{equation}\label{eq:density}
+\mu^+\bigl(\gamma_j^{-1}\cO_R(\gamma_j)\setminus\gamma_j^{-1}A\bigr)\le C_Ra_{\gamma_j}^{-1}\mu^+(\cO_R(\gamma_j)\setminus A)
+\le C_R^2\,\mu^+(\bG)\,\frac{\mu^+(\cO_R(\gamma_j)\setminus A)}{\mu^+(\cO_R(\gamma_j))}\longrightarrow0 .
+\end{equation}
+The set $\gamma_j^{-1}\cO_R(\gamma_j)$ consists of all $z\in\bG$ such that the ray $[\gamma_j^{-1}o,z)$ meets $B(o,R)$. Let $z\in\bG\setminus\{y\}$. Choose $R$ larger than the distance from $o$ to the geodesic with end points $y,z$. Then a
+neighbourhood of $z$ is contained in $\gamma_j^{-1}\cO_R(\gamma_j)$ for all large $j$. Every neighbourhood of $z$ in $\bG$ has positive measure, so by \eqref{eq:density} it meets $\gamma_j^{-1}A=\xi^{-1}(\Pb(\rho(\gamma_j)^{-1}Q))$ for
+all large $j$. Hence there are $z_j\to z$ with $\xi(z_j)\in\Pb(\rho(\gamma_j)^{-1}Q)$, and therefore $\xi(z)\in\Pb(Q_\infty)$. Since $z\ne y$ was arbitrary and $\bG$ has no isolated points, $L(\rho)\subset\Pb(Q_\infty)$. But
+$\dim Q_\infty=\dim Q<\dim V$, which contradicts the hypothesis.
+\end{proof}
+
+%==========================================================================================
+\section{Radial projections with centres in the limit set}\label{sec:proj}
+
+\subsection{A covering lemma}
+\begin{lemma}\label{lem:cover}
+Let $M$ be a finite Borel measure with compact support on $\R^q$, and let $\pi\colon\R^q\to\R^{q-1}$ be a surjective linear map. Suppose that $M$ is exact dimensional of dimension
+$d$, and that the conditional measures $M_z$ of $M$ on the fibres $\pi^{-1}(z)$ are exact dimensional of dimension $a$ for $\pi_*M$-almost every $z$. Then for every $\eps>0$ and every Borel set $A_0$ with $M(A_0)>0$ there is a
+compact set $A\subset A_0$ with $M(A)>0$ and $\udB\pi(A)\le d-a+\eps$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\pi$ is an orthogonal projection. By Egorov's theorem there are $r_0>0$ and a Borel set $A_1\subset A_0$ with $M(A_1)>0$ such that
+\[M(B(w,r))\ge r^{d+\eps/2},\qquad M_{\pi(w)}(B(w,r))\le r^{a-\eps/2}\qquad(w\in A_1,\ 0<r<r_0).\]
+Since $M(A_1)=\int M_z(A_1)\,d\pi_*M(z)>0$, there is $c>0$ such that $A_2=\{w\in A_1:M_{\pi(w)}(A_1)\ge c\}$ has positive measure. Let $A\subset A_2$ be compact with $M(A)>0$. Let $0<r<r_0/2$, and let $z_1,\dots,z_n$ be a maximal
+$4r$-separated subset of $\pi(A)$. For every $j$ let $\{w_{j,k}\}_k$ be a maximal $2r$-separated subset of $A_1\cap\pi^{-1}(z_j)$. The balls $B(w_{j,k},2r)$, $k=1,2,\dots$, cover $A_1\cap\pi^{-1}(z_j)$, whose $M_{z_j}$-measure is at least $c$. So
+their number is at least $c(2r)^{-(a-\eps/2)}$. All the balls $B(w_{j,k},r)$ are pairwise disjoint: for fixed $j$ by construction, and for different $j$ because $\pi$ does not increase distances. Therefore
+\[n\cdot c(2r)^{-(a-\eps/2)}\cdot r^{d+\eps/2}\le M(\R^q),\]
+that is, $n\le C r^{-(d-a+\eps)}$. Since $\pi(A)$ is covered by $n$ balls of radius $4r$, the claim follows.
+\end{proof}
+
+\subsection{Two theorems on radial projections}
+For $x\in\R^q$ let $\pi^{\mathrm{rad}}_x(w)=(w-x)/|w-x|$ for $w\neq x$. An \emph{$r$-tube} is the $r$-neighbourhood of a line. We use the following results. The numbers refer to arXiv:2209.00348v1, arXiv:2309.04097v1 and arXiv:2112.09044v3.
+
+\begin{theorem}[{Orponen--Shmerkin--Wang \cite[Corollary~2.21 and Theorem~3.20]{OSW24}}]\label{thm:OSW}
+Let $X,Y$ be Borel probability measures on the unit disc of $\R^2$ with $X(B(w,r))\le Cr^{s}$ and $Y(B(w,r))\le Cr^{t}$ for all $w\in\R^2$ and $r>0$. Let $\sigma\geq 0$ and suppose that one of the following two conditions holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $0<s=t\le1$, $\sigma<s$, and $X(\ell)=Y(\ell)=0$ for every line $\ell$;
+\item $0<s\le2$, $1<t\le2$ and $\sigma<\min\{s+t-1,1\}$.
+\end{enumerate}
+Then there are $K,c>0$ and a Borel set $G\subset\supp X\times\supp Y$ with $(X\times Y)(G)\ge c$ such that
+\begin{equation}\label{eq:thin}
+Y(\{w\in T:(x,w)\in G\})\le Kr^\sigma
+\end{equation}
+for every $x\in\supp X$, every $r>0$ and every $r$-tube $T$ that contains $x$. (In the terminology of \cite{OSW24}, $(X,Y)$ has $\sigma$-thin tubes.)
+\end{theorem}
+
+\begin{theorem}[{Ren \cite[Proposition~9.1]{Ren23}}]\label{thm:Ren}
+Let $1\le k\le q-1$ be an integer, $s\in(k-1,k]$ and $\eta>0$. Let $X,Y$ be compactly supported Borel probability measures on $\R^q$ with disjoint supports and finite $s$-energy, such that $X(H)=Y(H)=0$ for every affine $k$-plane $H$. Then for $X$-almost every $x$,
+every Borel set $Y'$ with $Y(Y')>0$ satisfies $\dH\pi^{\mathrm{rad}}_x(Y')\ge s-\eta$.
+\end{theorem}
+
+\subsection{The transverse dimension}
+\begin{proposition}\label{prop:proj}
+Let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov, $\dim V=r+2$ with $r\ge1$, and suppose that $L(\rho)$ spans $\Pb(V)$. Let $m$ be the equilibrium state of a H\"older function, let $a,b$ be the numbers of Proposition~\ref{prop:LY} for $m$, and let
+$d^+=d(m)=a+b$ and $d^-=d(\iota_*m)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $b\ge\min\{d^+,d^-,r\}$.
+\item If $r=1$ and $d^+>1$, then $b\ge\min\{1,\,d^++d^--1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:LY} for $m$ and for $\iota_*m$, and by \ref{G6}, the measures $\xi_*\mu^+$ and $\xi_*\mu^-$ are exact dimensional of dimension $d^+$ and $d^-$. Both have support $L(\rho)$, and both vanish on proper projective subspaces by Lemma~\ref{lem:null}. Choose two distinct points
+of $L(\rho)$ and disjoint compact neighbourhoods $B^-,B^+$ of them that are contained in one affine chart $\R^{r+1}\subset\Pb(V)$. Then $\xi_*\mu^\pm(B^\pm)>0$.
+
+(1) We may assume that $\min\{d^+,d^-,r\}>0$. Let $0<s<s'<\min\{d^+,d^-,r\}$. By exact dimensionality and Egorov's theorem there are compact sets $K^\pm\subset B^\pm$ of positive measure such that the normalized restrictions
+$X$ of $\xi_*\mu^-$ to $K^-$ and $Y$ of $\xi_*\mu^+$ to $K^+$ satisfy $X(B(w,\varrho))\le C\varrho^{s'}$ and $Y(B(w,\varrho))\le C\varrho^{s'}$ for all $w$ and all $\varrho>0$. Let $\eps>0$.
+
+Suppose first that $r\ge2$. The measures $X,Y$ have finite $s$-energy. Let $k=\lceil s\rceil\le r$. An affine $k$-plane in $\R^{r+1}$ is contained in a proper projective subspace of $\Pb(V)$, so it is a null set for $X$ and $Y$. By Theorem~\ref{thm:Ren} there is $y\in\bG$ with
+$\xi(y)\in K^-$ such that $\dH\pi^{\mathrm{rad}}_{\xi(y)}(Y')\ge s-\eps$ for every $Y'\subset K^+$ of positive measure, and such that the conclusion of Proposition~\ref{prop:LY}(ii) holds for $y$. In the affine chart $A_y=\Pb(V)\setminus\Pb(\ker\xi^*(y))$, which has full measure for $\xi_*\mu^+$, the map $\pi_y$ is the restriction of the linear projection with kernel
+$\xi(y)\subset\ker\xi^*(y)$. We apply Lemma~\ref{lem:cover} to the restriction $M$ of $\xi_*\mu^+$ to a compact subset of $K^+\cap A_y$ of positive measure. (The restriction of an exact dimensional measure to a set of positive measure is exact dimensional of the same dimension, by the density theorem; this applies to $M$ and to its conditional measures.) We get a set
+$A\subset K^+$ of positive measure with $\udB\pi_y(A)\le d^+-a+\eps=b+\eps$. On $K^+$, which does not contain $\xi(y)$, the maps $\pi_y$ and $\pi^{\mathrm{rad}}_{\xi(y)}$ differ by a locally bi-Lipschitz map from the sphere $S^r$ to $\Pb(V/\xi(y))$. Hence $s-\eps\le b+\eps$, and (1) follows.
+
+Let now $r=1$. We use Theorem~\ref{thm:OSW}(a) with exponent $s$ for both measures and $\sigma<s$. Since $(X\times Y)(G)>0$, there is $y\in\bG$ with $\xi(y)\in K^-$ such that the set $G_y=\{w\in K^+:(\xi(y),w)\in G\}$ has positive $Y$-measure and Proposition~\ref{prop:LY}(ii) holds for $y$. By Lemma~\ref{lem:cover}, applied as before with
+$A_0\subset G_y$, there is $A\subset G_y$ with $Y(A)>0$ and $\udB\pi_y(A)\le b+\eps$. For small $\varrho>0$ the set $A$ is covered by $\varrho^{-(b+2\eps)}$ tubes of width at most $C\varrho$ that contain $\xi(y)$. By \eqref{eq:thin}, $Y(A)\le\varrho^{-(b+2\eps)}K(C\varrho)^\sigma$. Letting $\varrho\to0$ we get
+$\sigma\le b+2\eps$. Since $\sigma<s<\min\{d^+,d^-,1\}$ and $\eps>0$ are arbitrary, (1) follows.
+
+(2) Since $a\le1$, we have $b\ge d^+-1$. This is the assertion if $d^-=0$. Let $d^->0$, $0<s<d^-$ and $1<t<d^+$. As before we choose restrictions $X,Y$ of $\xi_*\mu^-$ and $\xi_*\mu^+$ to compact sets such that the hypotheses of Theorem~\ref{thm:OSW}(b) hold for $s$ and $t$. Let $0\le\sigma<\min\{s+t-1,1\}$. The argument in the case $r=1$ of (1) gives
+$\sigma\le b$. Letting $s\to d^-$, $t\to d^+$ and $\sigma\to\min\{s+t-1,1\}$ we get (2).
+\end{proof}
+
+\begin{remark}[The role of \cite{Ren23}]\label{rem:Ren}
+Theorem~\ref{thm:Ren} is used only in the proof of (1) for $r\ge2$. For the lower bound in Proposition~\ref{prop:pinched} below, where $d^+=d^-=:d$, it can be replaced for all sufficiently small $\eps$, which is enough for Theorems~\ref{thm:jump} and~\ref{thm:iso}, by the published results of \cite{OSW24}, except if $r\ge2$ and
+$\frac12<\delta\le1-\eta_1$, where $\eta_1>0$ is an absolute constant. In particular it is not needed for closed surface groups. We explain this for $r\ge2$. Let $X,Y$ be as in the proof of (1).
+
+\emph{(a) We have $b\ge\min\{d,1\}$.} Let $0<s<s'<\min\{d,1\}$. For almost every linear map $p\colon\R^{r+1}\to\R^2$ the measures $p_*X$ and $p_*Y$ have finite $s$-energy \cite[Chapter~9]{Mat95}. They vanish on lines, because $X$ and $Y$ vanish on affine hyperplanes. So we may restrict $X$ and $Y$ to compact
+sets of positive measure such that $p_*X$ and $p_*Y$ have disjoint supports and satisfy the hypotheses of Theorem~\ref{thm:OSW}(a) with the exponent $s$. For $\xi(y)\in\supp X$ and $w\in\supp Y$ the direction of $p(w)-p(\xi(y))$ is a Lipschitz function of $\pi_y(w)$. Hence the argument for $r=1$, with tubes in $\R^2$ that
+contain $p(\xi(y))$, gives $\sigma\le b$ for every $\sigma<s$.
+
+\emph{(b) There is an absolute constant $\eta_0\in(0,\frac14]$ such that $b\ge d$ if $\frac32-\eta_0<d\le2$.} We use the
+following property. Let $\frac32-\eta_0<s\le2$, and let $X',Y'$ be probability measures on $\R^3$ with disjoint compact
+supports and finite $s$-energy, which vanish on planes, and such that $\dH\supp Y'<s+\eta_0$. Then $(X',Y')$ has
+$\sigma$-thin tubes for every $\sigma<s$. This is shown in the first part of the proof of \cite[Theorem~4.2]{OSW24}, with
+$\eta_0=\min\{\frac14,\eta\}$, where $\eta=\eta(3,\frac54)$ is the constant of \cite[Proposition~4.7]{OSW24} for the energy
+exponent $t=\frac54$ of $X'$. Indeed, the constant is used only in that proposition, $t$ does not occur in its conclusion
+(almost no pair of plane sections of $X'$ and $Y'$ is carried by a common line), and $X'$ has finite $\frac54$-energy because
+$s>\frac54$. The rest of the proof is applied with $t=s$. (In the source \cite[Proposition~6.8]{SW25} of that proposition both
+measures have the same exponent. A version of the property in which the constant depends only on the dimension, and which is
+also sufficient here, is \cite[Theorem~6.15]{SW25}.) We apply this with $s<d$ close
+to $d$ to the images of $X$ and $Y$ under a generic linear map $\R^{r+1}\to\R^3$. By exact dimensionality we can choose $Y$ with $\udB\supp Y<s+\eta_0$. As in (a) we get $\sigma\le b$ for every $\sigma<s$.
+
+\emph{(c)} Let $\rho$ be $\eps$-pinched, so that \eqref{eq:entropy} holds. If $d\le1$, then $b=d$ by (a), and we continue as in the proof of Proposition~\ref{prop:pinched}. If $d>1$, then $b\ge1$, and \eqref{eq:entropy} gives $d\ge\delta+\frac12-3\eps$. If $\delta\le\frac12$, then $d>1\ge2\delta$ is what we want. If $\delta>1-\eta_1$ with $\eta_1:=\frac12\eta_0$, and if $6\eps\le\eta_0$, then $d>\frac32-\eta_0$. So either $d>2\ge2\delta$ or $b=d$ by (b), and we continue as before.
+\end{remark}
+
+%==========================================================================================
+\section{The dimension jump}\label{sec:jump}
+
+\subsection{Pinched representations}
+\begin{definition}\label{def:pinched}
+Let $0\le\eps<\frac14$. A projective Anosov representation $\rho\colon\Gamma\to\GL(V)$ is \emph{$\eps$-pinched} if there is $C\geq 1$ such that for all $v\in\Omega$, $t\ge0$ and all unit vectors $w$ in the respective space,
+\begin{equation}\label{eq:pinched}
+\begin{aligned}
+C^{-1}e^{-(1/2+\eps)t}&\le\|\hg_tw\|\le Ce^{-(1/2-\eps)t}&&(w\in E^+_v),\\
+C^{-1}e^{-\eps t}&\le\|\hg_tw\|\le Ce^{\eps t}&&(w\in E^0_v),\\
+C^{-1}e^{(1/2-\eps)t}&\le\|\hg_tw\|\le Ce^{(1/2+\eps)t}&&(w\in E^-_v).
+\end{aligned}
+\end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:pinched}
+Let $0<\eps\le\frac1{20}$, let $\rho$ be $\eps$-pinched, and let $r+1$ be the dimension of the projective span $\Pb(W)$ of $L(\rho)$. Then
+\[D_r(\delta)-8\eps\ \le\ \dH L(\rho)\ \le\ \udB L(\rho)\ \le\ \sA(\rho_W)\ \le\ D_r(\delta)+16\eps .\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:W} the representation $\rho_W$ is also $\eps$-pinched, its middle bundle $E^0\cap W$ has rank $r$, and $L(\rho_W)=L(\rho)$. So we may assume that $W=V$ and $N=r+2$. By Lemma~\ref{lem:sing},
+\begin{equation}\label{eq:sigmas}
+\sigma_1(\rho(\gamma))\ge C^{-1}e^{(1/2-\eps)d(\gamma)},\quad\sigma_i(\rho(\gamma))\le Ce^{\eps d(\gamma)}\ (2\le i\le r+1),\quad
+\sigma_{r+2}(\rho(\gamma))\le Ce^{-(1/2-\eps)d(\gamma)} .
+\end{equation}
+
+\emph{Upper bound.} Let $\theta(s)=s/2$ for $0\le s\le r$ and $\theta(s)=s-r/2$ for $s\ge r$. By \eqref{eq:phis} and \eqref{eq:sigmas},
+\[\vf_s(\rho(\gamma))\le C\exp\bigl(-(\theta(s)-2\eps s)\,d(\gamma)\bigr)\qquad(s\ge0).\]
+The series $\sum_\gamma e^{-\sigma d(\gamma)}$ converges for $\sigma>\delta$, so $\sA(\rho)\le s$ whenever $\theta(s)-2\eps s>\delta$. One checks that $\theta(D_r(\delta))=\delta$: for $r=0$ this is clear; for $r=1$, $D_1(\delta)$ equals $2\delta$ if $\delta\le\frac12$ and $\delta+\frac12\geq 1$ if $\delta\ge\frac12$; for $r\ge2$ note that $2\delta\le r$. Since $\theta$ has
+slope at least $\frac12$, the number $s=D_r(\delta)+16\eps\le2.8$ satisfies $\theta(s)-2\eps s\ge\delta+8\eps-5.6\eps>\delta$. So $\sA(\rho)\le D_r(\delta)+16\eps$. The inequality $\udB L(\rho)\le\sA(\rho)$ is Proposition~\ref{prop:upper}.
+
+\emph{Lower bound.} Let $m_0$ be the measure of maximal entropy, $h(m_0)=\delta$, and let $a,b$ and $d=a+b$ be its numbers in Proposition~\ref{prop:LY}. By \eqref{eq:pinched}, $|\lambda_1(m_0)-\frac12|\le\eps$, $|\lambda_i(m_0)|\le\eps$ for $2\le i\le r+1$ and $|\lambda_{r+2}(m_0)+\frac12|\le\eps$. Hence
+Proposition~\ref{prop:LY}(iii) gives
+\begin{equation}\label{eq:entropy}
+\delta\le(1+2\eps)a+(\tfrac12+2\eps)b .
+\end{equation}
+Since $\iota_*m_0=m_0$, Proposition~\ref{prop:proj}(1) says that $b\ge\min\{d,r\}$ if $r\ge1$. By Corollary~\ref{cor:lower}, $\dH L(\rho)\ge d$, so it is sufficient to show $d\ge D_r(\delta)-8\eps$.
+
+If $r=0$, then $b=0$ and $d=a\ge\delta/(1+2\eps)\ge\delta-2\eps$. Let $r\ge1$. If $d\le r$, then $b\ge d$, so $a=0$ and $b=d$, and \eqref{eq:entropy} gives $d\ge2\delta/(1+4\eps)\ge2\delta-8\eps\ge D_r(\delta)-8\eps$. If $d>r\ge2$, then $d>2\delta=D_r(\delta)$. Finally, let $r=1$ and $d>1$. Then $b\geq 1$, so $b=1$, $a=d-1$, and \eqref{eq:entropy} gives
+$\delta\le(1+2\eps)d-\frac12$. Hence $d\ge(\delta+\frac12)/(1+2\eps)\ge\delta+\frac12-3\eps\ge D_1(\delta)-3\eps$.
+\end{proof}
+
+\subsection{Representations near \texorpdfstring{$\rho_1$}{rho1}}
+\begin{lemma}\label{lem:near}
+Let $\rho_0\colon\Gamma\to\SL_2(\R)$ be faithful and convex cocompact, let $S=\rho_0(\Gamma)\backslash\Hb^2$, and let $\rho_1=\rho_0\oplus1_{n-2}$. For every $\eps\in(0,\frac14)$ there is a neighbourhood of $\rho_1$ in $\Hom(\Gamma,\SL_n(\R))$ all of whose elements are $\eps$-pinched projective Anosov representations.
+\end{lemma}
+
+\begin{proof}
+On $\R^n=\R^2\oplus\R^{n-2}$ we use the norms $\|(u,w)\|_v^2=\|u\|_p^2+|w|^2$, where $p$ is the base point of $v$ and $(\|\cdot\|_p)_{p\in\Hb^2}$ is the $\SL_2(\R)$-equivariant family of Euclidean norms on $\R^2$ given by $\Hb^2=\SL_2(\R)/\SO(2)$. For $\rho=\rho_1$ we have $E^\pm_v=\xi_0(v^\pm)\oplus0$, where $\xi_0$ is the limit map of $\rho_0$, and $E^0_v=0\oplus\R^{n-2}$. The flow
+$\hg_t$ multiplies the norm by $e^{-t/2}$ on $E^+$ and by $e^{t/2}$ on $E^-$, and it is isometric on $E^0$. In particular $\rho_1$ is projective Anosov.
+
+Let $\Theta\colon\tO\to[0,1]$ be the restriction of a smooth function on $T^1\Hb^2$ with compact support, such that $\sum_\gamma\Theta(\gamma^{-1}v)=1$ for all $v\in\tO$. For $\rho\in\Hom(\Gamma,\SL_n(\R))$ and $v\in\tO$ put
+\[T^\rho_v=\sum_{\gamma\in\Gamma}\Theta(\gamma^{-1}v)\,\rho(\gamma)\rho_1(\gamma)^{-1}.\]
+Then $T^\rho_{\gamma v}=\rho(\gamma)T^\rho_v\rho_1(\gamma)^{-1}$. Let $Q\subset\tO$ be a compact set with $\Gamma Q=\tO$. As $\rho\to\rho_1$, $T^\rho_v$ converges to the identity uniformly on $\bigcup_{0\le t\le1}g_tQ$. So for $\rho$ close to $\rho_1$ all
+$T^\rho_v$ are invertible, and $\|w\|_{\rho,v}:=\|(T^\rho_v)^{-1}w\|_v$ defines a smooth family of Euclidean norms with $\|\rho(\gamma)w\|_{\rho,\gamma v}=\|w\|_{\rho,v}$. It converges to $\|\cdot\|_v$, uniformly for $v\in\bigcup_{0\le t\le1}g_tQ$.
+By \ref{A5}, $\rho$ is projective Anosov if it is close to $\rho_1$, and its spaces $E^+_v,E^0_v,E^-_v$ converge to those of $\rho_1$, uniformly for $v\in Q$. Hence, if $\rho$ is close enough to $\rho_1$, then for all $v\in Q$ and $0\le t\le1$ the norms and conorms of the identity maps from
+$(E^\ast_v,\|\cdot\|_{\rho,v})$ to $(E^\ast_v,\|\cdot\|_{\rho,g_tv})$, $\ast\in\{+,0,-\}$, differ from the values $e^{-t/2}$, $1$, $e^{t/2}$ for $\rho_1$ at most by factors between $e^{-\eps}$ and $e^{\eps}$. By equivariance this holds for all $v\in\tO$.
+Iterating the case $t=1$ and using the case $t<1$ once, we get \eqref{eq:pinched} for $\rho$ with $C=e$.
+\end{proof}
+
+\subsection{The possible spans}
+Let $B\colon\Gamma\to\GL(K)$ be a representation on a finite-dimensional real vector space, and let $c\colon\Gamma\to\Hom(\R^2,K)$ satisfy
+\begin{equation}\label{eq:cocycle}
+c(\gamma\eta)=c(\gamma)\rho_0(\eta)+B(\gamma)c(\eta).
+\end{equation}
+This is the condition for \eqref{eq:blocks} to be a representation on $\R^2\oplus K$. Equivalently, $\gamma\mapsto c(\gamma)\rho_0(\gamma)^{-1}$ is a $1$-cocycle of $\Gamma$ with values in the module $\Hom(\R^2,K)$ with the action $\gamma\cdot X=B(\gamma)X\rho_0(\gamma)^{-1}$. Let
+$[c]\in H^1(\Gamma,\Hom(\R^2,K))$ be its class. It vanishes if and only if there is $X\in\Hom(\R^2,K)$ with $c(\gamma)=X\rho_0(\gamma)-B(\gamma)X$ for all $\gamma$.
+
+\begin{lemma}\label{lem:span}
+Suppose that all eigenvalues of all $B(\gamma)$ have modulus one, and let $\rho$ be the representation \eqref{eq:blocks} on $\R^2\oplus K$, which is projective Anosov by Lemma~\textup{\ref{lem:iso}} below. Let $W$ be the span of the lines in $L(\rho)$. Then $W$ projects onto $\R^2$, and $K_W:=W\cap K$ is the smallest $B(\Gamma)$-invariant subspace $K'\subset K$ such that the image of $[c]$ in $H^1(\Gamma,\Hom(\R^2,K/K'))$ vanishes.
+In particular:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $B=1$ and $K=\R^k$, then $\dim W=2+\operatorname{rank}\{[c_1],\dots,[c_k]\}$, where $c_i$ is the $i$-th row of $c$ and the rank is computed in $H^1(\Gamma,(\R^2)^*)$.
+\item If $K=\bigoplus_jK_j$ is a direct sum of irreducible, pairwise non-isomorphic $\Gamma$-modules and none of the classes $[c_j]\in H^1(\Gamma,\Hom(\R^2,K_j))$ vanishes, then $W=\R^2\oplus K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\gamma\ne1$ the attracting line $\xi(\gamma^+)$ belongs to an eigenvalue of modulus $e^{\ell(\gamma)/2}>1$. So it is not contained in $K$, and it projects to the attracting line of $\rho_0(\gamma)$ in $\R^2$. Since $\rho_0$ is irreducible, $W$ projects onto $\R^2$. The space $K_W$ is invariant because $W$ and $K$ are. The invariant subspace
+$W/K_W\subset\R^2\oplus K/K_W$ meets $K/K_W$ only in $0$ and projects onto $\R^2$. So it is the graph of some $X\in\Hom(\R^2,K/K_W)$, and its invariance means $\bar c(\gamma)+\bar B(\gamma)X=X\rho_0(\gamma)$, where the bar denotes reduction modulo $K_W$. Hence the image of $[c]$ in $H^1(\Gamma,\Hom(\R^2,K/K_W))$ vanishes. Conversely, let $K'\subset K$ be
+invariant such that the image of $[c]$ in $H^1(\Gamma,\Hom(\R^2,K/K'))$ vanishes. Then there is an invariant graph over $\R^2$ in $\R^2\oplus K/K'$. Its preimage $W'\subset\R^2\oplus K$ is invariant, contains $K'$, projects onto $\R^2$, and satisfies $W'\cap K=K'$. Since $(\R^2\oplus K)/W'\cong K/K'$, all eigenvalues of $\rho(\gamma)$ on this quotient have modulus one. So $\xi(\gamma^+)\subset W'$ for all $\gamma\ne1$. Hence $W\subset W'$ and
+$K_W\subset K'$. This proves the first assertion.
+
+(1) For $B=1$ every subspace $K'$ is invariant, and the image of $[c]$ vanishes in $K/K'$ if and only if $\sum_iu_i[c_i]=0$ for all $u\in(K')^\perp$. The smallest such $K'$ is the orthogonal complement of the space of all $u\in\R^k$ with $\sum u_i[c_i]=0$, and its dimension is the rank of the $[c_i]$. (2) If $K_W\ne K$, then $K_W$ is the sum of some of the
+$K_j$, because the $K_j$ are irreducible and pairwise non-isomorphic. So there is $j$ with $K_W\subset\bigoplus_{i\ne j}K_i$, and the image of $[c]$ in $H^1(\Gamma,\Hom(\R^2,K_j))$ is $[c_j]\ne0$. This contradicts the first part.
+\end{proof}
+
+\begin{lemma}\label{lem:every}
+Let $\Gamma$ be torsion-free. Then every neighbourhood of $\rho_1$ in $\Hom(\Gamma,\SL_n(\R))$ contains, for every $0\le r\le n-2$, a representation whose limit set spans a projective subspace of dimension $r+1$.
+\end{lemma}
+
+\begin{proof}
+For $r=0$ take $\rho_1$. Let $r\ge1$. Since $\Gamma=\pi_1(S)$ is a non-abelian free group or a closed surface group, there is a surjective homomorphism $\phi\colon\Gamma\to\Z$. For $\tau>0$ let $B$ be the direct sum of the rotations by the angles $j\tau\phi(\gamma)$, $1\le j\le\lfloor r/2\rfloor$, and, if $r$ is odd, a trivial one-dimensional representation. For small $\tau$
+the summands $K_j$ are irreducible and pairwise non-isomorphic. For every $j$ the Euler characteristic gives
+\[\dim H^1(\Gamma,\Hom(\R^2,K_j))\ge-\chi(S)\cdot2\dim K_j>0 .\]
+So we can choose $c=(c_j)_j$ with \eqref{eq:cocycle} and $[c_j]\ne0$ for all $j$. Let $\rho$ be the direct sum of the representation \eqref{eq:blocks} on $\R^2\oplus\R^r$ and the trivial representation of dimension $n-2-r$. By Lemma~\ref{lem:span}(2) its limit set spans $\Pb(\R^2\oplus\R^r)$. The same holds if $c$ is replaced by $\eta c$, $\eta>0$. If first
+$\tau$ and then $\eta$ is chosen small enough, then $\rho$ lies in the given neighbourhood of $\rho_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jump}]
+By Selberg's lemma $\Gamma$ has a torsion-free subgroup $\Gamma'$ of finite index. The limit sets of $\rho$ and $\rho|_{\Gamma'}$ coincide, $\delta(\rho_0|_{\Gamma'})=\delta(\rho_0)$, a representation of $\Gamma$ is projective Anosov if and only if its restriction to $\Gamma'$ is, and $\rho|_{\Gamma'}$ is close to $\rho_1|_{\Gamma'}$ if $\rho$ is close to $\rho_1$. So we may assume that $\Gamma$ is torsion-free. By \eqref{eq:W}
+the projective span of $L(\rho)$ has dimension $r+1$ with $0\le r\le n-2$. The estimates follow from Lemma~\ref{lem:near} and Proposition~\ref{prop:pinched}, applied with $\min\{\eps,1\}/20$ instead of $\eps$. The last assertion is Lemma~\ref{lem:every}.
+\end{proof}
+
+\begin{remark}
+In Theorem~\ref{thm:jump} the representation $\rho_1$ can be replaced by $\rho_0\oplus B$ for any homomorphism $B\colon\Gamma\to\SO(n-2)$, with the same proof, except for the last assertion.
+\end{remark}
+
+\subsection{Representations with the same eigenvalues}
+\begin{lemma}\label{lem:iso}
+Let $\rho\colon\Gamma\to\GL_n(\R)$ be a representation such that, for every $\gamma\in\Gamma$, the eigenvalues of $\rho(\gamma)$ have moduli $e^{\ell(\gamma)/2},1,\dots,1,e^{-\ell(\gamma)/2}$. Then $\rho$ is projective Anosov, and it is $\eps$-pinched for every $\eps\in(0,\frac14)$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho^{ss}$ be the semisimplification of $\rho$. It has the same eigenvalues as $\rho$. The representation $\rho^{ss}\oplus\rho_0$ into $\GL_n(\R)\times\SL_2(\R)$ is semisimple. By a theorem of Abels--Margulis--Soifer and Benoist, in the form \cite[Theorem~4.12]{GGKW17}, there are a finite set $F\subset\Gamma$ and $C>0$ such that for every $\gamma\in\Gamma$ there is $f\in F$ for which
+the logarithms of the ordered singular values of $\rho^{ss}(\gamma)$ and of $\rho_0(\gamma)$ differ by at most $C$ from the logarithms of the ordered moduli of the eigenvalues of $\rho^{ss}(\gamma f)$ and of $\rho_0(\gamma f)$. For $\rho_0$ this gives $|d(\gamma)-\ell(\gamma f)|\le C'$. For $\rho^{ss}$ it then gives
+\begin{equation}\label{eq:ss}
+\bigl(\sigma_1,\sigma_2,\dots,\sigma_{n-1},\sigma_n\bigr)(\rho^{ss}(\gamma))\asymp\bigl(e^{d(\gamma)/2},1,\dots,1,e^{-d(\gamma)/2}\bigr).
+\end{equation}
+By \ref{A2} $\rho^{ss}$ is projective Anosov, and therefore $\rho$ is projective Anosov \cite[Proposition~2.39]{GGKW17}.
+
+Let $m$ be an ergodic $g$-invariant measure on $\Omega$. Choose $\rho(\Gamma)$-invariant subspaces $0=V_0\subset\dots\subset V_k=\R^n$ with irreducible quotients $V_j/V_{j-1}$. Then $\rho^{ss}\cong\bigoplus_jV_j/V_{j-1}$. The Lyapunov spectrum of $\hg_t$ on $V_\rho$ is the union, with multiplicities, of the spectra on the bundles defined by the quotients. So it is the same as for
+$\rho^{ss}$. For $v$ in a compact set $Q$ with $\Gamma Q=\tO$ and $t\ge0$ there is $\gamma\in\Gamma$ such that $d(o,\gamma o)=t+O(1)$ and the base point of $g_tv$ has bounded distance from $\gamma o$. So Lemma~\ref{lem:sing} and \eqref{eq:ss} show that the spectrum is $(-\frac12,0,\dots,0,\frac12)$. Thus for every ergodic measure the exponents of $\hg_t$ on $E^+,E^0,E^-$ are $-\frac12$, $0$ and $\frac12$. For a continuous linear flow on a vector bundle over a compact space, the exponential growth rate of the maximum of the norms $\|\hg_t|_{E_v}\|$ over $v$ is the maximum over
+the ergodic measures of the largest Lyapunov exponent \cite{SS00}. We apply this to $E^+$, $E^0$, $E^-$ and to the reversed flow, and get \eqref{eq:pinched} for every $\eps\in(0,\frac14)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:iso}]
+As in the proof of Theorem~\ref{thm:jump} we may assume that $\Gamma$ is torsion-free. By Lemma~\ref{lem:iso} we can apply Proposition~\ref{prop:pinched} for every $\eps\in(0,\frac1{20}]$.
+\end{proof}
+
+%==========================================================================================
+\section{The affinity exponent in dimension three}\label{sec:SL3}
+
+Let $\dim V=3$ and let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov. Then $E^+,E^0,E^-$ are line bundles. They are H\"older continuous, because the limit maps are. Hence
+\[f_1(v)=-\log\|\hg_1|_{E^+_v}\|,\qquad f_2(v)=-\log\|\hg_1|_{E^0_v}\|,\qquad f_3(v)=-\log\|\hg_1|_{E^-_v}\|\]
+are H\"older functions on $\Omega$. They satisfy $\int f_i\,dm=\lambda_i(m)$ for every ergodic $m$, and $\int_0^Tf_i(g_tv)\,dt=-\log\|\hg_T|_{E^i_v}\|+O(1)$, where $E^1,E^2,E^3=E^+,E^0,E^-$. For $s\ge0$ put
+\[F_s=\begin{cases}-s(f_1-f_2)&(0\le s\le1),\\-(f_1-f_2)-(s-1)(f_1-f_3)&(s\ge1).\end{cases}\]
+By Lemma~\ref{lem:sing}, and because two geodesic segments whose end points are at bounded distance give the same integral of a H\"older function up to a bounded error,
+\begin{equation}\label{eq:phiF}
+\vf_s(\rho(\gamma))\asymp\exp\int_o^{\gamma o}\widetilde F_s\qquad(s\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:pressure}
+The function $s\mapsto P(F_s)$ is continuous and strictly decreasing on $[0,\infty)$, $P(F_0)=\delta$ and $P(F_2)\le0$. Its unique zero is $\sA(\rho)$. In particular $\sA(\rho)\in(0,2]$. Let $m$ be the equilibrium state of $F_s$ for $s=\sA(\rho)$. Then
+\begin{equation}\label{eq:hm}
+h(m)=\begin{cases}s\,\chi_2(m)&(s\le1),\\ \chi_2(m)+(s-1)\,\chi_3(m)&(s\ge1).\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Continuity is clear, since $|P(F)-P(G)|\le\|F-G\|_\infty$. By domination there is $c>0$ with $\int(f_1-f_2)\,dm\ge c$ and $\int(f_1-f_3)\,dm\ge c$ for all invariant $m$. So the function is strictly decreasing. We have $P(F_0)=P(0)=\delta>0$. Let $m_2$ be the equilibrium state of $F_2$. By \eqref{eq:LYineq} with $N=3$,
+$h(m_2)\le\chi_3(m_2)+\chi_2(m_2)=-\int F_2\,dm_2$, so $P(F_2)\le0$. By \eqref{eq:phiF} and \ref{G1} the series $\sum_\gamma\vf_s(\rho(\gamma))$ converges if $P(F_s)<0$ and diverges if $P(F_s)>0$. This shows that $\sA(\rho)$ is the zero of $P(F_s)$. The formula for $h(m)$ is $h(m)+\int F_s\,dm=0$.
+\end{proof}
+
+We call the measure $\xi_*\mu^+$, where $\mu^+$ belongs to the equilibrium state $m$ of $F_s$, $s=\sA(\rho)$, the \emph{Patterson--Sullivan measure} of $\rho$. The next remark explains the name.
+
+\begin{remark}\label{rem:PS}
+For a linear form $\psi$ on the Cartan subspace, a Patterson--Sullivan measure in the sense of Quint \cite{Qui02b} is a probability measure on the flag variety, here on the set of flags $(\xi(x),\ker\xi^*(x))$, $x\in\bG$, that satisfies a transformation rule with the cocycle $\psi\circ\beta$, where $\beta$ is the Iwasawa cocycle; see also \cite{Sam14,PSW23}. For the form $\psi_s$ of
+Theorem~\ref{thm:SL3} (and $\psi_s(z)=s(z_1-z_2)$ if $s\le1$) with $s=\sA(\rho)$, both this measure and $\mu^+$ satisfy a shadow lemma with the same weights: the measure of $\cO_R(\gamma)$ is $\asymp\vf_s(\rho(\gamma))$ for large fixed $R$, because $P(F_s)=0$. Hence the two measures are equivalent, with densities bounded from above and below.
+
+If $\Gamma$ is an arbitrary hyperbolic group, we define the Patterson--Sullivan measure of $\rho$ as the image in $\Pb(V)$ of a Patterson--Sullivan measure for $\psi_s$, $s=\sA(\rho)$, in the sense of Quint. It is also such a measure for every subgroup of finite
+index, and by the shadow lemma any two of them are equivalent, with bounded densities. So for questions of exact dimensionality we may pass to subgroups of finite index.
+\end{remark}
+
+\begin{theorem}\label{thm:crit}
+Let $\dim V=3$, let $\rho\colon\Gamma\to\GL(V)$ be projective Anosov, and suppose that $L(\rho)$ spans $\Pb(V)$. Let $s=\sA(\rho)$, let $m$ be the equilibrium state of $F_s$, and put
+\begin{equation}\label{eq:x}
+x=\frac{2\lambda_2(m)-\lambda_1(m)-\lambda_3(m)}{\lambda_1(m)-\lambda_3(m)}\in(-1,1).
+\end{equation}
+Suppose that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $s\ge1$ and $s-1\ge\dfrac{2x}{3+x}$, or
+\item $s<1$ and $x\le0$.
+\end{enumerate}
+Then the Patterson--Sullivan measure $\xi_*\mu^+$ is exact dimensional of dimension $s$, and $\dH L(\rho)=\dB L(\rho)=\sA(\rho)$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:lower} and Proposition~\ref{prop:upper} it is sufficient to show that $d^+:=d(m)=s$. We divide entropy and exponents by $\chi_3(m)=\lambda_1(m)-\lambda_3(m)=\chi_3(\iota_*m)$ and write $h=h(m)/\chi_3(m)$. By \eqref{eq:flip} the normalized exponents are
+\[\frac{\chi_2(m)}{\chi_3(m)}=\frac{1-x}2,\qquad\frac{\chi_2(\iota_*m)}{\chi_3(\iota_*m)}=\frac{\lambda_2(m)-\lambda_3(m)}{\lambda_1(m)-\lambda_3(m)}=\frac{1+x}2 .\]
+Let $a,b$ and $a^-,b^-$ be the numbers of Proposition~\ref{prop:LY} for $m$ and $\iota_*m$, and let $d^+=a+b$, $d^-=a^-+b^-$. All four numbers $a,b,a^-,b^-$ lie in $[0,1]$, and
+\begin{equation}\label{eq:twoLY}
+h=a+\frac{1-x}2\,b=a^-+\frac{1+x}2\,b^- .
+\end{equation}
+
+\emph{Case $s\ge1$.} By \eqref{eq:hm}, $h=\frac{1-x}2+(s-1)$. If $b=1$, then $a=s-1$ and $d^+=s$, as required. Suppose that $b<1$. By Proposition~\ref{prop:proj}(1), $b\ge\min\{d^+,d^-\}$, and this minimum is smaller than $1$. If $d^+\le d^-$, then $b\ge d^+=a+b$, so $a=0$ and $h=\frac{1-x}2b<\frac{1-x}2\leq h$, a contradiction. So $d^-<d^+$, $d^-\leq b<1$, and
+Proposition~\ref{prop:proj}(1) for $\iota_*m$ gives $b^-\ge\min\{d^-,d^+,1\}=d^-$. Hence $a^-=0$, $b^-=d^-$, and $d^-=2h/(1+x)$ by \eqref{eq:twoLY}.
+
+We claim that $a\le1-d^-$. If $d^+\le1$, this follows from $a=d^+-b\le1-d^-$. If $d^+>1$, then Proposition~\ref{prop:proj}(2) and $b<1$ give $b\ge d^++d^--1$, that is, $a\le1-d^-$. Now \eqref{eq:twoLY} and $b<1$ give
+\[\frac{1-x}2+(s-1)=h<\frac{1-x}2+1-d^-,\qquad\text{so}\qquad s-1<1-\frac{2h}{1+x}=\frac{2x-2(s-1)}{1+x}.\]
+This means $(s-1)(3+x)<2x$, which contradicts (a).
+
+\emph{Case $s<1$.} By \eqref{eq:hm}, $h=\frac{1-x}2s$. If $a=0$, then $b=s$ and $d^+=s$, as required. Suppose that $a>0$. Then $b<s<1$ by \eqref{eq:twoLY}, and $b\ge\min\{d^+,d^-\}$ by Proposition~\ref{prop:proj}(1). Since $b<d^+$, we get $d^-\le b<1$ and $d^-<d^+$. As before, $a^-=0$ and $d^-=2h/(1+x)=\frac{1-x}{1+x}s$. Therefore $\frac{1-x}{1+x}s\le b<s$, so $x>0$. This contradicts
+(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:SL3}]
+The group $\rho(\Gamma)$ is infinite and $\rho$ has finite kernel. By Selberg's lemma $\rho(\Gamma)$ has a torsion-free subgroup of finite index. Replacing $\Gamma$ by it (that is, dividing by the finite kernel of $\rho$ and passing to a subgroup of finite index) changes neither $L(\rho)$ nor $\sA(\rho)$ nor the measure class of the Patterson--Sullivan measure, because the transformation rule in Remark~\ref{rem:PS} involves only the matrices $\rho(\gamma)$. By a theorem of Canary and Tsouvalas \cite[Theorem~1.1]{CT20}, $\Gamma$ is now a free group or a surface group. Since $L(\rho)$ is not
+contained in a line, it has at least three points, so $\Gamma$ is not elementary. After passing to a subgroup of index two if necessary, $\Gamma$ is a free group of rank at least two or the fundamental group of a closed orientable surface of genus at least two. In both cases $\Gamma$ has a faithful convex cocompact representation into $\PSL_2(\R)$, and all results above apply. Since $x<1$, we have $\frac{2x}{3+x}<\frac12$. So
+$s\ge\frac32$ implies condition (a) of Theorem~\ref{thm:crit}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exact}]
+As before we may assume that $\Gamma$ is torsion-free. Let $\rho$ be $\eps$-pinched, and suppose that $W$ has dimension three. Then $\rho_W$ is $\eps$-pinched. For every ergodic measure the number $x$ in \eqref{eq:x}, computed for $\rho_W$, satisfies $|x|\le4\eps/(1-2\eps)\le8\eps$. By Proposition~\ref{prop:pinched}, $s=\sA(\rho_W)\ge D_1(\delta)-8\eps=\delta+\frac12-8\eps$. If $\eps$ is small enough in terms of $\delta-\frac12>0$,
+then $s-1\ge\frac12(\delta-\frac12)\ge\frac{2|x|}{3-|x|}$, and Theorem~\ref{thm:crit}(a) applies to $\rho_W$. By Lemma~\ref{lem:near}, representations near $\rho_1$ are $\eps$-pinched.
+\end{proof}
+
+%==========================================================================================
+\section{Reducible representations}\label{sec:red}
+
+In this section $\Gamma$ is the fundamental group of a closed orientable surface of genus $g\ge2$, $V=\R^3$, and $\rho\colon\Gamma\to\SL_3(\R)$ is a projective Anosov representation. The facts (A1)--(A6) are used with an arbitrary auxiliary hyperbolic structure; the surface $S$ of Theorem~\ref{thm:red} will be found in Lemma~\ref{lem:data}. By \ref{A2} and \ref{A3} there are $C,c>0$ such that for all $\gamma\in\Gamma$, with the word length $|\gamma|$,
+\begin{equation}\label{eq:gaps}
+\frac{\sigma_1}{\sigma_2}(\rho(\gamma))\ge C^{-1}e^{c|\gamma|},\qquad\frac{\sigma_2}{\sigma_3}(\rho(\gamma))\ge C^{-1}e^{c|\gamma|}.
+\end{equation}
+In particular, for $\gamma\ne1$ the three eigenvalues of $\rho(\gamma)$ have different moduli.
+
+\begin{lemma}\label{lem:point}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $\rho$ fixes a point $[\ell]\in\Pb(V)$, then $[\ell]\notin L(\rho)$, and for every $\gamma\ne1$ the line $\ell$ is the eigenline of $\rho(\gamma)$ for the eigenvalue with the middle modulus.
+\item If $\rho$ preserves a projective line $\Pb(Q)$, then $L(\rho)=\Pb(Q)$.
+\item $\rho$ preserves a projective line if and only if $L(\rho)$ is contained in a projective line.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $[\ell]=\xi(x)$, then $x$ is fixed by $\Gamma$, because $\xi$ is injective and equivariant. This is impossible, since $\Gamma$ is not elementary. For $\gamma\ne1$, $\ell$ is an eigenline of $\rho(\gamma)$ which is different from the attracting line $\xi(\gamma^+)$ and from the repelling line $\xi(\gamma^-)$. So it is the third eigenline.
+
+(2) The dual representation $\rho^*$ fixes the point $[Q^\perp]\in\Pb(V^*)$, and by \ref{A3} it is projective Anosov with limit map $\xi^*$. By (1) for $\rho^*$, $Q\ne\ker\xi^*(x)$ for all $x\in\bG$. Let $\gamma\ne1$. Since $Q\ne\ker\xi^*(\gamma^-)$, $\Pb(Q)$ contains a point outside $\Pb(\ker\xi^*(\gamma^-))$. By \ref{A4} its images under $\rho(\gamma)^k$ converge to $\xi(\gamma^+)$, so
+$\xi(\gamma^+)\in\Pb(Q)$. The attracting points are dense in $L(\rho)$, hence $L(\rho)\subset\Pb(Q)$. Since $L(\rho)$ is a topological circle in the circle $\Pb(Q)$, $L(\rho)=\Pb(Q)$.
+
+(3) If $L(\rho)$ is contained in a line, then this line is unique, since $L(\rho)$ is infinite. So it is invariant. The converse is (2).
+\end{proof}
+
+\begin{lemma}\label{lem:data}
+Let $\rho$ be reducible. There are a homomorphism $t\colon\Gamma\to(0,\infty)$ and a faithful representation $\hat\rho_0\colon\Gamma\to\SL_2(\R)$ onto a cocompact Fuchsian group such that, with $S=\hat\rho_0(\Gamma)\backslash\Hb^2$ and $d(\gamma)=d(o,\hat\rho_0(\gamma)o)$,
+\begin{equation}\label{eq:redsing}
+\bigl(\sigma_1,\sigma_2,\sigma_3\bigr)(\rho(\gamma))\asymp\bigl(t(\gamma)^{-1/2}e^{d(\gamma)/2},\ t(\gamma),\ t(\gamma)^{-1/2}e^{-d(\gamma)/2}\bigr)\qquad(\gamma\in\Gamma),
+\end{equation}
+and the moduli of the eigenvalues of $\rho(\gamma)$ are as in Theorem~\textup{\ref{thm:red}(1)}.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\rho$ fixes a point $[\ell]$. Let $t(\gamma)\in\R^*$ be the eigenvalue of $\rho(\gamma)$ on $\ell$, let $\bar\rho$ be the representation on $V/\ell$, and put $\hat\rho_0=|t|^{1/2}\bar\rho$. Then $\det\hat\rho_0(\gamma)=|t(\gamma)|/t(\gamma)=\pm1$. Since $L(\rho)$ is compact and $[\ell]\notin L(\rho)$, vectors $w$ on lines in $L(\rho)$ satisfy $\|w\bmod\ell\|\asymp\|w\|$. Fix two distinct points $x_1,x_2\in\bG$. We claim that for every $\gamma$ there is $i\in\{1,2\}$ with
+$\|\rho(\gamma)w\|\asymp\sigma_1(\rho(\gamma))\|w\|$ for $w\in\xi(x_i)$. Otherwise there are $\gamma_j$ with $d(\gamma_j)\to\infty$ and $\gamma_j^{-1}o\to y\in\bG$ such that, with the notation of \ref{A6}, $(l_{\gamma_j}w_i)_1\to0$ for unit vectors $w_i\in\xi(x_i)$, $i=1,2$. By \ref{A6} both lines $\xi(x_i)$ are contained in $\ker\xi^*(y)$, so $x_1=y=x_2$, a contradiction. For $w$ as in the claim, $\rho(\gamma)w$ also lies on a line in $L(\rho)$, and
+$\|\bar\rho(\gamma)(w\bmod\ell)\|\asymp\|\rho(\gamma)w\|\asymp\sigma_1(\rho(\gamma))\|w\bmod\ell\|$. Hence $\sigma_1(\bar\rho(\gamma))\asymp\sigma_1(\rho(\gamma))$; the upper bound is clear, because $\bar\rho(\gamma)$ acts on a quotient of $V$. Applying this to $\gamma^{-1}$ we get $\sigma_2(\bar\rho(\gamma))\asymp\sigma_3(\rho(\gamma))$.
+The product of the singular values of $\bar\rho(\gamma)$ is $|t(\gamma)|^{-1}$ and that of $\rho(\gamma)$ is $1$. So $\sigma_2(\rho(\gamma))\asymp|t(\gamma)|$, and $\sigma_1(\rho(\gamma))=|t(\gamma)|^{-1/2}\sigma_1(\hat\rho_0(\gamma))$ up to a bounded factor, and similarly for $\sigma_3$. By \eqref{eq:gaps},
+$\sigma_1/\sigma_2(\hat\rho_0(\gamma))\asymp\sigma_1/\sigma_3(\rho(\gamma))\ge C^{-1}e^{2c|\gamma|}$. Therefore $\hat\rho_0$ is discrete and faithful modulo a finite kernel, hence faithful, and its image acts cocompactly on $\Hb^2$, since a torsion-free Fuchsian group that is not cocompact is free. The surface $\hat\rho_0(\Gamma)\backslash\Hb^2$ is homotopy equivalent to a closed orientable surface, so it is orientable, and
+$\hat\rho_0(\Gamma)$ preserves the orientation of $\Hb^2$. This means that $\det\hat\rho_0=1$ and $t>0$. Finally $\sigma_1(\hat\rho_0(\gamma))\asymp e^{d(\gamma)/2}$. This proves \eqref{eq:redsing}. The eigenvalues of $\bar\rho(\gamma)$ have moduli $t(\gamma)^{-1/2}e^{\pm\ell(\gamma)/2}$.
+
+If $\rho$ preserves a projective line $\Pb(Q)$, we apply the first part to $\rho^*$, which fixes $[Q^\perp]$, and get $t^*$ and $\hat\rho_0$. Put $t=1/t^*$. Since $\sigma_i(\rho(\gamma))=\sigma_{4-i}(\rho^*(\gamma))^{-1}$, and similarly for the eigenvalues, the assertions for $\rho$ follow from those for $\rho^*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}]
+Part (1) is due to Barbot \cite[Proposition~4.7]{Bar10}. It is also contained in Lemma~\ref{lem:data}, whose uniform estimate \eqref{eq:redsing} is needed below. We use the surface $S$ of this lemma, so now $\Omega=T^1S$.
+
+(2) Let $\omega$ be a closed $1$-form on $S$ with $\int_\gamma\omega=\log t(\gamma)$, and let $\tilde\omega$ be its lift to $\Hb^2$. Then $\int_o^{\gamma o}\tilde\omega=\log t(\gamma)$. By \eqref{eq:redsing} and $\sigma_1\sigma_2\sigma_3=1$, for $1\le s\le2$,
+\begin{equation}\label{eq:redphi}
+\vf_s(\rho(\gamma))=\frac{\sigma_2}{\sigma_1}\Bigl(\frac{\sigma_3}{\sigma_1}\Bigr)^{s-1}=\sigma_2^{3/2}\Bigl(\frac{\sigma_3}{\sigma_1}\Bigr)^{s-1/2}\asymp\exp\Bigl(\int_o^{\gamma o}\tfrac32\,\tilde\omega-(s-\tfrac12)\,d(\gamma)\Bigr).
+\end{equation}
+By \ref{G1}, $\sum_\gamma\vf_s(\rho(\gamma))$ converges if $s-\frac12>P(\frac32\omega)$ and diverges if $s-\frac12<P(\frac32\omega)$. Let $m_L$ be the Liouville measure on $T^1S$. Its entropy is $1$, and it is invariant under the flip, so $\int\omega\,dm_L=0$. Hence $P(\frac32\omega)\ge1$. On the other hand, $\sigma_1/\sigma_2=\sigma_2^{-3/2}(\sigma_1/\sigma_3)^{1/2}$, so \eqref{eq:gaps} and
+\eqref{eq:redsing} give $c_1>0$ with $\frac32\log t(\gamma)\le(\frac12-c_1)d(\gamma)+C$ for all $\gamma$. Applying this to $\gamma^k$ and letting $k\to\infty$ we get $\frac32\log t(\gamma)\le(\frac12-c_1)\ell(\gamma)$. Since the invariant measures on closed orbits are dense \cite{Sig72},
+$\frac32\int\omega\,dm\le\frac12-c_1$ for every invariant probability measure $m$. As $h(m)\le1$, $P(\frac32\omega)\le\frac32-c_1$. This proves \eqref{eq:sAred}. If $t\equiv1$, then we can take $\omega=0$, and $P(0)=1$. Conversely, let $P(\frac32\omega)=1$. Then $m_L$ is an equilibrium state of
+$\frac32\omega$ and of $0$. Hence $\omega$ is cohomologous to a constant $k$, and $\log t(\gamma)=k\,\ell(\gamma)$ for all $\gamma$. Replacing $\gamma$ by $\gamma^{-1}$ we see that $k=0$ and $t\equiv1$.
+
+(3) If $\rho$ preserves no projective line, then $L(\rho)$ is not contained in a projective line by Lemma~\ref{lem:point}(3). Since $\sA(\rho)\ge\frac32$ by (2), Theorem~\ref{thm:SL3} gives $\dH L(\rho)=\dB L(\rho)=\sA(\rho)$. The second assertion follows from Lemma~\ref{lem:point}(2).
+
+(4) Let $\omega$ be harmonic and $p=P(\frac32\omega)$, so that $\sA(\rho)=\frac12+p$ by (2). By Lemma~\ref{lem:spectral} for the form $\frac32\omega$,
+\[\frac94\,\frac{\|\omega\|^2}{\Area(S)}\le p(p-1)\le\frac94\max_S|\omega|^2,\qquad p(p-1)=\frac94\,\frac{\|\omega\|^2}{\Area(S)}+O(\|\omega\|^4),\]
+and the two inequalities are strict if $\omega\ne0$. Since $p=\frac12+\sqrt{\frac14+p(p-1)}$, this gives \eqref{eq:bounds} and \eqref{eq:second}.
+\end{proof}
+
+\begin{lemma}\label{lem:spectral}
+Let $\omega$ be a harmonic $1$-form on the closed hyperbolic surface $S$, let $p=P(\omega)$, and let $\Delta=\operatorname{div}\operatorname{grad}$. There is a positive smooth function $\varphi$ on $S$ with
+\begin{equation}\label{eq:eigen}
+\Delta\varphi+2\langle\omega,d\varphi\rangle+|\omega|^2\varphi=p(p-1)\,\varphi .
+\end{equation}
+Moreover
+\[\frac{\|\omega\|^2}{\Area(S)}\ \le\ p(p-1)\ \le\ \max_S|\omega|^2,\]
+both inequalities are strict if $\omega\ne0$, and $p(p-1)=\|\omega\|^2/\Area(S)+O(\|\omega\|^4)$ as $\omega\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be a function on $\Hb^2$ whose differential is the lift of $\omega$. It is harmonic, and $h(\gamma z)=h(z)+\int_\gamma\omega$ for $\gamma\in\Gamma$. By \ref{G1} and \cite[Proposition~3.9]{PPS15} there is a Patterson density of dimension $p$ for $\Gamma$ and the function $v\mapsto\omega(v)$. This is a family $(\nu_z)_{z\in\Hb^2}$ of finite non-zero measures on $\partial\Hb^2$ with
+\[\gamma_*\nu_z=\nu_{\gamma z},\qquad\frac{d\nu_z}{d\nu_o}(x)=e^{h(o)-h(z)}\,\mathcal P(z,x)^p,\]
+where $\mathcal P(z,x)$ is the Poisson kernel, normalized by $\mathcal P(o,x)=1$. Hence $\varphi(z):=\nu_z(\partial\Hb^2)$ is a positive smooth function on $\Hb^2$ which is invariant under $\Gamma$. For every $x$ we have $\Delta\mathcal P(\cdot,x)^p=p(p-1)\mathcal P(\cdot,x)^p$. So the function
+$e^h\varphi=e^{h(o)}\int\mathcal P(\cdot,x)^p\,d\nu_o(x)$ satisfies $\Delta(e^h\varphi)=p(p-1)e^h\varphi$. Since $\Delta h=0$, the left side is $e^h$ times the left side of \eqref{eq:eigen}.
+
+For $\psi=\log\varphi$ we get
+\begin{equation}\label{eq:riccati}
+\Delta\psi+|d\psi+\omega|^2=p(p-1) .
+\end{equation}
+Harmonic forms are orthogonal to exact forms, so integration over $S$ gives
+\begin{equation}\label{eq:L2}
+p(p-1)\Area(S)=\|d\psi\|^2+\|\omega\|^2 .
+\end{equation}
+This is the lower bound. At a point where $\psi$ is maximal we have $d\psi=0$ and $\Delta\psi\le0$, and \eqref{eq:riccati} gives the upper bound. If one of the two bounds is an equality, then $\psi$ is constant. In the first case this is clear. In the second case $\Delta\psi+\langle2\omega+d\psi,d\psi\rangle=\max_S|\omega|^2-|\omega|^2\ge0$, and
+the strong maximum principle applies. Now \eqref{eq:riccati} says that $|\omega|$ is constant. Since $\omega$ has a zero, because the Euler characteristic of $S$ is not $0$, it follows that $\omega=0$.
+
+By \eqref{eq:eigen}, $-p(p-1)$ is the principal eigenvalue of the elliptic operator $-\Delta-2\langle\omega,d\,\cdot\,\rangle-|\omega|^2$, that is, the only eigenvalue with a positive eigenfunction. It is simple. For small $\omega$ the eigenfunction $\varphi$, normalized by $\int_S\varphi=\Area(S)$, is therefore a real analytic function of $\omega$ with values in the Sobolev space $H^2(S)$,
+and it is $1$ for $\omega=0$. Since $p(p-1)=O(\|\omega\|^2)$ by the bounds above, \eqref{eq:eigen} shows that its term of first order in $\omega$ is a harmonic function with mean $0$, hence it vanishes. So $\|d\psi\|=O(\|\omega\|^2)$, and the last assertion follows from \eqref{eq:L2}.
+\end{proof}
+
+The relation between the pressure of $\omega$ and the Laplace operator on functions with $F(\gamma z)=e^{\int_\gamma\omega}F(z)$ is well known in the study of closed geodesics in homology classes; compare \cite{PS87,KS88}, where unitary characters are used.
+
+\begin{remark}\label{rem:open}
+The pairs $(S,\omega)$ that occur in Theorem~\ref{thm:red} are exactly those with $\sup_m\int\frac32\,\omega\,dm<\frac12$, where $m$ runs through the invariant probability measures on $T^1S$. This is Barbot's theorem \cite[Theorem~1.1 and Proposition~4.7]{Bar10}: in his notation $\frac32\log t=-u$, and the condition says that the stable norm of $u$ is
+smaller than $\frac12$. The necessity was shown in the proof of (2). Conversely, suppose that the condition holds, let $\hat\rho_0$ be the Fuchsian representation that defines $S$, and let $c\colon\Gamma\to\Hom(\R^2,\R)$ be any map such that
+\[\rho=\begin{pmatrix}t^{-1/2}\hat\rho_0&0\\c&t\end{pmatrix}\]
+is a representation. The condition is invariant under $\omega\mapsto-\omega$, because the flip changes the sign of $\int\omega\,dm$. Choose $c_1>0$
+with $\sup_m\int\pm\frac32\omega\,dm<\frac12-c_1$. Since the space of invariant probability measures is compact, there is $C$
+with $\pm\int_0^T\frac32\,\omega(g_tv)\,dt\le(\frac12-c_1)T+C$ for all $v\in T^1S$ and $T\ge0$. For the geodesic segment from
+$o$ to $\gamma o$ this gives $\frac32|\log t(\gamma)|\le(\frac12-c_1)d(\gamma)+C$. So $\rho_\oplus:=t^{-1/2}\hat\rho_0\oplus t$
+is projective Anosov by \ref{A2}. Conjugation by $\diag(1,1,\tau)$, $\tau>0$, replaces $c$ by $\tau c$. Hence $\rho$ is conjugate
+to representations arbitrarily close to $\rho_\oplus$, and it is projective Anosov by \ref{A5}. By Lemma~\ref{lem:point} an
+invariant plane does not contain the line $0\oplus\R$, so it is the graph of some $X\in\Hom(\R^2,\R)$, and its invariance means
+$c=Xt^{-1/2}\hat\rho_0-tX$. So $\rho$ preserves no projective line if and only if the class of the cocycle
+$\gamma\mapsto c(\gamma)(t(\gamma)^{-1/2}\hat\rho_0(\gamma))^{-1}$ in $H^1(\Gamma,\Hom(\R^2,\R))$ does not vanish, where $\gamma$
+acts by $X\mapsto t(\gamma)X(t(\gamma)^{-1/2}\hat\rho_0(\gamma))^{-1}$. By \ref{A5} for the representations $\rho_\oplus$, the set
+of the pairs $(S,[\omega])$ is open in the product of the Teichm\"uller space and $H^1(\Gamma,\R)$.
+\end{remark}
+
+%==========================================================================================
+\section{Further results and open questions}\label{sec:answers}
+
+\subsection{Where the affinity exponent is analytic}
+\begin{proposition}\label{prop:analytic}
+Let $\Gamma$ be as in Section~\ref{ss:surf}, and let $(\rho_u)_{u\in U}$ be a real analytic family of projective Anosov representations $\rho_u\colon\Gamma\to\SL_3(\R)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The function $u\mapsto\sA(\rho_u)$ is continuous on $U$ (this is also proved in \cite[Theorem~1.2]{LPX}), and it is real analytic on the open set $\{u\in U:\sA(\rho_u)\ne1\}$.
+\item \textup{(Yao--Zhang \cite[Remark~5.5]{YZ26})} If $\Gamma$ is the fundamental group of a closed surface, then $u\mapsto\sA(\rho_u)$ is real analytic on $U$.
+\item If $\Gamma$ is a free group of finite rank at least two, then there is a real analytic family for which $u\mapsto\sA(\rho_u)$ is not real analytic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $u_0\in U$. By \cite[Proposition~6.2]{BCLS15} there are, for $u$ near $u_0$, H\"older functions $\mathfrak f_u$ on $\Omega$ of a fixed H\"older exponent which depend real analytically on $u$, and such that the integral of $\mathfrak f_u$ along the closed orbit
+of $\gamma$ is the logarithm of the largest modulus of an eigenvalue of $\rho_u(\gamma)$. By Liv\v sic's theorem $\mathfrak f_u$, $-\mathfrak f_u\circ\iota$ and $\mathfrak f_u\circ\iota-\mathfrak f_u$ are cohomologous to the functions $f_1,f_3,f_2$ of $\rho_u$, because the eigenvalues of
+$\rho_u(\gamma)$ have product $\pm1$. Cohomologous functions have the same pressure. So $P(F_s)$ is the pressure of
+\[-s\,(2\mathfrak f_u-\mathfrak f_u\circ\iota)\quad(s\le1),\qquad-(2\mathfrak f_u-\mathfrak f_u\circ\iota)-(s-1)(\mathfrak f_u+\mathfrak f_u\circ\iota)\quad(s\ge1).\]
+The pressure is a real analytic function on the space of H\"older functions; see \cite[Proposition~4.7]{PP90} and \cite[Section~3]{BCLS15}. Hence each of the two expressions defines a real analytic function of $(s,u)$, also for $s$ slightly larger than $2$. Its derivative with respect to $s$ is $-\int(f_1-f_2)\,dm$ or $-\int(f_1-f_3)\,dm$ for some
+invariant measure $m$, so it is negative. By Lemma~\ref{lem:pressure}, $\sA(\rho_u)$ is the unique zero of $s\mapsto P(F_s)$. The two expressions agree for $s=1$, so $P(F_s)$ is continuous in $(s,u)$ and strictly decreasing in $s$, and $\sA(\rho_u)$ is continuous in $u$. Where $\sA(\rho_u)\ne1$, the analyticity follows from the implicit function theorem.
+
+(2) In this case $L(\rho_u)$ is a topological circle. So $\sA(\rho_u)\ge1$ by Proposition~\ref{prop:upper}, and $\sA(\rho_u)$ is always the zero of the second expression.
+
+(3) Suppose first that $\Gamma$ has rank two. For $\rho_1=\rho_0\oplus1$ and a suitable base point the singular values of $\rho_1(\gamma)$ are $e^{d(\gamma)/2},1,e^{-d(\gamma)/2}$. Hence
+\begin{equation}\label{eq:sArho1}
+\sA(\rho_0\oplus1)=D_1(\delta(\rho_0))=\delta(\rho_0)+\tfrac12+\min\{\delta(\rho_0)-\tfrac12,0\}.
+\end{equation}
+For $0<\theta<2\pi/3$ consider the group generated by the reflections in three disjoint geodesics of $\Hb^2$ that are permuted by a rotation of order three and cut off arcs of length $\theta$ on the circle $\partial\Hb^2$. Its orientation-preserving subgroup is free of rank two and convex cocompact, and lifts to a representation
+$\rho_\theta\colon\Gamma\to\SL_2(\R)$ that depends real analytically on $\theta$. McMullen \cite[Theorems~3.1 and~3.5]{McM98} proved that $\delta(\rho_\theta)$ is a real analytic function of $\theta$, which tends to $0$ as $\theta\to0$ and to $1$ as $\theta\to2\pi/3$. So $\delta(\rho_\theta)-\frac12$ changes its sign at some $\theta_0$.
+If $\sA(\rho_\theta\oplus1)$ were real analytic near $\theta_0$, then so would be $\min\{\delta(\rho_\theta)-\frac12,0\}$. This function vanishes on one side of $\theta_0$, and not on the other, a contradiction. A free group of rank $k\ge2$ is isomorphic to a subgroup of index $k-1$ of $\Gamma$, and $\sA$ does not change under restriction to a subgroup of finite index. So the restrictions of the representations
+$\rho_\theta\oplus1$ give such a family for every free group of finite rank at least two.
+\end{proof}
+
+\begin{remark}
+In general $\sA$ has a corner where it crosses the value $1$. Let $(\rho_u)$ be a real analytic one-parameter family with $\sA(\rho_{u_0})=1$, let $m$ be the equilibrium state of $F_1$ for $\rho_{u_0}$, and suppose that the derivative $q$ of $u\mapsto P(F_1)$ at $u_0$ is not $0$. By the implicit function theorem the one-sided
+derivatives of $\sA(\rho_u)$ at $u_0$ are $q/\chi_2(m)$, on the side where $\sA<1$, and $q/\chi_3(m)$, on the side where $\sA>1$. They are different, because $0<\chi_2(m)<\chi_3(m)$.
+\end{remark}
+
+\subsection{The questions of Li, Pan and Xu}
+We complete the answers given in the introduction. Let $\Gamma$ be the fundamental group of a closed orientable surface of genus at least two.
+
+(Q1) Let $\rho$ be a reducible representation near $\rho_1=\rho_0\oplus1\in\Hom(\Gamma,\SL_3(\R))$. If $\rho$ preserves a projective line, then $\dH L(\rho)=1$ by Lemma~\ref{lem:point}. Otherwise $L(\rho)$ is not contained in a line, and $|\dH L(\rho)-\frac32|\le\eps$ by Theorem~\ref{thm:jump}. The same applies to the dual representation, which preserves a projective line if and only
+if $\rho$ fixes a point. So all entries of the table in \cite[Section~1]{LPX} are correct, including those with question marks.
+
+(Q2) Let $\rho\colon\Gamma\to\SL_3(\R)$ be projective Anosov. If $\rho$ is irreducible, then $\dH L(\rho)=\sA(\rho)$ by \cite[Theorem~1.2]{LPX}. If $\rho$ is reducible, then by Theorem~\ref{thm:red}(3) $\dH L(\rho)<\sA(\rho)$ if and only if $\rho$ preserves a projective line. Let now $n\ge4$, and let $\rho\in\Hom(\Gamma,\SL_n(\R))$ be $\eps$-pinched. The singular values of $\rho(\gamma)$ satisfy the bounds
+\eqref{eq:sigmas} with $r=n-2$ and the analogous bounds in the opposite direction. As in the proof of Proposition~\ref{prop:pinched} we get $|\sA(\rho)-D_{n-2}(1)|\le16\eps$, and $D_{n-2}(1)=2$. Hence $\sA(\rho)-\dH L(\rho)$ is close to $1$, $\frac12$ or $0$, according to whether $L(\rho)$ spans a line, a plane, or more.
+
+(Q3) See Proposition~\ref{prop:analytic}. (Q4) If $\rho\colon\Gamma\to\SL_3(\R)$ is irreducible, projective Anosov and not in the Hitchin component, then $\sA(\rho)\ge\dH L(\rho)>1$ by \cite{Yao26}. (Q5) See Theorems~\ref{thm:SL3} and~\ref{thm:crit} and the proof of Corollary~\ref{cor:exact}.
+
+\subsection{A question of Bobb and Farre}\label{ss:BF}
+Let $k\ge2$, let $\Gamma$ be a torsion-free group, and let $\rho\colon\Gamma\to\SL_{k+1}(\R)$ be a faithful representation such that $\rho(\Gamma)$ divides a properly and strictly convex open set $\Omega_\rho\subset\Pb(\R^{k+1})$, that is, $\rho(\Gamma)$ is discrete, preserves $\Omega_\rho$, and acts cocompactly on it. Bobb and Farre
+\cite{BF26} study representations
+\begin{equation}\label{eq:coaffine}
+\eta(\gamma)=\begin{pmatrix}\chi(\gamma)\rho(\gamma)&0\\ c(\gamma)&1\end{pmatrix}\in\GL_{k+2}(\R),\qquad\chi\colon\Gamma\to(0,\infty)\ \text{a homomorphism},
+\end{equation}
+on the boundary of the set of projective Anosov representations. For a large class of them they define a limit set $\Lambda(\eta)$ and prove that $\dH\Lambda(\eta)=k$. They ask whether $\dH L(\eta_j)\to\dH\Lambda(\eta)$ if $\eta_j$ are projective Anosov representations of the same form that converge to $\eta$
+\cite[last section]{BF26}. The answer is negative for the whole class.
+
+\begin{proposition}\label{prop:BF}
+Let $\eta$ be as in \eqref{eq:coaffine}, and let $\eta_j$ be projective Anosov representations of the form \eqref{eq:coaffine}, with $\rho_j,\chi_j,c_j$ in place of $\rho,\chi,c$, such that $\eta_j\to\eta$ as $j\to\infty$. Then
+\[\limsup_{j\to\infty}\dH L(\eta_j)\le\limsup_{j\to\infty}\sA(\eta_j)<k .\]
+\end{proposition}
+
+\begin{proof}
+For a matrix $g$ let $\lambda_i(g)$ be the logarithm of the $i$-th largest modulus of an eigenvalue. By Benoist \cite{Ben04} (see also \cite[Proposition~6.1]{GW12}), $\Gamma$ is hyperbolic, $\rho$ is projective Anosov with limit set $\partial\Omega_\rho$, and the geodesic flow $(g_t)$ of the Hilbert metric on the compact quotient $X$ of the unit tangent bundle of $\Omega_\rho$ is a topologically transitive Anosov
+flow of class $C^{1+\alpha}$. Its closed orbits correspond to the conjugacy classes of $\Gamma\setminus\{1\}$, and the logarithm of the unstable Jacobian along the closed orbit of $\gamma$ is $\sum_{i=2}^k(\lambda_1-\lambda_i)(\rho(\gamma))$. The facts \ref{A1}--\ref{A6} hold for all hyperbolic groups, with this flow in place of the geodesic flow on $\Omega$.
+
+\emph{The functions.} As in Section~\ref{sec:SL3}, the norms of the flow on the line bundles $E^+$ and $E^-$ of $\rho$ define H\"older functions $f_+$ and $f_-$ on $X$ whose integrals along the closed orbit of $\gamma$ are $\lambda_1(\rho(\gamma))$ and $\lambda_{k+1}(\rho(\gamma))$. Since $\chi_j^{k+1}=\det\eta_j\to\det\eta=\chi^{k+1}$, we have
+$\chi_j\to\chi$ and $\rho_j\to\rho$. So $\rho_j$ is projective Anosov for large $j$, and as in the proof of Lemma~\ref{lem:near} the norms for $\rho_j$ can be chosen such that the corresponding H\"older functions $f_{+,j}$ and $f_{-,j}$ on $X$ converge uniformly to $f_+$ and $f_-$. By integration of closed $1$-forms on $\Omega_\rho/\rho(\Gamma)$ we get H\"older functions $w_j$ and $w$ on $X$
+whose integrals along the closed orbit of $\gamma$ are $\log\chi_j(\gamma)$ and $\log\chi(\gamma)$, and we can choose them such that $w_j\to w$ uniformly.
+
+The line $\ell=\R e_{k+2}$ is invariant under $\eta_j$. As in Lemma~\ref{lem:point}(1), $[\ell]\notin L(\eta_j)$. So for $\gamma\ne1$ the attracting line of $\eta_j(\gamma)$ is not $\ell$, and therefore $\lambda_1(\rho_j(\gamma))+\log\chi_j(\gamma)>0$. Letting $j\to\infty$ we see that all integrals of $f_++w$ along closed orbits are non-negative. The invariant measures on closed orbits are dense in the space of
+invariant probability measures \cite{Sig72}. So $\int(f_++w)\,dm\ge0$ for every invariant probability measure $m$.
+
+\emph{A negative pressure.} Let $J=-kf_+-f_-$. Since the numbers $\lambda_i(\rho(\gamma))$ have sum $0$, the integral of $J$ along the closed orbit of $\gamma$ is $-\sum_{i=2}^k(\lambda_1-\lambda_i)(\rho(\gamma))$. By Liv\v sic's theorem $J$ is cohomologous to minus the logarithm of the unstable Jacobian, and $P(J)\le0$ by Ruelle's inequality.
+We claim that $P(J-f_+-w)<0$. Let $m$ be the equilibrium state of $J-f_+-w$. Then
+\[P(J-f_+-w)=h(m)+\int J\,dm-\int(f_++w)\,dm\le P(J)-\int(f_++w)\,dm\le0 .\]
+Suppose that $P(J-f_+-w)=0$. Then $P(J)=0$, $\int(f_++w)\,dm=0$, and $m$ is also the equilibrium state of $J$. So $f_++w$ is cohomologous to a constant \cite{BR75}, and this constant is $0$. Hence $\lambda_1(\rho(\gamma))+\log\chi(\gamma)=0$ for all $\gamma$. Adding this for $\gamma$ and $\gamma^{-1}$ we get
+$\lambda_1(\rho(\gamma))+\lambda_1(\rho(\gamma^{-1}))=0$. This is impossible for $\gamma\ne1$, because both numbers are positive.
+
+\emph{Convergence of the series.} The pressure is continuous for the uniform norm. So there are $\kappa\in(0,1)$ and $j_0$ such that $P(G_j)<0$ for all $j\ge j_0$, where
+\[G_j:=-(k+1)f_{+,j}-f_{-,j}-w_j+\kappa(f_{+,j}-f_{-,j}).\]
+Fix $j\ge j_0$, and write $\sigma_i(\gamma)$ for $\sigma_i(\eta_j(\gamma))$. Since $[\ell]\notin L(\eta_j)$, the argument in the proof of Lemma~\ref{lem:data} gives $\sigma_1(\gamma)\asymp\chi_j(\gamma)\,\sigma_1(\rho_j(\gamma))$ and, applied to $\gamma^{-1}$, $\sigma_{k+2}(\gamma)\asymp\chi_j(\gamma)\,\sigma_{k+1}(\rho_j(\gamma))$. As $|\det\eta_j(\gamma)|=\chi_j(\gamma)^{k+1}$, we get
+\[\vf_k(\eta_j(\gamma))=\frac{\sigma_2(\gamma)\cdots\sigma_{k+1}(\gamma)}{\sigma_1(\gamma)^k}=\frac{|\det\eta_j(\gamma)|}{\sigma_1(\gamma)^{k+1}\,\sigma_{k+2}(\gamma)}\asymp\frac1{\chi_j(\gamma)\,\sigma_1(\rho_j(\gamma))^{k+1}\,\sigma_{k+1}(\rho_j(\gamma))},\]
+\[\vf_{k-\kappa}(\eta_j(\gamma))=\vf_k(\eta_j(\gamma))\Bigl(\frac{\sigma_1(\gamma)}{\sigma_{k+1}(\gamma)}\Bigr)^\kappa\le\vf_k(\eta_j(\gamma))\Bigl(\frac{\sigma_1(\gamma)}{\sigma_{k+2}(\gamma)}\Bigr)^\kappa\asymp\vf_k(\eta_j(\gamma))\Bigl(\frac{\sigma_1(\rho_j(\gamma))}{\sigma_{k+1}(\rho_j(\gamma))}\Bigr)^\kappa .\]
+Let $o\in\Omega_\rho$. For $\gamma\in\Gamma$ choose a unit vector $v_\gamma$ at $o$ and $T_\gamma\ge0$ such that the base point of $g_{T_\gamma}v_\gamma$ is $\rho(\gamma)o$. As in Lemma~\ref{lem:sing}, $\log\sigma_1(\rho_j(\gamma))$ and $\log\sigma_{k+1}(\rho_j(\gamma))$ are equal to the integrals of $f_{+,j}$ and $f_{-,j}$ along the orbit segment $(g_tv_\gamma)_{0\le t\le T_\gamma}$, up to bounded
+errors, and $\log\chi_j(\gamma)$ is equal to the integral of $w_j$. So $\vf_{k-\kappa}(\eta_j(\gamma))\le C_j\exp\int_0^{T_\gamma}G_j(g_tv_\gamma)\,dt$. For small $\zeta>0$ the vectors $v_\gamma$ with $i\le T_\gamma<i+1$ form a union of a bounded number of $(i,\zeta)$-separated sets for the flow on $X$, because $\Gamma$ acts freely, properly and cocompactly on $\Omega_\rho$. Hence the sum of
+$\exp\int_0^{T_\gamma}G_j(g_tv_\gamma)\,dt$ over these $\gamma$ is at most $e^{iP(G_j)/2}$ for all large $i$, and $\sum_\gamma\vf_{k-\kappa}(\eta_j(\gamma))<\infty$. So $\dH L(\eta_j)\le\sA(\eta_j)\le k-\kappa$ for all $j\ge j_0$ by \cite[Theorem~B]{PSW23}.
+\end{proof}
+
+Theorem~\ref{thm:red} shows the same phenomenon in $\SL_3(\R)$, with exact values. Let $\rho_j$ be representations as in Theorem~\ref{thm:red} that preserve no projective line, with the same surface $S$ and with $1$-forms $\omega_j\to\omega$, and suppose that $\sup_m\int\frac32\omega\,dm=\frac12$, so that the limit is not Anosov. Then
+$\dH L(\rho_j)\to\frac12+P(\frac32\omega)$, and this number is smaller than $2$: an equilibrium state $m$ of $\frac32\omega$ with $P(\frac32\omega)=\frac32$ would have $h(m)=1$ and $\int\frac32\omega\,dm=\frac12$, but the only invariant measure of entropy $1$ is the Liouville measure, for which the integral is $0$. On the other hand, Bobb and Farre
+remark that, under a condition on the extension class, the limit set of a limit of such representations $\rho_j$ is the whole projective plane \cite[Section~1]{BF26}.
+
+\subsection{Open questions}
+\begin{question}
+Let $\rho$ be a representation near $\rho_1=\rho_0\oplus1_{n-2}$ whose limit set spans a projective subspace $\Pb(W)$ of dimension at least three. Is $\dH L(\rho)=\sA(\rho|_W)$?
+\end{question}
+Theorem~\ref{thm:jump} gives this up to $\eps$, and Theorem~\ref{thm:iso} gives it for representations with the same eigenvalue moduli as $\rho_1$. In general the middle exponents are different from each other, and one has to consider projections from larger subspaces than points.
+
+\begin{question}
+Let $\rho\colon\Gamma\to\SL_3(\R)$ be projective Anosov such that $L(\rho)$ spans $\Pb(\R^3)$. Does the Patterson--Sullivan measure of $\rho$ always have dimension $\sA(\rho)$?
+\end{question}
+By Theorem~\ref{thm:crit} the open cases have $\sA(\rho)<\frac32$ and $x>0$. For irreducible $\rho$ the equality $\dH L(\rho)=\sA(\rho)$ is known \cite{LPX}. For reducible representations of free groups it seems to be open. A recent result of Bright, Ren and Wang on radial projections \cite[Theorem~4]{BRW26}, applied with exponents $s<d^-$ for the centres and $t<d^+$, gives $b\ge\min\{1,d^+,\frac12(d^++d^-)\}$ in the plane. This is stronger than
+Proposition~\ref{prop:proj}(1) if $d^-<\min\{1,d^+\}$, but in the proof of Theorem~\ref{thm:crit} it leads to the same conditions (a) and (b).
+
+\begin{question}
+Let $\rho_0$ be Fuchsian and let $\rho_1=\bigoplus_i\operatorname{Sym}^{p_i-1}\rho_0$ with $p_1>p_2\ge p_3\ge\cdots$. What are the limit values of $\dH L(\rho)$ as $\rho\to\rho_1$?
+\end{question}
+For closed surface groups the affinity exponent of $\rho_1$ is $1$ if $p_2\le p_1-2$, it is $\frac32$ if $p_2=p_1-1>p_3$, and it is $2$ if $p_2=p_3=p_1-1$. In the first case the dimension tends to $1$, because the limit set is a topological circle. Theorem~\ref{thm:jump} answers the question when $p_1=2$.
+
+\begin{question}
+What is the analogue of Theorem~\ref{thm:jump} for a convex cocompact representation $\rho_0\colon\Gamma\to\SL_2(\mathbb C)$ and $\rho_1=\rho_0\oplus1_{n-2}\colon\Gamma\to\SL_n(\mathbb C)$?
+\end{question}
+Counting as in the introduction suggests the values $\delta$, $\min\{2\delta,\delta+1\}$ and $2\delta$, where $\delta\in(0,2]$ is the critical exponent of $\rho_0$. The proof would require a radial projection theorem for complex lines.
+
+\section*{Use of AI tools}
+The results of this paper were obtained with extensive use of AI. The statements, the proofs and the text were to a large extent produced by Anthropic's model Claude Opus~5.6, used through Claude Code, in work directed by the authors. The arguments were reviewed by separate instances of this model, which were asked to look for errors. At the time of posting, no human expert has refereed the arguments. The authors take full responsibility for the content.
+
+%==========================================================================================
+\begin{thebibliography}{GGKW17}
+
+\bibitem[Abr59]{Abr59}
+L.~M.~Abramov, \emph{On the entropy of a flow}, Dokl. Akad. Nauk SSSR \textbf{128} (1959), 873--875.
+
+\bibitem[AR97]{AR97}
+J.~W.~Anderson and A.~C.~Rocha, \emph{Analyticity of Hausdorff dimension of limit sets of Kleinian groups}, Ann. Acad. Sci. Fenn. Math. \textbf{22} (1997), 349--364.
+
+\bibitem[Bar01]{Bar01}
+T.~Barbot, \emph{Flag structures on Seifert manifolds}, Geom. Topol. \textbf{5} (2001), 227--266.
+
+\bibitem[Bar10]{Bar10}
+T.~Barbot, \emph{Three-dimensional Anosov flag manifolds}, Geom. Topol. \textbf{14} (2010), 153--191.
+
+\bibitem[BCLS15]{BCLS15}
+M.~Bridgeman, R.~Canary, F.~Labourie and A.~Sambarino, \emph{The pressure metric for Anosov representations}, Geom. Funct. Anal. \textbf{25} (2015), 1089--1179. arXiv:1301.7459.
+
+\bibitem[BCP26]{BCP26}
+J.~Brum, L.~Carvajales and R.~Potrie, \emph{Some deformation invariants of Anosov surface groups in $\SL_3(\R)$}, preprint, arXiv:2612.20756 (2026).
+
+\bibitem[BD25]{BD25}
+S.~Bronstein and C.~Davalo, \emph{Anosov deformations of Barbot representations}, preprint, arXiv:2502.09107 (2025).
+
+\bibitem[BDV95]{BDV95}
+C.~Bonatti, L.~J.~D\'iaz and M.~Viana, \emph{Discontinuity of the Hausdorff dimension of hyperbolic sets}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{320} (1995), 713--718.
+
+\bibitem[Ben04]{Ben04}
+Y.~Benoist, \emph{Convexes divisibles. I}, in: Algebraic groups and arithmetic, Tata Inst. Fund. Res., Mumbai, 2004, 339--374.
+
+\bibitem[BF26]{BF26}
+M.~Bobb and J.~Farre, \emph{Boundary of Anosov coaffine representations}, preprint, arXiv:2610.14897 (2026).
+
+\bibitem[BHR19]{BHR19}
+B.~B\'ar\'any, M.~Hochman and A.~Rapaport, \emph{Hausdorff dimension of planar self-affine sets and measures}, Invent. Math. \textbf{216} (2019), 601--659.
+
+\bibitem[Bow79]{Bow79}
+R.~Bowen, \emph{Hausdorff dimension of quasi-circles}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{50} (1979), 11--25.
+
+\bibitem[BPS19]{BPS19}
+J.~Bochi, R.~Potrie and A.~Sambarino, \emph{Anosov representations and dominated splittings}, J. Eur. Math. Soc. \textbf{21} (2019), 3343--3414.
+
+\bibitem[BR75]{BR75}
+R.~Bowen and D.~Ruelle, \emph{The ergodic theory of Axiom A flows}, Invent. Math. \textbf{29} (1975), 181--202.
+
+\bibitem[BRW26]{BRW26}
+P.~Bright, K.~Ren and H.~Wang, \emph{Sharp higher dimensional radial and Bourgain-type projection estimates}, preprint, arXiv:2612.31315 (2026).
+
+\bibitem[CT20]{CT20}
+R.~Canary and K.~Tsouvalas, \emph{Topological restrictions on Anosov representations}, J. Topol. \textbf{13} (2020), 1497--1520. arXiv:1904.02002.
+
+\bibitem[DMS25]{DMS}
+B.~Delarue, D.~Monclair and A.~Sanders, \emph{Locally homogeneous Axiom A flows I: projective Anosov subgroups and exponential mixing}, Geom. Funct. Anal. \textbf{35} (2025), 673--735. arXiv:2403.14257.
+
+\bibitem[Fal88]{Fal88}
+K.~J.~Falconer, \emph{The Hausdorff dimension of self-affine fractals}, Math. Proc. Cambridge Philos. Soc. \textbf{103} (1988), 339--350.
+
+\bibitem[FK18]{FK18}
+K.~Falconer and T.~Kempton, \emph{Planar self-affine sets with equal Hausdorff, box and affinity dimensions}, Ergodic Theory Dynam. Systems \textbf{38} (2018), 1369--1388.
+
+\bibitem[GGKW17]{GGKW17}
+F.~Gu\'eritaud, O.~Guichard, F.~Kassel and A.~Wienhard, \emph{Anosov representations and proper actions}, Geom. Topol. \textbf{21} (2017), 485--584. arXiv:1502.03811.
+
+\bibitem[GMT23]{GMT23}
+O.~Glorieux, D.~Monclair and N.~Tholozan, \emph{Hausdorff dimension of limit sets for projective Anosov representations}, J. \'Ec. polytech. Math. \textbf{10} (2023), 1157--1193.
+
+\bibitem[GW12]{GW12}
+O.~Guichard and A.~Wienhard, \emph{Anosov representations: domains of discontinuity and applications}, Invent. Math. \textbf{190} (2012), 357--438.
+
+\bibitem[HR22]{HR22}
+M.~Hochman and A.~Rapaport, \emph{Hausdorff dimension of planar self-affine sets and measures with overlaps}, J. Eur. Math. Soc. \textbf{24} (2022), 2361--2441.
+
+\bibitem[KLP17]{KLP17}
+M.~Kapovich, B.~Leeb and J.~Porti, \emph{Anosov subgroups: dynamical and geometric characterizations}, Eur. J. Math. \textbf{3} (2017), 808--898.
+
+\bibitem[KS88]{KS88}
+A.~Katsuda and T.~Sunada, \emph{Homology and closed geodesics in a compact Riemann surface}, Amer. J. Math. \textbf{110} (1988), 145--155.
+
+\bibitem[Lab06]{Lab06}
+F.~Labourie, \emph{Anosov flows, surface groups and curves in projective space}, Invent. Math. \textbf{165} (2006), 51--114.
+
+\bibitem[Lah25]{Lah25}
+M.~Lahn, \emph{Reducible suspensions of Anosov representations}, Groups Geom. Dyn. (2025), published online. arXiv:2312.09886.
+
+\bibitem[Led92]{Led92}
+F.~Ledrappier, \emph{On the dimension of some graphs}, in: Symbolic dynamics and its applications, Contemp. Math. \textbf{135}, Amer. Math. Soc., 1992, 285--293.
+
+\bibitem[LL25]{LL25}
+F.~Ledrappier and P.~Lessa, \emph{Dimension gap and variational principle for Anosov representations}, J. \'Ec. polytech. Math. \textbf{12} (2025), 71--100. arXiv:2310.13465.
+
+\bibitem[LPX]{LPX}
+J.~Li, W.~Pan and D.~Xu, \emph{On the dimension of limit sets on $\mathbb{P}(\R^3)$ via stationary measures: the theory and applications}, preprint, arXiv:2311.10265.
+
+\bibitem[LPZ26]{LPZ26}
+J.~Li, W.~Pan and Z.~Zhang, \emph{Dimension of affine iterated function systems on $\R^d$}, preprint, arXiv:2610.15485 (2026).
+
+\bibitem[LY85]{LY2}
+F.~Ledrappier and L.-S.~Young, \emph{The metric entropy of diffeomorphisms. Part II: Relations between entropy, exponents and dimension}, Ann. of Math. (2) \textbf{122} (1985), 540--574.
+
+\bibitem[Mat95]{Mat95}
+P.~Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Stud. Adv. Math. \textbf{44}, Cambridge Univ. Press, 1995.
+
+\bibitem[McM98]{McM98}
+C.~T.~McMullen, \emph{Hausdorff dimension and conformal dynamics. III: Computation of dimension}, Amer. J. Math. \textbf{120} (1998), 691--721.
+
+\bibitem[MS19]{MS19}
+I.~D.~Morris and P.~Shmerkin, \emph{On equality of Hausdorff and affinity dimensions, via self-affine measures on positive subsystems}, Trans. Amer. Math. Soc. \textbf{371} (2019), 1547--1582.
+
+\bibitem[OSW24]{OSW24}
+T.~Orponen, P.~Shmerkin and H.~Wang, \emph{Kaufman and Falconer estimates for radial projections and a continuum version of Beck's theorem}, Geom. Funct. Anal. \textbf{34} (2024), 164--201. arXiv:2209.00348.
+
+\bibitem[PP90]{PP90}
+W.~Parry and M.~Pollicott, \emph{Zeta functions and the periodic orbit structure of hyperbolic dynamics}, Ast\'erisque \textbf{187--188} (1990).
+
+\bibitem[PPS15]{PPS15}
+F.~Paulin, M.~Pollicott and B.~Schapira, \emph{Equilibrium states in negative curvature}, Ast\'erisque \textbf{373} (2015). arXiv:1211.6242.
+
+\bibitem[PS71]{PS71}
+C.~Pugh and M.~Shub, \emph{Ergodic elements of ergodic actions}, Compositio Math. \textbf{23} (1971), 115--122.
+
+\bibitem[PS87]{PS87}
+R.~Phillips and P.~Sarnak, \emph{Geodesics in homology classes}, Duke Math. J. \textbf{55} (1987), 287--297.
+
+\bibitem[PSW21]{PSW21}
+M.~B.~Pozzetti, A.~Sambarino and A.~Wienhard, \emph{Conformality for a robust class of non-conformal attractors}, J. Reine Angew. Math. \textbf{774} (2021), 1--51.
+
+\bibitem[PSW23]{PSW23}
+M.~B.~Pozzetti, A.~Sambarino and A.~Wienhard, \emph{Anosov representations with Lipschitz limit set}, Geom. Topol. \textbf{27} (2023), 3303--3360. arXiv:1910.06627.
+
+\bibitem[Qui02]{Qui02b}
+J.-F.~Quint, \emph{Mesures de Patterson--Sullivan en rang sup\'erieur}, Geom. Funct. Anal. \textbf{12} (2002), 776--809.
+
+\bibitem[Rap18]{Rap18}
+A.~Rapaport, \emph{On self-affine measures with equal Hausdorff and Lyapunov dimensions}, Trans. Amer. Math. Soc. \textbf{370} (2018), 4759--4783.
+
+\bibitem[Ren23]{Ren23}
+K.~Ren, \emph{Discretized radial projections in $\R^d$}, preprint, arXiv:2309.04097.
+
+\bibitem[RS21]{RS21}
+H.~Ren and W.~Shen, \emph{A dichotomy for the Weierstrass-type functions}, Invent. Math. \textbf{226} (2021), 1057--1100.
+
+\bibitem[Rue82]{Rue82}
+D.~Ruelle, \emph{Repellers for real analytic maps}, Ergodic Theory Dynam. Systems \textbf{2} (1982), 99--107.
+
+\bibitem[Sam14]{Sam14}
+A.~Sambarino, \emph{Quantitative properties of convex representations}, Comment. Math. Helv. \textbf{89} (2014), 443--488.
+
+\bibitem[SW25]{SW25}
+P.~Shmerkin and H.~Wang, \emph{On the distance sets spanned by sets of dimension $d/2$ in $\R^d$}, Geom. Funct. Anal.
+\textbf{35} (2025), 283--358. arXiv:2112.09044.
+
+\bibitem[Sig72]{Sig72}
+K.~Sigmund, \emph{On the space of invariant measures for hyperbolic flows}, Amer. J. Math. \textbf{94} (1972), 31--37.
+
+\bibitem[SS00]{SS00}
+R.~Sturman and J.~Stark, \emph{Semi-uniform ergodic theorems and applications to forced systems}, Nonlinearity \textbf{13} (2000), 113--143.
+
+\bibitem[Sta26]{Sta26}
+G.~Stamatiou, \emph{The critical exponent of the Falconer functional for Anosov representations}, preprint, arXiv:2608.17912 (2026).
+
+\bibitem[Tot66]{Tot66}
+H.~Totoki, \emph{Time changes of flows}, Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{20} (1966), 27--55.
+
+\bibitem[Yao26]{Yao26}
+Z.~Yao, \emph{Hausdorff dimension of Anosov subgroups' limit sets with special self-affine complexity}, preprint, arXiv:2604.18365 (2026).
+
+\bibitem[YZ26]{YZ26}
+Z.~Yao and J.~Zhang, \emph{Non-Hitchin Borel Anosov representations from surface groups to $\SL_{3k}\R$}, preprint, arXiv:2609.12809 (2026).
+
+\end{thebibliography}
+
+\end{document}

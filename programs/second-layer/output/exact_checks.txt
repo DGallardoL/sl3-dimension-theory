@@ -1,0 +1,17 @@
+$ python3 exact_checks.py
+M1 M2^3 M1 - M2 M1^3 M2 = 0 mod quartic: True
+quartic irreducible over Q: True
+rho 4.44378299797 a 0.116098104069 K 4.95416576496 4 log 3 4.39444915467
+two-state example: all 3^n beliefs different for n<=9: True
+   class of the belief = last letter (or zero for *^n): True
+   phi_*(0)=0: True  phi_0(0)= 1/3  phi_1(0)= -1/3
+Theorem 29.4, nine strict inequalities: True 9
+Theorem 28.8, det P 69/200  pi P = pi True
+   D0 D1^-1 = [43/42, 14/43, 15/4]  rows sum [1, 1, 1]
+Table 1 (8, 1, 1) (3, 1, 1) case (b) at 7: True  sums 1 1
+Table 1 (98, 1, 1) (2, 99, 99) case (a) at 11: True  sums 1 1
+Table 1 (78, 11, 11) (158, 21, 21) case (b) at 67: True  sums 1 1
+Table 1 (3, 1, 1) (126, 37, 37) case (a) at 37: True  sums 1 1
+Table 1 (14, 3, 3) (3, 1, 1) case (b) at 11: True  sums 1 1
+Corollary 23.7(a) at 17 (case a): True
+Corollary 23.7(b) at 2 (case a): True

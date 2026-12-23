@@ -1,0 +1,10 @@
+$ python3 intersect_cert.py 3/4 1/8 1/8 17/40 17/40 3/20 && python3 verify_intersect.py intersect_cert_cells.json
+model P=(3/4,1/8,1/8) q=(17/40,17/40,3/20); integer matrices = 320 * M_y: [[[102, 17, 17], [6, 36, 6], [17, 17, 102]], [[102, 17, 17], [17, 102, 17], [6, 6, 36]], [[36, 6, 6], [17, 102, 17], [17, 17, 102]]]
+(0) all M_y entries > 0: True
+(0) checked exactly: M_y^{-1} e_j  ||  P^{-T} e_j  for all y, j  (so F_y^{-1}(Delta) = P^{-T}(Delta) for every y)
+(0) checked exactly: R M_0 R = M_1 and R M_2 R = M_2 for the reflection R = swap(b1, b2)  (so R F_0 R = F_1, R K = K)
+witness cylinders: all 729 level-6 triangles F_w(Delta), exact integer vertices (0.0s)
+(1) cells certified: 84, cells inside open cone(D') skipped (exact test): 1, FAILED: 0  (1s)
+(3) witness F_u(Delta) subset {b1 < b2}: u = (0, 0);   witness F_v(Delta) subset {b1 > b2}: v = (0, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 0)
+VERDICT: F_0(K) cap F_1(K) != empty is CERTIFIED
+verified: 84 certified cells + 1 skipped cells form a complete partition of P^2; all witness determinants >= 0; mirror witnesses OK  =>  F_0(K) cap F_1(K) != empty  [model ['3/4', '1/8', '1/8', '17/40', '17/40', '3/20']]

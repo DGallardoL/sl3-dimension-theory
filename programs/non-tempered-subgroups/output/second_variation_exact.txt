@@ -1,0 +1,6 @@
+$ python3 second_variation_exact.py
+N(tau0) v = 0 exactly
+q1 q2 = (Fraction(8, 1), Fraction(8, 3), Fraction(-8, 9), Fraction(-8, 9)) = 0.043296173695843265
+equal to (72+24 s5-8(1+s5) r)/9 exactly: True
+2||f+|| ||h+|| = sqrt(q1 q2)/(4 pi/15) = 0.2483740126251883
+closed form identical: True

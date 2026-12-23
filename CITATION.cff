@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "Please cite the paper that you use. The four papers are listed under references."
+title: "Dimension of stationary measures and limit sets in SL_3(R): four preprints and their programs"
+authors:
+  - family-names: "Gallardo Loya"
+    given-names: "Damian"
+  - family-names: "Medina"
+    given-names: "Eduardo"
+version: "1.0"
+date-released: "2026-12-22"
+url: "https://github.com/DGallardoL/sl3-dimension-theory"
+license:
+  - CC-BY-4.0
+  - MIT
+references:
+  - type: article
+    title: "Non-tempered Borel Anosov subgroups of SL(3,R)"
+    authors:
+      - family-names: "Gallardo Loya"
+        given-names: "Damian"
+      - family-names: "Medina"
+        given-names: "Eduardo"
+    status: preprint
+    year: 2026
+    url: "https://github.com/DGallardoL/sl3-dimension-theory/blob/main/papers/non-tempered-subgroups.pdf"
+  - type: article
+    title: "The second Ledrappier-Young layer for random walks on SL_3(R): a projective Hochman-Rapaport theorem"
+    authors:
+      - family-names: "Gallardo Loya"
+        given-names: "Damian"
+      - family-names: "Medina"
+        given-names: "Eduardo"
+    status: preprint
+    year: 2026
+    url: "https://github.com/DGallardoL/sl3-dimension-theory/blob/main/papers/second-layer.pdf"
+  - type: article
+    title: "Dimensions of stationary measures and limit sets on the flag variety of R^3"
+    authors:
+      - family-names: "Gallardo Loya"
+        given-names: "Damian"
+      - family-names: "Medina"
+        given-names: "Eduardo"
+    status: preprint
+    year: 2026
+    url: "https://github.com/DGallardoL/sl3-dimension-theory/blob/main/papers/flag-variety.pdf"
+  - type: article
+    title: "The dimension jump for limit sets of Anosov representations in SL_n(R)"
+    authors:
+      - family-names: "Gallardo Loya"
+        given-names: "Damian"
+      - family-names: "Medina"
+        given-names: "Eduardo"
+    status: preprint
+    year: 2026
+    url: "https://github.com/DGallardoL/sl3-dimension-theory/blob/main/papers/dimension-jump.pdf"

@@ -1,0 +1,16 @@
+$ python3 rigorous_numbers.py 3/4 1/8 1/8 17/40 17/40 3/20 11 6
+model P=(3/4,1/8,1/8) q=(17/40,17/40,3/20)
+(a) entropy sandwich n=11: 1.09497834452 <= h <= 1.09497926903   (interval arithmetic, 36s)
+(b) det P = 25/64;  K = -log(q0 q1 q2 det P) in [4.5484594634928, 4.5484594634928]
+    S = chi1 + chi2 = K - 3h in [1.263521656, 1.26352443]
+    4h < K (h < S, so KY(h) < 2): True;   5h > K (=> h > S/2 >= chi1: high-entropy regime, KY(h) > 1): True
+(d) rigorous lower bound  KY(h) >= 2h/S >= 1.7332128
+   Birkhoff k=1: chi1 >= 0.3364722366  (9 blocks, 0s)
+   Birkhoff k=2: chi1 >= 0.3436237292  (81 blocks, 0s)
+   Birkhoff k=3: chi1 >= 0.3833616833  (729 blocks, 0s)
+   Birkhoff k=4: chi1 >= 0.3976771512  (6561 blocks, 0s)
+   Birkhoff k=5: chi1 >= 0.4165445641  (59049 blocks, 4s)
+   Birkhoff k=6: chi1 >= 0.4317690049  (531441 blocks, 41s)
+(c) best Birkhoff bound chi1 >= 0.431769
+(d) rigorous upper bound  KY(h) <= 1 + (h - c)/(S - c) <= 1.7973648
+    => 1.73321 <= KY(h) <= 1.79736

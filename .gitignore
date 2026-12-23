@@ -1,0 +1,10 @@
+count
+lyapunov_gap
+*.bin
+*.npy
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+intersect_cert_result.txt

@@ -1,0 +1,11 @@
+$ python3 two_state_histogram.py 14 200 && python3 two_state_histogram.py 22 120
+grid 2^14, cells 2^10: H(Y0|cell) = 0.44643
+grid 2^14, cells 2^12: H(Y0|cell) = 0.43854
+grid 2^14, cells 2^14: H(Y0|cell) = 0.43506
+grid 2^22, cells 2^10: H(Y0|cell) = 0.44643
+grid 2^22, cells 2^12: H(Y0|cell) = 0.43851
+grid 2^22, cells 2^14: H(Y0|cell) = 0.43468
+grid 2^22, cells 2^16: H(Y0|cell) = 0.43248
+grid 2^22, cells 2^18: H(Y0|cell) = 0.43118
+grid 2^22, cells 2^20: H(Y0|cell) = 0.43040
+grid 2^22, cells 2^22: H(Y0|cell) = 0.42995

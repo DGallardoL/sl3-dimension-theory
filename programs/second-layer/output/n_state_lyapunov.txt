@@ -1,0 +1,6 @@
+$ python3 n_state_lyapunov.py
+N=3 a=0.0833 eps=0.0909: h=0.7868  lam1=-0.7868 (should be -h)  chi1=2.1049  h/chi1=0.3738  detP=0.5625
+N=4 a=0.0625 eps=0.0833: h=0.9269  lam1=-0.9269 (should be -h)  chi1=2.4491  h/chi1=0.3784  detP=0.4219
+N=4 a=0.0500 eps=0.0500: h=0.7638  lam1=-0.7638 (should be -h)  chi1=3.1145  h/chi1=0.2452  detP=0.5120
+N=5 a=0.0500 eps=0.0667: h=0.9935  lam1=-0.9935 (should be -h)  chi1=2.8974  h/chi1=0.3429  detP=0.3164
+N=4 a=0.0800 eps=0.1500: h=1.1254  lam1=-1.1254 (should be -h)  chi1=1.7295  h/chi1=0.6507  detP=0.3144

@@ -1,0 +1,637 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Non-tempered Borel Anosov subgroups of SL(3,R)},pdfauthor={Damian Gallardo Loya, Eduardo Medina}}
+
+% ---------------------------------------------------------------- theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\allowdisplaybreaks
+
+% ---------------------------------------------------------------- macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Hq}{\mathbb{H}}
+\newcommand{\Oc}{\mathbb{O}}
+\newcommand{\hyp}{\mathbf{H}^2}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\slt}{\mathfrak{sl}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\hM}{\widehat{M}}
+\newcommand{\hm}{\widehat{m}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dA}{\,dA}
+\newcommand{\bk}{\backslash}
+
+\begin{document}
+
+\title[Non-tempered Borel Anosov subgroups]{Non-tempered Borel Anosov subgroups of $\SL(3,\R)$}
+\author{Damian Gallardo Loya}
+\author{Eduardo Medina}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 22E40; Secondary 22E46, 37D40, 58J50}
+\keywords{Anosov representations, growth indicator, critical exponent, tempered representations, Barbot representations}
+
+\begin{abstract}
+Kim, Minsky and Oh conjectured that the growth indicator of a Borel Anosov subgroup of a semisimple Lie group of higher rank is bounded by the half-sum $\rho$ of the positive roots. Lutsko, Weich and Wolf proved this for all groups except those whose restricted root system is of type $A_2$. We show that the conjecture fails for $\SL(3,\R)$: for every closed orientable hyperbolic surface $S$ there are Borel Anosov representations of $\pi_1(S)$ into $\SL(3,\R)$ with Zariski dense image $\Gamma$ and growth indicator $\psi_\Gamma\not\le\rho$. Equivalently, the representation of $\SL(3,\R)$ on $L^2(\Gamma\bk\SL(3,\R))$ is not tempered. There are also free groups with these properties. The examples are arbitrarily close to the representations $j\oplus1$, where $j\colon\pi_1(S)\to\SL(2,\R)$ is Fuchsian. For these the growth indicator is equal to $\rho$ on a ray, and we compute the second variation of the critical exponent at $j\oplus1$: it is given by the Petersson product of two holomorphic forms of weight~$3$, and takes both signs.
+\end{abstract}
+
+\maketitle
+
+%==========================================================================================
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a connected semisimple real algebraic group, $\kappa\colon G\to\fa^+$ its Cartan projection onto a closed Weyl chamber, and let $\rho$ be half the sum of the positive roots, counted with multiplicity. The \emph{growth indicator} of a discrete subgroup $\Gamma<G$, introduced by Quint \cite{Qui02}, is the homogeneous function $\psi_\Gamma\colon\fa^+\to\R\cup\{-\infty\}$,
+\[
+\psi_\Gamma(v)=\|v\|\inf_{\mathcal C\ni v}\tau_{\mathcal C},
+\]
+where $\mathcal C$ runs over the open cones containing $v$ and $\tau_{\mathcal C}$ is the abscissa of convergence of $\sum_{\gamma\in\Gamma,\,\kappa(\gamma)\in\mathcal C}e^{-s\|\kappa(\gamma)\|}$. One always has $\psi_\Gamma\le2\rho$, with equality for lattices. The stronger inequality $\psi_\Gamma\le\rho$ is of special interest because of its spectral meaning: it holds if and only if the unitary representation of $G$ on $L^2(\Gamma\bk G)$ is tempered. This was proved by Edwards and Oh \cite{EO23} for Zariski dense Borel Anosov subgroups and by Lutsko, Weich and Wolf \cite{LWW} for all discrete subgroups. We call $\Gamma$ \emph{tempered} if it has these properties.
+
+A subgroup of $G$ is \emph{Borel Anosov} if it is the image of a representation of a hyperbolic group that is Anosov with respect to a minimal parabolic subgroup \cite{Lab06,GW12}. In rank one these are the convex cocompact subgroups, and many of them violate the inequality $\psi_\Gamma\le\rho$. Kim, Minsky and Oh conjectured that in higher rank this does not happen.
+
+\smallskip
+\noindent\textbf{Conjecture} (\cite[Conjecture~1.14]{KMO24}). \emph{If $G$ has rank at least two, then $\psi_\Gamma\le\rho$ for every Borel Anosov subgroup $\Gamma<G$.}
+\smallskip
+
+They proved it for Zariski dense Anosov subgroups of products of groups $\SO(n_i,1)$ and, using the work of Potrie and Sambarino \cite{PS17}, for Zariski dense Hitchin subgroups of $\PSL(d,\R)$, $d\ge3$. Lutsko, Weich and Wolf \cite[Theorem~1.4]{LWW} proved it for all $G$ of real rank at least two that are not locally isomorphic to $\SL(3,\K)$ with $\K=\R,\C,\Hq$ or to $E_{6(-26)}$; these are the simple groups whose restricted root system is of type $A_2$. For them the conjecture remained open \cite{LWW,Wol25}. We show that it is false for $\SL(3,\R)$.
+
+\begin{theorem}\label{thm:main}
+Let $S$ be a closed oriented surface of genus at least two, let $j\colon\pi_1(S)\to\SL(2,\R)$ be a discrete and faithful representation, and let
+\[
+\sigma_0=j\oplus1\colon\pi_1(S)\to\SL(3,\R).
+\]
+Every neighbourhood of $\sigma_0$ in $\Hom(\pi_1(S),\SL(3,\R))$ contains a non-empty open set of representations $\sigma$ with the following properties: $\sigma$ is Borel Anosov, the group $\Gamma=\sigma(\pi_1(S))$ is Zariski dense in $\SL(3,\R)$, and $\psi_\Gamma(v)>\rho(v)$ for some $v\in\fa^+$. In particular $L^2(\Gamma\bk\SL(3,\R))$ is not tempered.
+\end{theorem}
+
+The representations $\sigma_0$ were studied by Barbot \cite{Bar10}, who proved that they are Borel Anosov. The first Zariski dense discrete subgroups of infinite covolume in a simple group of higher rank that are not tempered were found by Fr\k{a}czyk and Oh \cite{FO26} in $\SO(n,2)$. They are small deformations of a lattice $\Gamma_0<\SO(n,1)$, for which $\psi_{\Gamma_0}\not\le\rho$ already holds, and they are Anosov with respect to one maximal parabolic subgroup only. In our case the group $\sigma_0(\pi_1(S))$ is tempered, and it is exactly critical: $\psi=\rho$ on the ray that contains its limit cone. So the outcome depends on the direction of the deformation, and has to be decided by the second variation.
+
+For $G=\SL(3,\R)$ we have $\fa^+=\{v\in\R^3:v_1\ge v_2\ge v_3,\ \sum v_i=0\}$ and $\rho(v)=v_1-v_3$. For a discrete subgroup $\Gamma$ let
+\[
+\delta_\rho(\Gamma)=\inf\Bigl\{s\ge0:\sum_{\gamma\in\Gamma}e^{-s\rho(\kappa(\gamma))}<\infty\Bigr\}.
+\]
+By \cite[Lemma~III.1.3]{Qui02}, $\psi_\Gamma\le\rho$ if and only if $\delta_\rho(\Gamma)\le1$. We identify $\pi_1(S)$ with the lattice $j(\pi_1(S))<\SL(2,\R)$. For holomorphic forms $f,h$ of weight $3$ for this lattice let $\langle f,h\rangle$ be the normalised Petersson product, defined in Section~\ref{subsec:forms}, and let $A_{f,h}$ be the closed $1$-form with values in $\slt_3(\R)$ defined in \eqref{eq:Afh}. It represents a class in $H^1(\pi_1(S),\slt_3(\R)_{\sigma_0})$, whose components in $H^1(\pi_1(S),\R^2)$ and $H^1(\pi_1(S),(\R^2)^*)$ are the Eichler--Shimura classes of $f$ and of $h$.
+
+\begin{theorem}\label{thm:variation}
+Let $f$ and $h$ be holomorphic forms of weight $3$ for $j(\pi_1(S))$, not both zero, with $\Rea\langle f,h\rangle=0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a smooth path $\sigma_t$ in $\Hom(\pi_1(S),\SL(3,\R))$ that starts at $\sigma_0$ and whose derivative at $t=0$ represents the class of $A_{f,h}$.
+\item For every such path,
+\[
+\delta_\rho\bigl(\sigma_t(\pi_1(S))\bigr)=1-2\,\Ima\langle f,h\rangle\,t^2+o(t^2)\qquad(t\to0).
+\]
+\end{enumerate}
+\end{theorem}
+
+The condition $\Rea\langle f,h\rangle=0$ is necessary for (i); it is the vanishing of the cup product obstruction. If $h=if\ne0$, then $\langle f,h\rangle=-i\langle f,f\rangle$, the condition holds, and the critical exponent grows: it is $1+2\langle f,f\rangle t^2+o(t^2)$. This gives Theorem~\ref{thm:main}. If $h=-if$, then it decreases, and $\sigma_t$ is tempered. This second direction is the one of the cyclic Higgs bundles of Bronstein and Davalo \cite{BD25}, for which Yao and Zhang \cite{YZ26} recently proved an inequality that corresponds to $\delta_\rho(\sigma_t)\le1-ct^2$. In a suitable orthonormal frame the form $A_{f,-if}$ takes values in symmetric matrices and $A_{f,if}$ takes values in skew-symmetric matrices.
+
+\subsection{Consequences}
+Let $\Gamma=\sigma(\pi_1(S))$ be as in Theorem~\ref{thm:main}, put $\delta=\delta_\rho(\Gamma)$, and let $X=\SL(3,\R)/\SO(3)$.
+
+\begin{corollary}\label{cor:spectrum}
+We have $1<\delta\le\frac32$, and the bottom of the $L^2$-spectrum of the Laplace operator on $\Gamma\bk X$ is $(1-(\delta-1)^2)\|\rho\|^2<\|\rho\|^2$. It is not an eigenvalue.
+\end{corollary}
+
+The upper bound $\delta\le\frac32$ comes from property (T) \cite{Oh02,Qui03}. The formula for the bottom of the spectrum was proved by Wolf and Zhang \cite{WZ24} and in \cite[Section~6.2]{LWW}. In the terminology of \cite{LWW}, the point $(\delta-1)\rho$ belongs to the joint spectrum of $\Gamma\bk X$; so a spherical representation of the complementary series (or, if $\delta=\frac32$, the one at the end point of this series) is weakly contained in $L^2(\Gamma\bk\SL(3,\R))$. By \cite{EFLO24} it is not contained discretely.
+
+A torsion-free Borel Anosov subgroup of $\SL(3,\R)$ is a free group or the fundamental group of a closed surface \cite{CT20}. The conjecture fails for both types.
+
+\begin{corollary}\label{cor:free}
+There are free subgroups of finite rank of $\SL(3,\R)$ that are Borel Anosov, Zariski dense and not tempered.
+\end{corollary}
+
+\begin{remark}\label{rem:dim}
+Let $\Gamma$ be as in Theorem~\ref{thm:main}. Since $\psi_\Gamma$ is concave and invariant under the opposition involution, $\psi_\Gamma(v_0)=2\delta$ for $v_0=(1,0,-1)$. Hence the affinity exponent of $\Gamma$, that is, the infimum of all $s\ge1$ for which $\sum_{\gamma\in\Gamma}e^{-(\kappa_1-\kappa_2)(\gamma)-(s-1)(\kappa_1-\kappa_3)(\gamma)}$ converges, is at least $\delta+\frac12$, and by the theorem of Li, Pan and Xu \cite{LPX} the limit set of $\Gamma$ in the projective plane has Hausdorff dimension at least $\delta+\frac12>\frac32$. Yao and Zhang \cite{YZ26} found other small deformations of $\sigma_0$ for which this dimension is larger than $\frac32$. They are close to the representations $e^{\chi}j\oplus e^{-2\chi}$ with $\chi\in\Hom(\pi_1(S),\R)$ small, for which $\delta_\rho=1$. In \cite{Flag} we show that the Hausdorff dimension of the limit set in the flag variety of a Zariski dense Borel Anosov subgroup $\Gamma<\SL(3,\R)$ is equal to $1+\delta_\rho(\Gamma)$ if $\delta_\rho(\Gamma)\ge1$, and is at most $2$ otherwise. So for the groups of Theorem~\ref{thm:main} this limit set is a topological circle of Hausdorff dimension larger than $2$ in a manifold of dimension three.
+\end{remark}
+
+\begin{remark}\label{rem:margulis}
+The inequality $\psi_\Gamma\le\rho$ also plays a role for the action of $\Gamma$ on the Furstenberg boundary $G/P$. Margulis conjectured that a discrete subgroup $\Gamma$ of a simple group $G$ of higher rank is a lattice if it acts ergodically on $G/P$. Dey, Fr\k{a}czyk and Hurtado \cite{DFH26} proved that $\Gamma$ does not act ergodically on $G/P$ if $\psi_\Gamma<\rho$ on $\fa^+\smallsetminus\{0\}$, and they disproved the conjecture for $\SO(n,2)$, $n\ge3$. For $\SL(n,\R)$, $n\ge3$, it is open. Theorem~\ref{thm:main} shows that for $\SL(3,\R)$ it does not follow from the growth criterion of \cite{DFH26}. The groups of Theorem~\ref{thm:main} that are close to $\sigma_0$ do not act ergodically on the flag variety, because they act properly discontinuously on a non-empty open subset of it \cite{Bar10}.
+\end{remark}
+
+\subsection{Groups of type \texorpdfstring{$A_2$}{A2}}\label{subsec:A2}
+The excluded groups have a common feature. Let $\K$ be one of $\R,\C,\Hq,\Oc$, let $d=\dim_\R\K$, and let $G_\K=\SL(3,\K)$, where $\SL(3,\Oc)$ means $E_{6(-26)}$. All restricted roots of $G_\K$ have multiplicity $d$, so that $\rho(v)=d(v_1-v_3)$. The block subgroup $\SL(2,\K)$ is locally isomorphic to $\SO(d+1,1)$, and for a uniform lattice $\Gamma<\SL(2,\K)$ the growth indicator is \emph{equal} to $\rho$ on the ray that contains the limit cone. For $\K\ne\R$ these lattices are locally rigid in $G_\K$, up to the centraliser of $\SL(2,\K)$; for $\K=\R$ they have large deformation spaces, which is what we use. In Section~\ref{sec:A2} we also note that uniform lattices of the rank one subgroups $\Sp(2,1)<\SL(3,\Hq)$ and $F_{4(-20)}<E_{6(-26)}$ are Borel Anosov subgroups with $\psi_\Gamma\not\le\rho$. They are not Zariski dense, but they show that the conjecture, as stated, fails for these two groups as well. For $\SL(3,\C)$ we know only examples with equality, and the conjecture is open.
+
+\subsection{Outline}
+A representation $\sigma$ near $\sigma_0$ is the holonomy of a flat connection $d+A$ on a fixed bundle over $S$, with $A$ small. Along the geodesic flow of $S$ the connection has three invariant line fields, and $\rho(\kappa(\sigma(\gamma)))$ is, up to a bounded error, the integral of a continuous function $r_A$ along the geodesic segment that represents $\gamma$ (Section~\ref{sec:growth}). The Liouville measure $m$ has entropy one, so $\delta_\rho\ge1/\int r_A\,dm$, and to second order this is an equality. The integral of $r_A$ is computed to second order in Section~\ref{sec:second}. It has two contributions of the same size. One is an integral of correlations of $F_f$ and $F_h$ along the geodesic flow, which is explicit because $F_f$ and $F_h$ are lowest weight vectors in the discrete series. The other comes from the second-order term of $A$. This term depends on the path, but its contribution is determined by the flatness of $d+A$. Theorems~\ref{thm:main} and \ref{thm:variation} are proved in Section~\ref{sec:proofs}. In Section~\ref{sec:example} we describe an explicit one-parameter family, for a triangle group, in which non-tempered Borel Anosov groups occur.
+
+%==========================================================================================
+\section{Forms of weight three}\label{sec:forms}
+
+\subsection{Notation}\label{subsec:notation}
+We fix $S$ and $j$, and write $\Gamma$ for the torsion-free uniform lattice $j(\pi_1(S))<\SL(2,\R)$. So $S=\Gamma\bk\hyp$, where $\hyp=\{z=x+iy:y>0\}$ has the metric of curvature $-1$, and $\sigma_0(\gamma)=\gamma\oplus1$. For $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL(2,\R)$ let $J(g,z)=cz+d$, and let
+\begin{gather*}
+a_s=\begin{pmatrix}e^{s/2}&0\\0&e^{-s/2}\end{pmatrix},\qquad
+k_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\\
+J_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+H_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+H_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{gather*}
+Let $\hM=\Gamma\bk\SL(2,\R)$, with its invariant probability measure $\hm$. The flow $\Gamma g\mapsto\Gamma ga_s$ on $\hM$ is a double cover of the geodesic flow on the unit tangent bundle $M=T^1S=\Gamma\bk\PSL(2,\R)$, and $\hm$ projects to the normalised Liouville measure $m$. The geodesic flow has topological entropy one, and $m$ is its unique measure of maximal entropy.
+
+For $g\in\SL(2,\R)$ let $X_g\in T_{gi}\hyp$ be the unit vector $\frac{d}{ds}\big|_{s=0}ga_si$. Since $k_\theta$ acts on $T_i\hyp$ as multiplication by $J(k_\theta,i)^{-2}=e^{-2i\theta}$,
+\begin{equation}\label{eq:rotate}
+X_{gk_\theta}=\cos2\theta\;X_g+\sin2\theta\;X_{gk_{\pi/4}},
+\end{equation}
+and $(X_g,X_{gk_{\pi/4}})$ is an orthonormal basis of $T_{gi}\hyp$, which is negatively oriented. We write $dA$ for the area form. If a function on $\hM$ is invariant under $K=\{k_\theta\}$, then its integral with respect to $\hm$ is $\Area(S)^{-1}$ times its integral over $S$.
+
+For matrix-valued $1$-forms $A,B$ we put $(A\wedge B)(v,w)=A(v)B(w)-A(w)B(v)$.
+
+\subsection{Forms and their lifts}\label{subsec:forms}
+Let $\cS_3$ be the space of holomorphic functions $f\colon\hyp\to\C$ with $f(\gamma z)=J(\gamma,z)^3f(z)$ for all $\gamma\in\Gamma$. It is the space of holomorphic sections of $K_S\otimes L$, where $L$ is a square root of the canonical bundle $K_S$; so, for $S$ of genus $\mathsf g$, $\dim_\C\cS_3=2\mathsf g-2>0$ by the Riemann--Roch theorem. For $f\in\cS_3$ let
+\[
+F_f(g)=J(g,i)^{-3}f(gi)\qquad(g\in\SL(2,\R)).
+\]
+By the cocycle relation for $J$ and $J(k_\theta,i)=e^{i\theta}$, the function $F_f$ is left $\Gamma$-invariant and
+\begin{equation}\label{eq:weight}
+F_f(gk_\theta)=e^{-3i\theta}F_f(g),\qquad F_f(g)\overline{F_h(g)}=y^3f(z)\overline{h(z)}\quad(z=x+iy=gi).
+\end{equation}
+We put $\langle f,h\rangle=\int_{\hM}F_f\overline{F_h}\,d\hm=\Area(S)^{-1}\int_Sy^3f\bar h\dA$ and $\|f\|^2=\langle f,f\rangle$.
+
+\begin{lemma}\label{lem:correlation}
+For $f,h\in\cS_3$ and $s\in\R$,
+\[
+\int_{\hM}F_f(ga_s)\overline{F_h(g)}\,d\hm(g)=\frac{\langle f,h\rangle}{\cosh^3(s/2)},\qquad
+\int_{\hM}F_f(ga_s)F_h(g)\,d\hm(g)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $g$, and put $f_g(z)=J(g,z)^{-3}f(gz)$, so that $F_f(gg')=J(g',i)^{-3}f_g(g'i)$ for all $g'$. The function $p(w)=f_g(z)(z+i)^3$, with $w=(z-i)/(z+i)$, is holomorphic in the unit disc. For $g'=k_\theta a_s$ and $z=g'i$ we have $w=e^{-2i\theta}\tanh(s/2)$, and a direct computation gives $J(g',i)(z+i)=2i\cosh(s/2)e^{i\theta}$. Therefore
+\[
+F_f(gk_\theta a_s)=\bigl(2i\cosh(s/2)\bigr)^{-3}e^{-3i\theta}\,p\bigl(e^{-2i\theta}\tanh(s/2)\bigr).
+\]
+By the mean value property, the average over $\theta\in[0,2\pi]$ of $e^{3i\theta}F_f(gk_\theta a_s)$ is $(2i\cosh(s/2))^{-3}p(0)=\cosh(s/2)^{-3}F_f(g)$, and the average of $e^{-3i\theta}F_f(gk_\theta a_s)$ is zero. Since $\hm$ is invariant under $K$, we may replace $g$ by $gk_\theta$ in both integrals and average over $\theta$. With \eqref{eq:weight} for $F_h$ this proves the lemma.
+\end{proof}
+
+\subsection{Closed forms}\label{subsec:closed}
+Let $e(z)=\left(\begin{smallmatrix}z\\1\end{smallmatrix}\right)$ and $e^*(z)=(-1,\ z)=e(z)^{T}J_0$. For $\gamma\in\SL(2,\R)$ one has $\gamma e(z)=J(\gamma,z)e(\gamma z)$, and hence $e^*(z)\gamma^{-1}=J(\gamma,z)e^*(\gamma z)$, because $\gamma^{T}J_0=J_0\gamma^{-1}$. For $f,h\in\cS_3$ we define $1$-forms on $\hyp$ with values in $\R^2$ and in $(\R^2)^*$,
+\[
+U_f=\Rea\bigl(f(z)e(z)\,dz\bigr),\qquad W_h=\Rea\bigl(h(z)e^*(z)\,dz\bigr).
+\]
+They are closed, since they are the real parts of holomorphic $1$-forms, and they satisfy $\gamma^*U_f=\gamma U_f$ and $\gamma^*W_h=W_h\gamma^{-1}$ for $\gamma\in\Gamma$. Consequently
+\begin{equation}\label{eq:Afh}
+A_{f,h}=\begin{pmatrix}0&U_f\\W_h&0\end{pmatrix}
+\end{equation}
+is a closed $1$-form on $\hyp$ with values in $\slt_3(\R)$, and it is \emph{equivariant}, that is, $\gamma^*A_{f,h}=\sigma_0(\gamma)A_{f,h}\sigma_0(\gamma)^{-1}$. An equivariant closed form $A$ defines the cocycle $\gamma\mapsto\int_{x_0}^{\gamma x_0}A$ with values in the $\Gamma$-module $\slt_3(\R)_{\sigma_0}=(\slt_3(\R),\mathrm{Ad}\,\sigma_0)$; its class does not depend on $x_0$, and by de Rham's theorem it is zero if and only if $A=d\xi$ for an equivariant function $\xi$.
+
+\begin{lemma}\label{lem:closed}
+Let $f,h\in\cS_3$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $g\in\SL(2,\R)$,
+\[
+g^{-1}U_f(X_g)=\begin{pmatrix}-\Rea F_f(g)\\-\Ima F_f(g)\end{pmatrix},\qquad W_h(X_g)g=\bigl(\Ima F_h(g),\ -\Rea F_h(g)\bigr).
+\]
+\item $W_h\wedge U_f=2\Rea(F_f\overline{F_h})\dA$, and hence $\int_SW_h\wedge U_f=2\Area(S)\Rea\langle f,h\rangle$.
+\item If $f\ne0$, then the class of $U_f$ in $H^1(\Gamma,\R^2)$ is not zero. If $h\ne0$, then the class of $W_h$ in $H^1(\Gamma,(\R^2)^*)$ is not zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $dz(X_g)=J(g,i)^{-2}i$ and $g^{-1}e(gi)=J(g,i)^{-1}e(i)$, so $g^{-1}U_f(X_g)=\Rea(iF_f(g)e(i))$, and $ie(i)=\left(\begin{smallmatrix}-1\\i\end{smallmatrix}\right)$. Similarly $e^*(gi)g=J(g,i)^{-1}e^*(i)$, so $W_h(X_g)g=\Rea(iF_h(g)e^*(i))$, and $ie^*(i)=(-i,-1)$.
+
+(b) Since $dz\wedge dz=0$, $W_h\wedge U_f=\frac12\Rea\bigl(h\bar f\,e^*(z)\overline{e(z)}\,dz\wedge d\bar z\bigr)$. Here $e^*(z)\overline{e(z)}=z-\bar z=2iy$ and $dz\wedge d\bar z=-2i\,dx\wedge dy=-2iy^2\dA$. So the form is $\frac12\Rea(4y^3h\bar f)\dA$, and (b) follows from \eqref{eq:weight}.
+
+(c) If $U_f=d\xi$ with $\xi\colon\hyp\to\R^2$ equivariant, then $W_f\wedge U_f=-d(W_f\xi)$, and $W_f\xi$ is a $1$-form on $S$. So the integral over $S$ is zero, and by (b) $\|f\|=0$. If $W_h=d\eta$, then $W_h\wedge U_h=d(\eta U_h)$, and again $\|h\|=0$.
+\end{proof}
+
+The spaces $H^1(\Gamma,\R^2)$ and $H^1(\Gamma,(\R^2)^*)$ have dimension $4\mathsf g-4=\dim_\R\cS_3$. So by (c) every class in them is the class of $U_f$, respectively of $W_h$, for a unique form in $\cS_3$.
+
+%==========================================================================================
+\section{Representations and flat connections}\label{sec:flat}
+
+Let $\cE^k$ be the space of smooth $k$-forms $A$ on $\hyp$ with values in $\slt_3(\R)$ that are equivariant, $\gamma^*A=\sigma_0(\gamma)A\sigma_0(\gamma)^{-1}$. Equivalently, these are the $k$-forms on $S$ with values in a flat bundle, and we use the $C^r$ topologies that come from this description. We call $A\in\cE^1$ \emph{flat} if $dA+A\wedge A=0$. Fix $x_0\in\hyp$. If $A$ is flat, let $Y_A\colon\hyp\to\SL(3,\R)$ be the solution of $dY+AY=0$ with $Y(x_0)=1$. For $\gamma\in\Gamma$ the function $x\mapsto\sigma_0(\gamma)^{-1}Y_A(\gamma x)$ solves the same equation, so there is a unique $\sigma_A(\gamma)\in\SL(3,\R)$ with
+\begin{equation}\label{eq:holonomy}
+Y_A(\gamma x)=\sigma_0(\gamma)Y_A(x)\sigma_A(\gamma)^{-1}\qquad(x\in\hyp),
+\end{equation}
+and $\sigma_A\colon\Gamma\to\SL(3,\R)$ is a homomorphism, the \emph{holonomy} of $A$. A different choice of $x_0$ changes $\sigma_A$ by a conjugation. For $A=0$ we get $\sigma_0$.
+
+\begin{lemma}\label{lem:forms}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $A\in\cE^1$ be flat. For every $\sigma\in\Hom(\Gamma,\SL(3,\R))$ close to $\sigma_A$ there is a flat form $A^\sigma\in\cE^1$ whose holonomy is conjugate to $\sigma$, and $A^\sigma\to A$ in $C^\infty$ as $\sigma\to\sigma_A$.
+\item Let $\sigma_t$ be a smooth path in $\Hom(\Gamma,\SL(3,\R))$ that starts at $\sigma_0$, let $\dot\sigma$ be its derivative at $t=0$, and suppose that the cocycle $\dot\sigma\sigma_0^{-1}$ is cohomologous to the cocycle of a closed form $A_1\in\cE^1$. Then there is a smooth path $A_t$ of flat forms in $\cE^1$, defined for small $|t|$, such that $A_t=tA_1+O(t^2)$ and the holonomy of $A_t$ is conjugate to $\sigma_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\chi\colon\hyp\to[0,\infty)$ be a smooth function with compact support and $\sum_{\gamma\in\Gamma}\chi(\gamma^{-1}x)=1$ for all $x$. For $\sigma$ near $\sigma_A$ put $Z_\sigma(x)=\sum_\gamma\chi(\gamma^{-1}x)\sigma_A(\gamma)\sigma(\gamma)^{-1}$. This function satisfies $Z_\sigma(\gamma x)=\sigma_A(\gamma)Z_\sigma(x)\sigma(\gamma)^{-1}$. On a compact fundamental domain it is close to the identity, so it is invertible everywhere, and since $\det Z_\sigma$ is $\Gamma$-invariant we may divide by its cube root and assume $\det Z_\sigma=1$. Put $Y=Y_AZ_\sigma$ and $A^\sigma=-(dY)Y^{-1}$. By \eqref{eq:holonomy}, $Y(\gamma x)=\sigma_0(\gamma)Y(x)\sigma(\gamma)^{-1}$. Hence $A^\sigma$ is flat and equivariant, its holonomy is $Y(x_0)\sigma Y(x_0)^{-1}$, and $A^\sigma\to A$ as $\sigma\to\sigma_A$. This proves (a).
+
+For (b) take $A=0$. The path $A^{\sigma_t}$ is smooth and starts at $0$, and its derivative $\dot A$ at $t=0$ is closed. By \eqref{eq:holonomy}, $\sigma_A(\gamma)=Y_A(\gamma x_0)^{-1}\sigma_0(\gamma)$, and the derivative of $Y_{A^{\sigma_t}}(x)$ at $t=0$ is $-\int_{x_0}^x\dot A$. So the cocycle of $\dot A$ is the derivative of the holonomy, which is cohomologous to $\dot\sigma\sigma_0^{-1}$ because the conjugating elements $Y(x_0)$ are $1+O(t)$. Therefore $A_1-\dot A=d\xi$ with $\xi\in\cE^0$. The forms $A_t=e^{-t\xi}A^{\sigma_t}e^{t\xi}-d(e^{-t\xi})e^{t\xi}$ are flat, their holonomy is conjugate to that of $A^{\sigma_t}$, and their derivative at $t=0$ is $\dot A+d\xi=A_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:existence}
+Let $f,h\in\cS_3$, not both zero, with $\Rea\langle f,h\rangle=0$. There is a smooth path $A_t$ of flat forms in $\cE^1$, defined for small $|t|$, with $A_t=tA_{f,h}+O(t^2)$.
+\end{proposition}
+
+The condition is also necessary, by \eqref{eq:obstruction} below: if $A_t=tA_{f,h}+t^2A_2+O(t^3)$ is a path of flat forms, then $dA_2=-A_{f,h}\wedge A_{f,h}$, and the integral of $\tr(D\,dA_2)=d\tr(DA_2)$ over $S$ is zero. That classes with vanishing cup square are tangent to paths of representations is well known \cite{GM88,Por25}; we give a short proof.
+
+\begin{proof}
+Let $D=\diag(1,1,-2)$. It commutes with $\sigma_0(\Gamma)$, so for $\beta\in\cE^2$ the form $\tr(D\beta)$ is a $2$-form on $S$. The centraliser of $\sigma_0(\Gamma)$ in $\slt_3(\R)$ is $\R D$. By Poincar\'e duality, $\beta\in\cE^2$ is exact, $\beta=d\alpha$ with $\alpha\in\cE^1$, if and only if $\int_S\tr(D\beta)=0$, and by Hodge theory there is a linear operator $P$, bounded from $C^{k,\alpha}$ to $C^{k+1,\alpha}$ for all $k$, with $dP\beta=\beta$ for all such $\beta$. For forms with vanishing diagonal blocks, $A=\left(\begin{smallmatrix}0&U\\W&0\end{smallmatrix}\right)$, we have
+\begin{equation}\label{eq:obstruction}
+\tr(D\,A\wedge A)=\tr(U\wedge W)-2\,W\wedge U=-3\,W\wedge U.
+\end{equation}
+Suppose that $f\ne0$, and let $C=A_{0,f}$, so that $A_{f,h}+xC=A_{f,h+xf}$ for $x\in\R$. By \eqref{eq:obstruction} and Lemma~\ref{lem:closed}(b),
+\[
+\int_S\tr\bigl(D(A_{f,h}+xC)\wedge(A_{f,h}+xC)\bigr)=-6\Area(S)\Rea\langle f,h+xf\rangle=-6\Area(S)\|f\|^2x.
+\]
+We look for flat forms $A_t=t(A_{f,h}+xC+ta)$ with $a\in\cE^1$ and $x\in\R$. Since $A_{f,h}$ and $C$ are closed, $A_t$ is flat for $t\ne0$ if and only if $da+\beta=0$, where $\beta=\beta(t,x,a)=(A_{f,h}+xC+ta)\wedge(A_{f,h}+xC+ta)$. Fix $\beta_0\in\cE^2$ with $\int_S\tr(D\beta_0)=1$, and let $N(\beta)=\int_S\tr(D\beta)$. It suffices to solve
+\[
+a+P\bigl(\beta-N(\beta)\beta_0\bigr)=0,\qquad N(\beta)=0.
+\]
+At $t=0$ the pair $x=0$, $a=-P(A_{f,h}\wedge A_{f,h})$ is a solution. The derivative of the left-hand sides with respect to $(a,x)$ at this point is invertible, because at $t=0$ the form $\beta$ does not depend on $a$ and $\partial_xN(\beta)=-6\Area(S)\|f\|^2\ne0$. By the implicit function theorem in $C^{k,\alpha}$ there are solutions $a(t),x(t)$ that depend smoothly on $t$, with $x(0)=0$; since $P$ gains one derivative, they are smooth forms. If $f=0$, then $h\ne0$ and the same argument works with $C=A_{h,0}$.
+\end{proof}
+
+%==========================================================================================
+\section{Growth along geodesics}\label{sec:growth}
+
+For $g\in\SL(2,\R)$ let $\hat g=g\oplus1\in\SL(3,\R)$. We index the coordinates of $\R^3$ by $+,-,0$, in this order, with standard basis $e_+,e_-,e_0$, and put $\Lambda=\diag(\Lambda_+,\Lambda_-,\Lambda_0)=\diag(\frac12,-\frac12,0)$. For $A\in\cE^1$ let
+\[
+\cA(g)=\hat g^{-1}A(X_g)\hat g .
+\]
+By equivariance this is a function on $\hM$. A curve $\xi(s)=\widehat{ga_s}\,c(s)$ in $\R^3$ is parallel for the connection $d+A$ along the geodesic $s\mapsto ga_si$, that is, $\xi'(s)+A(X_{ga_s})\xi(s)=0$, if and only if
+\begin{equation}\label{eq:ode}
+c'(s)+\bigl(\Lambda+\cA(ga_s)\bigr)c(s)=0.
+\end{equation}
+
+\begin{lemma}\label{lem:lines}
+There are $\eps_0>0$ and $C_0$ such that for every continuous $\cA\colon\hM\to M_3(\R)$ with $\eps:=\sup|\cA|<\eps_0$ there are continuous functions $c_i\colon\hM\to\R^3$ and $\lambda_i\colon\hM\to\R$, $i\in\{+,-,0\}$, with the following properties. The $i$-th coordinate of $c_i$ is $1$, $|c_i-e_i|\le C_0\eps$, and the solution of \eqref{eq:ode} with $c(0)=c_i(g)$ is $\exp\bigl(\int_0^s\lambda_i(ga_r)\,dr\bigr)c_i(ga_s)$. Moreover $|\lambda_i+\Lambda_i|\le C_0\eps$, and $c_i$ and $\lambda_i$, as elements of $C^0(\hM)$, are smooth functions of $\cA\in C^0(\hM,M_3(\R))$. If $\cA$ comes from a form in $\cE^1$, then $\lambda_i(-g)=\lambda_i(g)$.
+\end{lemma}
+
+\begin{proof}
+Let $B=C^0(\hM)$, and let $B^1$ be the Banach space of all $u\in B$ for which $Xu(g)=\frac{d}{ds}\big|_0u(ga_s)$ exists and is continuous, with the norm $\sup|u|+\sup|Xu|$. For $\mu\ne0$ the operator $X+\mu\colon B^1\to B$ is an isomorphism, with inverse
+\begin{equation}\label{eq:resolvent}
+b\mapsto\int_{-\infty}^0e^{\mu s}b(ga_s)\,ds\quad(\mu>0),\qquad b\mapsto-\int_0^\infty e^{\mu s}b(ga_s)\,ds\quad(\mu<0).
+\end{equation}
+Fix $i$ and write $c=e_i+\sum_{k\ne i}u_ke_k$. The function $\exp(\int_0^s\lambda)c(ga_s)$ solves \eqref{eq:ode} for every $g$ if and only if $Xc+\lambda c+(\Lambda+\cA)c=0$, that is,
+\begin{equation}\label{eq:riccati}
+\lambda=-\Lambda_i-(\cA c)_i,\qquad(X+\Lambda_k-\Lambda_i)u_k-(\cA c)_iu_k+(\cA c)_k=0\quad(k\ne i).
+\end{equation}
+The left-hand sides of the two equations for $u=(u_k)_{k\ne i}$ define a smooth map $C^0(\hM,M_3(\R))\times(B^1)^2\to B^2$ that vanishes at $(0,0)$. Its derivative with respect to $u$ at $(0,0)$ is the direct sum of the operators $X+\Lambda_k-\Lambda_i$, and $\Lambda_k-\Lambda_i\in\{\pm\frac12,\pm1\}$. So the implicit function theorem gives a solution $u$ that is small, unique among small solutions, and depends smoothly on $\cA$. The estimates follow. If $\cA$ comes from a form in $\cE^1$, then $\cA(-g)=T\cA(g)T$ with $T=\diag(-1,-1,1)$, because $X_{-g}=X_g$. By uniqueness $c_i(-g)=\pm Tc_i(g)$, and $\lambda_i(-g)=\lambda_i(g)$.
+\end{proof}
+
+For $A\in\cE^1$ with $|A|_0:=\sup|\cA|<\eps_0$ we put $r_A=\lambda_--\lambda_+$. By the lemma it is a continuous function on $M=T^1S$, $|r_A-1|\le2C_0|A|_0$, and $r_A$ depends continuously on $A$ in the $C^0$ topology. We take $\eps_0$ so small that $C_0\eps_0\le\frac18$. Then $r_A\ge\frac12$, $\lambda_--\lambda_0\ge\frac14$ and $\lambda_0-\lambda_+\ge\frac14$ for all such $A$, and the matrix with the columns $c_+,c_-,c_0$ is invertible, with a uniform bound for its inverse. For $\gamma\in\Gamma\smallsetminus\{1\}$ let $d_\gamma$ be the distance from $x_0$ to $\gamma x_0$, and choose $g_\gamma\in\SL(2,\R)$ with $g_\gamma i=x_0$ and $g_\gamma a_{d_\gamma}i=\gamma x_0$.
+
+\begin{lemma}\label{lem:cartan}
+There is a constant $C$ such that for every flat $A\in\cE^1$ with $|A|_0<\eps_0$, with holonomy $\sigma=\sigma_A$, and all $\gamma\in\Gamma\smallsetminus\{1\}$,
+\[
+\Bigl|\rho(\kappa(\sigma(\gamma)))-\int_0^{d_\gamma}r_A(g_\gamma a_s)\,ds\Bigr|\le C,\qquad
+\kappa_i(\sigma(\gamma))-\kappa_{i+1}(\sigma(\gamma))\ge\tfrac14d_\gamma-C\quad(i=1,2).
+\]
+In particular $\sigma$ is Borel Anosov, and it is faithful.
+\end{lemma}
+
+\begin{proof}
+Put $d=d_\gamma$. For $\xi\in\R^3$ the function $x\mapsto Y_A(x)\xi$ is parallel, with value $\xi$ at $x_0$. By Lemma~\ref{lem:lines}, $Y_A(\gamma x_0)$ maps $\hat g_\gamma c_i(g_\gamma)$ to $e^{\ell_i}\,\widehat{g_\gamma a_d}\,c_i(g_\gamma a_d)$, with $\ell_i=\int_0^d\lambda_i(g_\gamma a_s)\,ds$. By \eqref{eq:holonomy}, $\sigma(\gamma)^{-1}=\sigma_0(\gamma)^{-1}Y_A(\gamma x_0)$. Let $Q(g)$ be the matrix with columns $c_+(g),c_-(g),c_0(g)$. Then
+\[
+\sigma(\gamma)^{-1}=P_2\,\diag(e^{\ell_+},e^{\ell_-},e^{\ell_0})\,P_1^{-1},\qquad P_1=\hat g_\gamma Q(g_\gamma),\quad P_2=\widehat{g'}\,Q(g_\gamma a_d),\quad g'=\gamma^{-1}g_\gamma a_d .
+\]
+Both $g_\gamma$ and $g'$ map $i$ to $x_0$, so $P_1$ and $P_2$ stay in a compact subset of $\GL(3,\R)$ that does not depend on $\gamma$ or $A$. Hence $\kappa(\sigma(\gamma)^{-1})=(\ell_-,\ell_0,\ell_+)+O(1)$. Since $\kappa_i(g^{-1})=-\kappa_{4-i}(g)$, this gives the two estimates. As $d_\gamma$ is comparable to the word length of $\gamma$, the second one says that $\sigma$ is Borel Anosov \cite{KLP17,GGKW17,BPS19}. It also shows that the kernel of $\sigma$ is finite, hence trivial, because $\Gamma$ is torsion-free.
+\end{proof}
+
+Let $F<\Gamma$ be a finitely generated non-abelian subgroup. Since $\Gamma$ contains no parabolic elements, $F$ is convex cocompact. Let $\delta_F\in(0,1]$ be its critical exponent on $\hyp$, and let $m_F$ be the probability measure on $M$ obtained by projecting the normalised Bowen--Margulis--Sullivan measure of $F\bk\PSL(2,\R)$. It is invariant and ergodic under the geodesic flow. For $F=\Gamma$ we have $\delta_\Gamma=1$ and $m_\Gamma=m$.
+
+\begin{proposition}\label{prop:exponent}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $A\in\cE^1$ be flat with $|A|_0<\eps_0$, and let $F$ be as above. Then
+\[
+\delta_\rho(\sigma_A(F))\ge\frac{\delta_F}{\int r_A\,dm_F}.
+\]
+\item Let $A_t\in\cE^1$ be flat, for small $t>0$, and suppose that $r_{A_t}=1+t^2\vartheta+O(t^3)$ uniformly on $M$, with $\vartheta\in C^0(M)$. Then $\delta_\rho(\sigma_{A_t}(\Gamma))=1-t^2\int\vartheta\,dm+o(t^2)$ as $t\to0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\beta=\int r_A\,dm_F$. Since conjugate representations have the same $\delta_\rho$, we may take $x_0$ in the convex hull of the limit set $\Lambda_F$. Let $\nu$ be the Patterson--Sullivan measure of $F$ at $x_0$. There is a constant $R$ such that every point on a ray from $x_0$ to a point of $\Lambda_F$ is at distance at most $R$ from $Fx_0$, and by Sullivan's shadow lemma \cite{Sul79} the shadow from $x_0$ of the ball of radius $R$ about $\gamma x_0$ has $\nu$-measure at most $C_1e^{-\delta_Fd_\gamma}$ for $\gamma\in F$. The measure $m_F$ is ergodic, and for $\nu$-almost every $\zeta\in\Lambda_F$ there is a geodesic with endpoint $\zeta$ that is generic for it. Two geodesic rays with the same endpoint are asymptotic after a shift of time, and $r_A$ is uniformly continuous. So for $\nu$-almost every $\zeta\in\Lambda_F$ the averages of $r_A$ along the ray from $x_0$ to $\zeta$ converge to $\beta$.
+
+Let $\eta>0$. For large $n$ the set of all $\zeta$ for which the average over the first $n$ units of time is less than $\beta+\eta$ has at least half of the total mass of $\nu$. For such $\zeta$ choose $\gamma\in F$ such that $\gamma x_0$ is at distance at most $R$ from the point at time $n$ on the ray. By the shadow lemma we obtain at least $c_1e^{\delta_Fn}$ different elements $\gamma$ in this way, with $c_1>0$ independent of $n$. For each of them $|d_\gamma-n|\le R$, and the unit vectors at time $s\le\min(n,d_\gamma)$ of the ray and of the segment from $x_0$ to $\gamma x_0$ are at distance at most $C_2e^{s-n}$. By uniform continuity the integrals of $r_A$ along the two differ by at most $\eta n+C_\eta$. With Lemma~\ref{lem:cartan}, $\rho(\kappa(\sigma_A(\gamma)))\le(\beta+2\eta)n+C'_\eta$. If $s(\beta+2\eta)\le\delta_F$, these elements contribute at least a positive constant, independent of $n$, to $\sum_{\gamma\in F}e^{-s\rho(\kappa(\sigma_A(\gamma)))}$, and the series diverges. As $\eta$ is arbitrary, (a) follows.
+
+(b) By (a) with $F=\Gamma$, $\delta_\rho\ge(1+t^2\int\vartheta\,dm+O(t^3))^{-1}=1-t^2\int\vartheta\,dm+O(t^3)$. For the upper bound let $P(u)=\sup_\mu(h_\mu+\int u\,d\mu)$ be the topological pressure of $u\in C^0(M)$ for the geodesic flow. For every such $u$,
+\begin{equation}\label{eq:pressure}
+\limsup_{n\to\infty}\frac1n\log\sum_{\gamma:\,n\le d_\gamma<n+1}\exp\Bigl(\int_0^{d_\gamma}u(g_\gamma a_s)\,ds\Bigr)\le P(u).
+\end{equation}
+Indeed, let $\eta\le1$ be smaller than a quarter of the injectivity radius of $S$. If $\gamma,\gamma'$ belong to the sum and the orbits of $\Gamma g_\gamma$ and $\Gamma g_{\gamma'}$ stay $\eta$-close for times in $[0,n]$, then the two segments, which both start at $x_0$, are close in $\hyp$, and $\gamma x_0$, $\gamma'x_0$ are at distance at most $3$. So the vectors that occur in the sum form a bounded number of $(n,\eta)$-separated sets, and \eqref{eq:pressure} follows from the definition of the pressure by separated sets and the variational principle.
+
+Let $u_t=-sr_{A_t}=-s-st^2\vartheta+O(t^3)$ with $s\in[\frac12,2]$. Then $P(u_t)=-s+P(-st^2\vartheta)+O(t^3)$. We have $P(0)=1$, and since $m$ is the only measure of maximal entropy, the convex function $\eps\mapsto P(-\eps\vartheta)$ has the derivative $-\int\vartheta\,dm$ at $\eps=0$ \cite{Wal92}. Hence $P(u_t)=1-s-st^2\int\vartheta\,dm+o(t^2)$, uniformly in $s$. Let $\eta>0$ and $s=1-t^2\int\vartheta\,dm+\eta t^2$. Then $P(u_t)=-\eta t^2+o(t^2)<0$ for small $t$. By \eqref{eq:pressure} and Lemma~\ref{lem:cartan} the series $\sum_\gamma e^{-s\rho(\kappa(\sigma_{A_t}(\gamma)))}$ converges, so $\delta_\rho\le s$. Since $\eta$ is arbitrary, (b) follows.
+\end{proof}
+
+%==========================================================================================
+\section{The second variation}\label{sec:second}
+
+\begin{proposition}\label{prop:second}
+Let $f,h\in\cS_3$, and let $A_t\in\cE^1$ be a smooth path of flat forms with $A_t=tA_{f,h}+O(t^2)$. Then $r_{A_t}=1+t^2\vartheta+O(t^3)$ uniformly on $M$, with a continuous function $\vartheta$ such that
+\[
+\int_M\vartheta\,dm=2\Ima\langle f,h\rangle .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $A_t=tA_1+t^2A_2+O(t^3)$ with $A_1=A_{f,h}$, and let $\cA_1,\cA_2$ be the corresponding functions on $\hM$. By Lemma~\ref{lem:closed}(a),
+\[
+\cA_1=\begin{pmatrix}0&0&u_+\\0&0&u_-\\w_+&w_-&0\end{pmatrix},\qquad
+\begin{aligned}u_+&=-\Rea F_f,&u_-&=-\Ima F_f,\\w_+&=\Ima F_h,&w_-&=-\Rea F_h.\end{aligned}
+\]
+
+\emph{Step 1: expansion of $r_{A_t}$.} By Lemma~\ref{lem:lines}, $c_i$ and $\lambda_i$ are smooth in $t$. We differentiate \eqref{eq:riccati}. For $i=-$ we get $c_-=e_-+ty_-e_0+O(t^2)$ with $(X+\frac12)y_-=-w_-$; the component along $e_+$ vanishes to first order because $(\cA_1)_{+-}=0$. For $i=+$ we get $c_+=e_++ty_+e_0+O(t^2)$ with $(X-\frac12)y_+=-w_+$. By \eqref{eq:resolvent},
+\[
+y_-(g)=-\int_{-\infty}^0e^{s/2}w_-(ga_s)\,ds,\qquad y_+(g)=\int_0^\infty e^{-s/2}w_+(ga_s)\,ds .
+\]
+The first equation in \eqref{eq:riccati} gives $\lambda_\pm=\mp\frac12-t^2\bigl((\cA_2)_{\pm\pm}+u_\pm y_\pm\bigr)+O(t^3)$. Therefore $r_{A_t}=1+t^2\vartheta+O(t^3)$ with
+\begin{equation}\label{eq:theta}
+\vartheta(g)=(\cA_2)_{++}(g)-(\cA_2)_{--}(g)+u_+(g)\int_0^\infty e^{-s/2}w_+(ga_s)\,ds+u_-(g)\int_{-\infty}^0e^{s/2}w_-(ga_s)\,ds .
+\end{equation}
+
+\emph{Step 2: the correlation terms.} We use that $\Rea a\,\Ima b=\frac12\Ima(ab)+\frac12\Ima(\bar ab)$ for $a,b\in\C$. By Lemma~\ref{lem:correlation}, for all $s$,
+\begin{align*}
+\int u_+(g)w_+(ga_s)\,d\hm&=-\int\Rea F_f(g)\,\Ima F_h(ga_s)\,d\hm=-\frac{\Ima\langle h,f\rangle}{2\cosh^3(s/2)}=\frac{\Ima\langle f,h\rangle}{2\cosh^3(s/2)},\\
+\int u_-(g)w_-(ga_s)\,d\hm&=\int\Ima F_f(ga_{-s})\,\Rea F_h(g)\,d\hm=\frac{\Ima\langle f,h\rangle}{2\cosh^3(s/2)}.
+\end{align*}
+So the last two terms in \eqref{eq:theta} contribute $\Ima\langle f,h\rangle\int_0^\infty e^{-s/2}\cosh(s/2)^{-3}\,ds$ to $\int\vartheta\,d\hm$. With $x=e^{-s}$ the integral becomes $\int_0^18x(1+x)^{-3}\,dx=1$.
+
+\emph{Step 3: the term with $A_2$.} Let $B$ be the upper left $2\times2$ block of $A_2$, a $1$-form with values in $M_2(\R)$ and $\gamma^*B=\gamma B\gamma^{-1}$. Flatness at order $t^2$ says that $dA_2=-A_1\wedge A_1$, hence $dB=-U_f\wedge W_h$. We have to integrate the function
+\[
+b(g)=(\cA_2)_{++}(g)-(\cA_2)_{--}(g)=\tr\bigl(gH_1g^{-1}B(X_g)\bigr).
+\]
+Since $J_0$ commutes with $K$, $Q(gi)=gJ_0g^{-1}$ defines a function $Q$ on $\hyp$ with values in $\slt_2(\R)$, and $Q(\gamma z)=\gamma Q(z)\gamma^{-1}$. We have $dQ(X_g)=\frac12g[H_1,J_0]g^{-1}=gH_2g^{-1}$. Using $k_\theta H_1k_\theta^{-1}=\cos2\theta H_1+\sin2\theta H_2$ we also get $H_2=k_{\pi/4}H_1k_{\pi/4}^{-1}$ and $dQ(X_{gk_{\pi/4}})=gk_{\pi/4}H_2k_{\pi/4}^{-1}g^{-1}=-gH_1g^{-1}$. By \eqref{eq:rotate}, the average of $b(gk_\theta)$ over $\theta$ is
+\[
+\tfrac12\tr\bigl(gH_1g^{-1}B(X_g)\bigr)+\tfrac12\tr\bigl(gH_2g^{-1}B(X_{gk_{\pi/4}})\bigr)=\tfrac12\tr(dQ\wedge B)(X_g,X_{gk_{\pi/4}}).
+\]
+The basis $(X_g,X_{gk_{\pi/4}})$ is negatively oriented, so $\int b\,d\hm=-\frac1{2\Area(S)}\int_S\tr(dQ\wedge B)$. The form $\tr(QB)$ is a $1$-form on $S$, and $d\tr(QB)=\tr(dQ\wedge B)+\tr(Q\,dB)$. By Stokes' theorem,
+\[
+\int b\,d\hm=\frac1{2\Area(S)}\int_S\tr(Q\,dB)=-\frac1{2\Area(S)}\int_S\tr(QU_f\wedge W_h)=\frac1{2\Area(S)}\int_SW_h\wedge QU_f .
+\]
+Finally $J_0e(i)=-ie(i)$, so $Qe=-ie$ on $\hyp$ and $QU_f=\Rea(-if\,e\,dz)=U_{-if}$. By Lemma~\ref{lem:closed}(b), $\int b\,d\hm=\Rea\langle-if,h\rangle=\Ima\langle f,h\rangle$.
+
+Adding the results of Steps 2 and 3 we get $\int\vartheta\,d\hm=2\Ima\langle f,h\rangle$.
+\end{proof}
+
+\begin{remark}\label{rem:pluri}
+There is a conceptual reason why the second variation takes both signs. The function $A\mapsto\int r_A\,dm$ is defined in the same way for representations into $\SL(3,\C)$ near $\sigma_0$, with $r_A=\Rea(\lambda_--\lambda_+)$. Since the equations \eqref{eq:riccati} are polynomial, $\lambda_\pm$ depend holomorphically on $\cA$, so this function is the real part of a holomorphic function; compare Deroin and Dujardin \cite{DD15} for $\SL(2,\C)$. The quadratic form $q$ of its second variation is then the real part of a complex quadratic form, so that $q(iA_1)=-q(A_1)$. Conjugation by $\diag(1,1,i)$ maps $iA_{f,h}$ to $\left(\begin{smallmatrix}0&U_f\\-W_h&0\end{smallmatrix}\right)=A_{f,-h}$, which is again real. We do not use this.
+\end{remark}
+
+%==========================================================================================
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variation}]
+Part (i) follows from Proposition~\ref{prop:existence}: the holonomies of the forms $A_t$ are a smooth path in $\Hom(\Gamma,\SL(3,\R))$, and by the computation in the proof of Lemma~\ref{lem:forms}(b) its derivative at $t=0$ represents the class of $A_{f,h}$. Let $\sigma_t$ be any path as in (i). By Lemma~\ref{lem:forms}(b) there are flat forms $A_t=tA_{f,h}+O(t^2)$ whose holonomies are conjugate to $\sigma_t$. Part (ii) follows from Proposition~\ref{prop:second} and Proposition~\ref{prop:exponent}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:irreducible}
+Let $f,h\in\cS_3\smallsetminus\{0\}$, let $\sigma_t$ be a path as in Theorem~\ref{thm:variation}\textup{(i)}, and let $F<\Gamma$ be a non-abelian subgroup such that the restrictions to $F$ of the classes of $U_f$ and $W_h$ are not zero. Then $\sigma_t|_F$ is irreducible for all sufficiently small $t\ne0$.
+\end{lemma}
+
+\begin{proof}
+After conjugating $\sigma_t$ by a smooth path that starts at the identity, $\sigma_t(\gamma)=(1+tz(\gamma)+O(t^2))\sigma_0(\gamma)$ with $z(\gamma)=\int_{x_0}^{\gamma x_0}A_{f,h}$. Let $z_1(\gamma)=\int_{x_0}^{\gamma x_0}U_f$. Suppose that there are $t_n\to0$, $t_n\neq0$, and lines $\ell_n\subset\R^3$ invariant under $\sigma_{t_n}(F)$. A limit of a subsequence is a line invariant under $\sigma_0(F)=F\oplus1$, so it is $\R e_0$, because a non-abelian discrete subgroup of $\SL(2,\R)$ without parabolic elements acts irreducibly on $\R^2$. So $\ell_n$ is spanned by $e_0+x_n$ with $x_n\in\R^2$ and $x_n\to0$. For $\gamma\in F$ the $\R^2$-component of $\sigma_{t_n}(\gamma)(e_0+x_n)$ is $\gamma x_n+t_nz_1(\gamma)+O(t_n^2+t_n|x_n|)$, and its $e_0$-component is $1+O(t_n^2+t_n|x_n|)$. Invariance gives
+\[
+(1-\gamma)x_n=t_nz_1(\gamma)+O(t_n^2+t_n|x_n|).
+\]
+Taking $\gamma$ hyperbolic we see that $x_n/t_n$ is bounded. A limit $x$ of a subsequence satisfies $(1-\gamma)x=z_1(\gamma)$ for all $\gamma\in F$, so $z_1|_F$ is a coboundary, a contradiction. An invariant plane of $\sigma_{t_n}(F)$ is an invariant line of the contragredient representation, and the same argument applies with $W_h$ in place of $U_f$.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+Let $\Gamma'<\SL(3,\R)$ be a discrete, non-abelian free or surface group that acts irreducibly on $\R^3$, and suppose that $\delta_\rho(\Gamma')>\frac12$. Then $\Gamma'$ is Zariski dense in $\SL(3,\R)$.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the Zariski closure of $\Gamma'$ and $H^\circ$ its identity component. The group $\Gamma'\cap H^\circ$ has finite index in $\Gamma'$, so $H^\circ$ is not abelian. By Clifford's theorem $\R^3$ is a direct sum of irreducible $H^\circ$-modules of the same dimension. If this dimension were $1$, then $H^\circ$ would be abelian. So $H^\circ$ is irreducible on $\R^3$, and also on $\C^3$, because $3$ is odd. Hence $H^\circ$ is semisimple and its complexified Lie algebra has a faithful irreducible representation of dimension $3$; it is $\slt_3(\C)$, or $\slt_2(\C)$ acting on $\mathrm{Sym}^2\C^2$. In the second case $H^\circ$ preserves a non-degenerate quadratic form that is unique up to scalars, and $H$, which normalises $H^\circ$ and has determinant one, preserves it as well. The form is indefinite because $\Gamma'$ is infinite and discrete. So $\Gamma'$ is conjugate to a discrete subgroup of $\SO(2,1)$. Up to a bounded error, $\kappa(g)=(d,0,-d)$ for $g\in\SO(2,1)$, where $d$ is the displacement of a base point in the hyperbolic plane. So $\rho(\kappa(g))=2d+O(1)$ and $\delta_\rho(\Gamma')\le\frac12$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $f\in\cS_3$ with $f\ne0$ and $h=if$. Then $\langle f,h\rangle=-i\|f\|^2$. By Proposition~\ref{prop:existence} there is a path $A_t=tA_{f,h}+O(t^2)$ of flat forms, and by Proposition~\ref{prop:second}
+\[
+\int_Mr_{A_t}\,dm=1-2\|f\|^2t^2+O(t^3).
+\]
+Let $\mathcal U$ be a neighbourhood of $\sigma_0$. Fix $t\ne0$ so small that $|A_t|_0<\eps_0$, that this integral is less than $1$, that $\sigma:=\sigma_{A_t}$ belongs to $\mathcal U$, and that $\sigma$ is irreducible; the last condition can be satisfied by Lemma~\ref{lem:closed}(c) and Lemma~\ref{lem:irreducible} with $F=\Gamma$. By Lemma~\ref{lem:forms}(a) and the continuity of $A\mapsto r_A$, all representations $\sigma'$ in some neighbourhood $\cO\subset\mathcal U$ of $\sigma$ are irreducible and conjugate to the holonomy of a flat form $A'$ with $|A'|_0<\eps_0$ and $\int r_{A'}\,dm<1$. Such a $\sigma'$ is Borel Anosov by Lemma~\ref{lem:cartan}, and it is faithful since Borel Anosov representations have finite kernel and $\Gamma$ is torsion-free. By Proposition~\ref{prop:exponent}(a), $\delta_\rho(\sigma'(\Gamma))>1$, so $\psi_{\sigma'(\Gamma)}\not\le\rho$, and $L^2(\sigma'(\Gamma)\bk\SL(3,\R))$ is not tempered by \cite[Theorem~1.6]{EO23} or \cite[Corollary~1.2]{LWW}. By Lemma~\ref{lem:dense}, $\sigma'(\Gamma)$ is Zariski dense.
+\end{proof}
+
+\begin{remark}
+We only use the implication from temperedness to $\psi_\Gamma\le\rho$, which is elementary. Let $\varphi\ge0$ be a non-zero function in $C_c(G)$ with small support modulo a maximal compact subgroup $K$, invariant under right multiplication by $K$, and let $\Phi(\Gamma g)=\sum_{\gamma\in\Gamma}\varphi(\gamma g)$. If $L^2(\Gamma\bk G)$ is tempered, then $\langle g\Phi,\Phi\rangle\le C\,\Xi(g)\le C'(1+\|\kappa(g)\|)^Ne^{-\rho(\kappa(g))}$, where $\Xi$ is Harish-Chandra's function \cite{CHH88}. The left-hand side is $\sum_\gamma\int_G\varphi(x)\varphi(\gamma xg)\,dx$. We integrate over the set of all $g$ for which $\kappa(g)$ is in a ball of large radius $R$ about $v\in\fa^+$, which has volume $O(e^{2\rho(v)})$. It follows that the number of $\gamma\in\Gamma$ with $\|\kappa(\gamma^{-1})-v\|\le1$ is $O((1+\|v\|)^Ne^{\rho(v)})$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spectrum}]
+Since $\Gamma$ has infinite covolume, $\psi_\Gamma\le\frac32\rho$ \cite{Oh02,Qui03}, which gives $\delta\le\frac32$. By \cite{WZ24} the bottom of the spectrum is $\|\rho\|^2-\sup_{\|v\|=1}(\psi_\Gamma(v)-\rho(v))^2$, where the supremum is over $v\in\fa^+$ with $\psi_\Gamma(v)\ge\rho(v)$, and for a Zariski dense $\Gamma<\SL(3,\R)$ the value of the supremum is $(\delta-1)^2\|\rho\|^2$ by \cite[Section~6.2]{LWW}. By \cite{EFLO24} it is not an eigenvalue.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:free}]
+Let $c$ be a non-separating simple closed geodesic on $S$, let $S_n\to S$ be the cyclic cover of degree $n$ dual to $c$, obtained by gluing $n$ copies of $S$ cut along $c$, and let $c'\subset S_n$ be a lift of $c$, which has the same length $\ell(c)$. Let $F_n<\Gamma$ be the fundamental group of $S_n\smallsetminus c'$. It is a free group of finite rank, and it contains (up to conjugation in $\Gamma$) the group $F_1$ of $S\smallsetminus c$. The surface $F_n\bk\hyp$ consists of a compact core, isometric to $S_n$ cut along $c'$, and two funnels. The function that is $1$ on the core and $\max(0,1-r)$ at distance $r$ from the core has Rayleigh quotient at most $2\sinh(1)\ell(c)/(n\Area(S))$. So the bottom of the spectrum of $F_n\bk\hyp$ tends to $0$, and by the theorem of Elstrodt, Patterson and Sullivan \cite{Sul87}, which says that it is $\delta_{F_n}(1-\delta_{F_n})$ if $\delta_{F_n}\ge\frac12$ and $\frac14$ otherwise, $\delta_{F_n}\to1$.
+
+The measure $m_{F_n}$ has entropy $\delta_{F_n}$, by \cite{Sul84} and because the projection $F_n\bk\PSL(2,\R)\to M$ is finite-to-one on the non-wandering set. The entropy of the geodesic flow is upper semicontinuous, and $m$ is the only invariant probability measure of entropy one. Hence $m_{F_n}\to m$ weakly. Let $A_t$ and $\sigma=\sigma_{A_t}$ be as in the proof of Theorem~\ref{thm:main}. By Proposition~\ref{prop:exponent}(a),
+\[
+\liminf_{n\to\infty}\delta_\rho(\sigma(F_n))\ge\frac1{\int r_{A_t}\,dm}>1 .
+\]
+The groups $\sigma(F_n)$ are Borel Anosov by Lemma~\ref{lem:cartan}, because $F_n$ is quasi-convex in $\Gamma$. It remains to show that they are irreducible; then Lemma~\ref{lem:dense} applies. The group $\Gamma$ is an HNN extension of $F_1$ over the cyclic group $\langle c\rangle$. For $V=\R^2$ or $(\R^2)^*$ the Mayer--Vietoris sequence $H^0(\langle c\rangle,V)\to H^1(\Gamma,V)\to H^1(F_1,V)$ is exact, and $H^0(\langle c\rangle,V)=0$ because $c$ is hyperbolic. So the classes of $U_f$ and $W_h$ have non-zero restrictions to $F_1$. By Lemma~\ref{lem:irreducible} we can choose $t$ such that $\sigma(F_1)$ is irreducible, and then so is $\sigma(F_n)$ for all $n$.
+\end{proof}
+
+%==========================================================================================
+\section{An explicit family}\label{sec:example}
+
+Lee, Lee and Stecker \cite{LLS26} determined all Anosov representations of compact hyperbolic triangle reflection groups into $\SL(3,\R)$. Their family contains explicit examples of the groups in Theorem~\ref{thm:main}. Let
+\[
+\widehat\Gamma=\langle s_1,s_2,s_3\mid s_i^2=(s_1s_2)^3=(s_2s_3)^3=(s_1s_3)^5=1\rangle,\qquad c=2\cos\tfrac{2\pi}5=\tfrac{\sqrt5-1}2,
+\]
+and for $\tau>0$ let $\sigma^{(\tau)}\colon\widehat\Gamma\to\SL(3,\R)$ be given by $s_ix=-x+(N_ix)e_i$, where $N_i$ is the $i$-th row of
+\[
+N^{(\tau)}=\begin{pmatrix}2&-1&-c/\tau\\-1&2&-1\\-c\tau&-1&2\end{pmatrix}.
+\]
+This is the ``Barbot component'' of \cite{LLS26}. We have $\det N^{(\tau)}=c\bigl(3+\sqrt5-\tau-\tau^{-1}\bigr)$. At the zero $\tau_0=5.0375\ldots$ of the determinant with $\tau_0>1$ the representation is reducible, and the restriction of its semisimplification to the subgroup of index two of orientation-preserving elements is $j\oplus1$, with $j$ Fuchsian. By \cite[Theorem~1.1]{LLS26}, for $\tau>1$ the representation $\sigma^{(\tau)}$ is Borel Anosov if and only if $\tau>\tau_{\mathrm{crit}}$, where $\tau_{\mathrm{crit}}=4.6512\ldots$ is the value of $\tau$ in $(1,\tau_0)$ at which the characteristic polynomial $x^3-c(\tau-1)x^2+c(1-\tau^{-1})x+1$ of $-\sigma^{(\tau)}(s_1s_2s_3)$ has a double root. For $\tau=1$ the image is finite.
+
+Let $\widehat\Gamma^+$ be the subgroup of orientation-preserving elements of $\widehat\Gamma$, and let $\Gamma<\widehat\Gamma^+$ be a torsion-free subgroup of finite index that is normal in $\widehat\Gamma$. Let $v$ span the kernel of $N^{(\tau_0)}$, and write $\sigma^{(\tau)}$ in blocks with respect to a basis whose last vector is $v$. Since $s_iv=-v+(N^{(\tau)}_iv)e_i$, the upper right block of $\sigma^{(\tau)}(\gamma)$ is $O(|\tau-\tau_0|)$, and the lower left block is $O(1)$. After conjugation by $\diag(1,1,t)$, with $t=|\tau-\tau_0|^{1/2}$, both blocks are of order $t$. So on each side of $\tau_0$ the restrictions of $\sigma^{(\tau)}$ to $\Gamma$ form a path as in Theorem~\ref{thm:variation}, with forms $f_\pm,h_\pm$, and $f_-=-f_+$, $h_-=h_+$. Let $w$ span the left kernel of $N^{(\tau_0)}$, and let $N'$ be the derivative of $N^{(\tau)}$ at $\tau_0$. The class of $U_{f_+}$ is zero if and only if $N'v$ is in the image of $N^{(\tau_0)}$, that is, if $w^{T}N'v=0$. As $N^{(\tau_0)}$ has rank two, $w^{T}N'v$ is a non-zero multiple of the derivative of $\det N^{(\tau)}$ at the simple zero $\tau_0$, so $f_+\ne0$. If $h_+=0$, then $\Gamma$ has an invariant plane $P$ at $\tau_0$ that is complementary to $\R v$; it is unique, and hence invariant under $\widehat\Gamma$. Since $s_ix+x=(N_ix)e_i$, for each $i$ either $e_i\in P$ or $N_i$ vanishes on $P$. No entry of $N^{(\tau_0)}$ is zero, so if one $e_i$ is in $P$, then all are, which is impossible; and $N^{(\tau_0)}$ does not vanish on $P$, because it has rank two. So $h_+\ne0$. The forms are invariant under $\widehat\Gamma^+$. This group is generated by $x=s_1s_2$ and $y=s_2s_3$ with the relations $x^3=y^3=(xy)^5=1$, and $x$, $y$, $xy$ have no non-zero fixed vectors in $\R^2$. So a cocycle can take arbitrary values on $x$ and $y$, $\dim_\R H^1(\widehat\Gamma^+,\R^2)=4-2=2$, and the space of invariant forms of weight $3$ is one-dimensional over $\C$. Since $\Rea\langle f_+,h_+\rangle=0$, it follows that $h_+=i\mu f_+$ with $\mu\in\R\smallsetminus\{0\}$ and $h_-=-i\mu f_-$. Hence $\delta_\rho-1$ changes its sign at $\tau_0$. Table~\ref{tab:335} shows that the non-tempered side is $\tau<\tau_0$. It contains the values of $\beta(\tau)=\int(\lambda_1-\lambda_3)\,dm$, that is, the difference of the first and the last Lyapunov exponent of the flat bundle of $\sigma^{(\tau)}$ over the geodesic flow with respect to the Liouville measure. They were computed by simulating random geodesics. By Proposition~\ref{prop:exponent}(a), whose proof works for every Borel Anosov representation of $\Gamma$, $\delta_\rho\ge1/\beta(\tau)$ for $\tau>\tau_{\mathrm{crit}}$. At $\tau_{\mathrm{crit}}$ the representation is not Anosov. But $\beta$ is upper semicontinuous, since by the subadditive ergodic theorem it is an infimum of continuous functions of $\tau$; so $1/\beta(\tau_{\mathrm{crit}})$ is a lower bound for $\liminf\delta_\rho$ as $\tau\downarrow\tau_{\mathrm{crit}}$.
+
+The last row of the table contains estimates of $\delta_\rho$ that come directly from its definition and do not use Lyapunov exponents. We enumerated the $109\,880\,381$ elements $\gamma\in\widehat\Gamma$ that move a base point $x_0$ of $\hyp$ by less than $16.5$, and looked for the exponent $s$ for which the sums of $e^{-s\rho(\kappa(\sigma^{(\tau)}(\gamma)))}$ over the elements with $n\le d(x_0,\gamma x_0)<n+1$ neither grow nor decay in $n$. The same sums for $\tau_0$ grow like $e^{(1-s)n}$, and we used this to correct for the finite range of $n$. For different ranges of $n$ between $6$ and $15$ the results differ by at most $0.0005$, and by at most $0.0011$ for $\tau=\tau_{\mathrm{crit}}$. They agree with $1/\beta(\tau)$ near $\tau_0$ and are slightly larger away from it, as one expects from Proposition~\ref{prop:exponent}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\tau$ & $5.4239$ & $5.2307$ & $4.9989$ & $4.9410$ & $4.8444$ & $4.7478$ & $4.6513$\\
+\midrule
+$\beta(\tau)$ & $1.0907$ & $1.0466$ & $0.9903$ & $0.9755$ & $0.9503$ & $0.9240$ & $0.8967$\\
+$1/\beta(\tau)$ & $0.917$ & $0.955$ & $1.010$ & $1.025$ & $1.052$ & $1.082$ & $1.115$\\
+$\delta_\rho$ (count) & $0.918$ & $0.956$ & $1.010$ & $1.025$ & $1.053$ & $1.084$ & $1.119$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The $(3,3,5)$ triangle group: Monte Carlo values of $\beta(\tau)$, with standard errors of at most $0.0002$, and estimates of $\delta_\rho$ from a count of group elements. At $\tau_0=5.0375\ldots$ both $\beta$ and $\delta_\rho$ are $1$, and the last column corresponds to $\tau_{\mathrm{crit}}$.}\label{tab:335}
+\end{table}
+
+For the triangle groups $(5,5,5)$ and $(9,9,9)$ the same computation gives, at the critical parameter, the lower bounds $1.099$ and $1.079$ for $\delta_\rho$, in the same sense. As a test of the constant in Theorem~\ref{thm:variation} we also computed the second variation numerically for the $(3,3,5)$ group, where $\|f\|\,\|h\|$ can be computed from the cup product. The result agrees with the theorem within the statistical error of $0.3$ per cent. Here the theorem gives the exact value $|\beta'(\tau_0)|=2\|f_+\|\,\|h_+\|=\frac5{2\pi}\bigl(18+6\sqrt5-2(1+\sqrt5)\sqrt{10+6\sqrt5}\,\bigr)^{1/2}=0.24837\ldots$ The programs are available at \url{https://github.com/DGallardoL/sl3-dimension-theory}.
+
+%==========================================================================================
+\section{Other groups of type \texorpdfstring{$A_2$}{A2}, and questions}\label{sec:A2}
+
+Let $\K,d,G_\K$ be as in Section~\ref{subsec:A2}, and identify $\fa^+$ with $\{v\in\R^3:v_1\ge v_2\ge v_3,\ \sum v_i=0\}$, so that $\rho(v)=d(v_1-v_3)$. Put $v_0=(1,0,-1)$.
+
+\begin{proposition}\label{prop:A2}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\Gamma$ be a uniform lattice in the block subgroup $\SL(2,\K)<G_\K$. Then $\Gamma$ is Borel Anosov in $G_\K$, $\psi_\Gamma(v_0)=\rho(v_0)$, and $\psi_\Gamma=-\infty$ outside $\R_{\ge0}v_0$.
+\item Let $\Gamma$ be a uniform lattice in $\SU(2,1)<\SL(3,\C)$, $\Sp(2,1)<\SL(3,\Hq)$ or $F_{4(-20)}<E_{6(-26)}$. Then $\Gamma$ is Borel Anosov in $G_\K$, $\psi_\Gamma=-\infty$ outside $\R_{\ge0}v_0$, and
+\[
+\psi_\Gamma(v_0)=\frac{3d-2}{2d}\,\rho(v_0),
+\]
+that is, $\psi_\Gamma(v_0)/\rho(v_0)=1,\ \frac54,\ \frac{11}8$ in the three cases.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $H$ be the subgroup of rank one that contains $\Gamma$. In (a), $\diag(e^{t/2},e^{-t/2})\in\SL(2,\K)$ has Cartan projection $\frac t2v_0$ in $G_\K$. In (b), $H$ contains the group $\SO(2,1)$ of real matrices, and a one-parameter group of hyperbolic elements $a_t$ with eigenvalues $e^t,1,e^{-t}$ and Cartan projection $tv_0$ is a Cartan subgroup of $H$. So the Cartan projection of $\gamma\in\Gamma$ in $G_\K$ is a multiple of $v_0$, up to a bounded error, and its norm is comparable to the word length of $\gamma$. Since $v_0$ is in the interior of $\fa^+$, $\Gamma$ is Borel Anosov. For the growth, the number of $\gamma\in\Gamma$ whose Cartan projection in $H$ is at most that of $a_t$ grows like $e^{2\rho_H(a_t)}$. In (a), $H$ acts on the real hyperbolic space of dimension $d+1$, $a_t$ is a translation of length $t$, and $2\rho_H(a_t)=dt=\rho(\frac t2v_0)$. In (b), the restricted roots of $H$ are $\alpha$ with multiplicity $d$ and $2\alpha$ with multiplicity $d-1$, where $\alpha(a_t)=t$; so $2\rho_H(a_t)=(d+2(d-1))t=(3d-2)t$, while $\rho(tv_0)=2dt$.
+\end{proof}
+
+So for $\K=\Hq$ and $\K=\Oc$ the conjecture fails already for groups that are not Zariski dense. The principle behind this is well known: if $\Gamma$ is a lattice in a reductive subgroup $H<G$ and $L^2(H\bk G)$ is not tempered, then $L^2(\Gamma\bk G)$ is not tempered; see \cite[Section~1.3]{Wol25} and the references there. These lattices are superrigid \cite{Cor92}, and cannot be deformed to Zariski dense groups. It is curious that Corlette's gap theorem \cite{Cor90} bounds the growth of a subgroup of infinite covolume in $\Sp(2,1)$ or $F_{4(-20)}$ by exactly $\rho$: the critical exponent of such a group, in the normalisation in which that of a lattice is $3d-2$, is at most $2d$.
+
+\begin{question}
+Does the conjecture of Kim, Minsky and Oh hold for $\SL(3,\C)$?
+\end{question}
+
+By Proposition~\ref{prop:A2} it would be sharp. The lattices of $\SL(2,\C)$ and $\SU(2,1)$ are locally rigid in $\SL(3,\C)$, up to the centraliser, by the vanishing theorems of Weil and Raghunathan \cite{Rag65}, so the method of this paper does not apply to them.
+
+\begin{question}
+Are there Zariski dense Borel Anosov subgroups of $\SL(3,\Hq)$ or $E_{6(-26)}$ that are not tempered?
+\end{question}
+
+\begin{question}
+What is the supremum of $\delta_\rho(\Gamma)$ over all Borel Anosov subgroups $\Gamma<\SL(3,\R)$?
+\end{question}
+
+By property (T) it is at most $\frac32$, and Table~\ref{tab:335} indicates that it is at least $1.11$. Fr\k{a}czyk and Oh \cite{FO26} asked whether the bound that comes from property (T) can be improved for Zariski dense subgroups of infinite covolume in $\SL(n,\R)$, $n\ge3$.
+
+\section*{Use of AI tools}
+The results of this paper were obtained with extensive use of AI. The statements, the proofs, the text and the programs were to a large extent produced by Anthropic's model Claude Opus~5.6, used through Claude Code, in work directed by the authors. The arguments were reviewed by separate instances of this model, which were asked to look for errors. At the time of posting, no human expert has refereed the arguments. The authors take full responsibility for the content.
+
+%==========================================================================================
+\begin{thebibliography}{GGKW17}
+
+\bibitem[Bar10]{Bar10}
+T.~Barbot, \emph{Three-dimensional Anosov flag manifolds}, Geom. Topol. \textbf{14} (2010), 153--191.
+
+\bibitem[BD25]{BD25}
+S.~Bronstein and C.~Davalo, \emph{Anosov deformations of Barbot representations}, preprint, arXiv:2502.09107, 2025.
+
+\bibitem[BPS19]{BPS19}
+J.~Bochi, R.~Potrie and A.~Sambarino, \emph{Anosov representations and dominated splittings}, J. Eur. Math. Soc. \textbf{21} (2019), 3343--3414.
+
+\bibitem[CHH88]{CHH88}
+M.~Cowling, U.~Haagerup and R.~Howe, \emph{Almost $L^2$ matrix coefficients}, J. Reine Angew. Math. \textbf{387} (1988), 97--110.
+
+\bibitem[Cor90]{Cor90}
+K.~Corlette, \emph{Hausdorff dimensions of limit sets I}, Invent. Math. \textbf{102} (1990), 521--541.
+
+\bibitem[Cor92]{Cor92}
+K.~Corlette, \emph{Archimedean superrigidity and hyperbolic geometry}, Ann. of Math. (2) \textbf{135} (1992), 165--182.
+
+\bibitem[CT20]{CT20}
+R.~Canary and K.~Tsouvalas, \emph{Topological restrictions on Anosov representations}, J. Topol. \textbf{13} (2020), 1497--1520.
+
+\bibitem[DD15]{DD15}
+B.~Deroin and R.~Dujardin, \emph{Lyapunov exponents for surface group representations}, Comm. Math. Phys. \textbf{340} (2015), 433--469.
+
+\bibitem[DFH26]{DFH26}
+S.~Dey, M.~Fr\k{a}czyk and S.~Hurtado, \emph{On some aspects of discrete groups acting ergodically on the boundary}, preprint, arXiv:2608.27274, 2026.
+
+\bibitem[EFLO24]{EFLO24}
+S.~Edwards, M.~Fr\k{a}czyk, M.~Lee and H.~Oh, \emph{Infinite volume and atoms at the bottom of the spectrum}, C. R. Math. Acad. Sci. Paris \textbf{362} (2024), 1873--1880.
+
+\bibitem[EO23]{EO23}
+S.~Edwards and H.~Oh, \emph{Temperedness of $L^2(\Gamma\backslash G)$ and positive eigenfunctions in higher rank}, Commun. Am. Math. Soc. \textbf{3} (2023), 744--778.
+
+\bibitem[Flag]{Flag}
+D.~Gallardo Loya and E.~Medina, \emph{Dimensions of stationary measures and limit sets on the flag variety of $\mathbb R^3$}, preprint, 2026, \url{https://github.com/DGallardoL/sl3-dimension-theory}.
+
+\bibitem[FO26]{FO26}
+M.~Fr\k{a}czyk and H.~Oh, \emph{Zariski-dense non-tempered subgroups in higher rank of nearly optimal growth}, J. Reine Angew. Math. \textbf{835} (2026), 279--299.
+
+\bibitem[GGKW17]{GGKW17}
+F.~Gu\'eritaud, O.~Guichard, F.~Kassel and A.~Wienhard, \emph{Anosov representations and proper actions}, Geom. Topol. \textbf{21} (2017), 485--584.
+
+\bibitem[GM88]{GM88}
+W.~M.~Goldman and J.~J.~Millson, \emph{The deformation theory of representations of fundamental groups of compact K\"ahler manifolds}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{67} (1988), 43--96.
+
+\bibitem[GW12]{GW12}
+O.~Guichard and A.~Wienhard, \emph{Anosov representations: domains of discontinuity and applications}, Invent. Math. \textbf{190} (2012), 357--438.
+
+\bibitem[KLP17]{KLP17}
+M.~Kapovich, B.~Leeb and J.~Porti, \emph{Anosov subgroups: dynamical and geometric characterizations}, Eur. J. Math. \textbf{3} (2017), 808--898.
+
+\bibitem[KMO24]{KMO24}
+D.~M.~Kim, Y.~N.~Minsky and H.~Oh, \emph{Tent property of the growth indicator functions and applications}, Geom. Dedicata \textbf{218} (2024), Paper No.~14.
+
+\bibitem[Lab06]{Lab06}
+F.~Labourie, \emph{Anosov flows, surface groups and curves in projective space}, Invent. Math. \textbf{165} (2006), 51--114.
+
+\bibitem[LLS26]{LLS26}
+G.-S.~Lee, J.~Lee and F.~Stecker, \emph{Anosov triangle reflection groups in $\mathrm{SL}(3,\mathbb R)$}, J. Differential Geom. \textbf{132} (2026), 203--253.
+
+\bibitem[LPX]{LPX}
+J.~Li, W.~Pan and D.~Xu, \emph{On the dimension of limit sets on $\mathbb P(\mathbb R^3)$ via stationary measures: the theory and applications}, preprint, arXiv:2311.10265, 2023.
+
+\bibitem[LWW]{LWW}
+C.~Lutsko, T.~Weich and L.~L.~Wolf, \emph{Polyhedral bounds on the joint spectrum and temperedness of locally symmetric spaces}, Duke Math. J. \textbf{175} (2026), no.~16, 3025--3067. arXiv:2402.02530.
+
+\bibitem[Oh02]{Oh02}
+H.~Oh, \emph{Uniform pointwise bounds for matrix coefficients of unitary representations and applications to Kazhdan constants}, Duke Math. J. \textbf{113} (2002), 133--192.
+
+\bibitem[Por25]{Por25}
+J.~Porti, \emph{Deforming reducible representations of surface and $2$-orbifold groups}, Geom. Dedicata \textbf{219} (2025), Paper No.~54.
+
+\bibitem[PS17]{PS17}
+R.~Potrie and A.~Sambarino, \emph{Eigenvalues and entropy of a Hitchin representation}, Invent. Math. \textbf{209} (2017), 885--925.
+
+\bibitem[Qui02]{Qui02}
+J.-F.~Quint, \emph{Divergence exponentielle des sous-groupes discrets en rang sup\'erieur}, Comment. Math. Helv. \textbf{77} (2002), 563--608.
+
+\bibitem[Qui03]{Qui03}
+J.-F.~Quint, \emph{Propri\'et\'e de Kazhdan et sous-groupes discrets de covolume infini}, Travaux math\'ematiques \textbf{14} (2003), 143--151.
+
+\bibitem[Rag65]{Rag65}
+M.~S.~Raghunathan, \emph{On the first cohomology of discrete subgroups of semisimple Lie groups}, Amer. J. Math. \textbf{87} (1965), 103--139.
+
+\bibitem[Sul79]{Sul79}
+D.~Sullivan, \emph{The density at infinity of a discrete group of hyperbolic motions}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{50} (1979), 171--202.
+
+\bibitem[Sul84]{Sul84}
+D.~Sullivan, \emph{Entropy, Hausdorff measures old and new, and limit sets of geometrically finite Kleinian groups}, Acta Math. \textbf{153} (1984), 259--277.
+
+\bibitem[Sul87]{Sul87}
+D.~Sullivan, \emph{Related aspects of positivity in Riemannian geometry}, J. Differential Geom. \textbf{25} (1987), 327--351.
+
+\bibitem[Wal92]{Wal92}
+P.~Walters, \emph{Differentiability properties of the pressure of a continuous transformation on a compact metric space}, J. London Math. Soc. (2) \textbf{46} (1992), 471--481.
+
+\bibitem[Wol25]{Wol25}
+L.~L.~Wolf, \emph{The limit cone and bounds on the growth indicator function}, preprint, arXiv:2511.06996, 2025.
+
+\bibitem[WZ24]{WZ24}
+L.~L.~Wolf and H.-W.~Zhang, \emph{$L^2$-spectrum, growth indicator function and critical exponent on locally symmetric spaces}, Proc. Amer. Math. Soc. \textbf{152} (2024), 5445--5453.
+
+\bibitem[YZ26]{YZ26}
+Z.~Yao and J.~Zhang, \emph{Non-Hitchin Borel Anosov representations from surface groups to $\mathrm{SL}_{3k}\mathbb R$}, preprint, arXiv:2609.12809, 2026.
+
+\end{thebibliography}
+
+\end{document}

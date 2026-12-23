@@ -1,0 +1,11 @@
+$ python3 box_entropy_check.py
+N = 4000000 samples (after burn-in 1000)
+k=3->4: H =   3.039 ->   4.093, slope = 1.521;  binned ambiguity H(Y0|[b0]) = 0.0102
+k=4->5: H =   4.093 ->   5.213, slope = 1.616;  binned ambiguity H(Y0|[b0]) = 0.0007
+k=5->6: H =   5.213 ->   6.264, slope = 1.516;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=6->7: H =   6.264 ->   7.338, slope = 1.550;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=7->8: H =   7.338 ->   8.421, slope = 1.562;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=8->9: H =   8.421 ->   9.491, slope = 1.544;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=9->10: H =   9.491 ->  10.564, slope = 1.547;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=10->11: H =  10.564 ->  11.629, slope = 1.537;  binned ambiguity H(Y0|[b0]) = 0.0000
+k=11->12: H =  11.629 ->  12.663, slope = 1.492;  binned ambiguity H(Y0|[b0]) = 0.0000

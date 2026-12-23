@@ -1,0 +1,10 @@
+$ python3 second_variation.py
+  consistency at s2 P13: 5.1737e-42
+  consistency at s2 P13: 3.6752e-41
+  int for z1, z2: 0.057227353125633 0.756564323371649   same sign: True
+  2||f+|| ||h+|| = 0.24837401262519320553
+  consistency at s2 P13: 4.594e-42
+  consistency at s2 P13: 2.3665e-41
+  int for z1, z2: -0.0268817143266625 -1.61061802717328   same sign: True
+  2||f+|| ||h+|| = 0.24837401262519320553
+q1*q2 = 0.04329617369584497575448561  (closed form: second_variation_exact.py)
