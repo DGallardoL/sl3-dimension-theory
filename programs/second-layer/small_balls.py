@@ -94,8 +94,8 @@ if __name__ == '__main__':
     M = np.stack([np.diag(E[:, y]) @ P.T for y in range(E.shape[1])]); pyr, lo, side = pyramid(P, E, rng)
     keep = int(sys.argv[3]) if len(sys.argv) > 3 else 600; T = int(sys.argv[4]) if len(sys.argv) > 4 else 48
     S = list(filter_samples(P, E, rng, nx, 260, thin=1)); X = S[-1][0]; past = np.stack([y for _, y in S[::-1]], 1); rows = []
-    for n in (6, 9, 12, 15, 18, 21, 24):   # stops early if the time budget is used up
-        if time.time() - t0 > 45: break
+    for n in (6, 9, 12, 15, 18, 21, 24):   # stops early after ten minutes
+        if time.time() - t0 > 600: break
         W, Wt, lost = balls(M, pyr, lo, side, X, past, n, rng, min(2, ky), T=T, keep=keep); tot = W.sum(1); good = (tot > 0) & (Wt > 0)
         G = np.log2(tot[good] / Wt[good])
         p = W[good] / tot[good, None]; H = -(p * np.log(np.where(p > 0, p, 1))).sum(1); D = -np.log2(np.where(good, tot, 1))
@@ -104,7 +104,7 @@ if __name__ == '__main__':
         if len(rows) > 1:
             g = rows[-2][2] & good; d = (D[g] - rows[-2][1][g]) / (n - rows[-2][0]); s = f'slope {d.mean():.3f} +- {d.std()/math.sqrt(g.sum()):.3f}'
         print(f'  n={n:2d} D={D[good].mean():7.3f} {s:24s} G={G.mean():.3f} +- {G.std()/math.sqrt(len(G)):.3f}  A(n)={H.mean():.4f} +- {H.std()/math.sqrt(len(H)):.4f} nats  capped={lost:.2f} empty={1-good.mean():.3f}  {time.time()-t0:.0f}s', flush=True)
-    if len(rows) < 3: sys.exit('  time budget used up before three scales were done')
+    if len(rows) < 3: sys.exit('  stopped before three scales were done')
     g = rows[1][2] & rows[-1][2]; d = (rows[-1][1][g] - rows[1][1][g]) / (rows[-1][0] - rows[1][0])
     print(f'  slope of D from n={rows[1][0]} to n={rows[-1][0]}: {d.mean():.4f} +- {d.std()/math.sqrt(g.sum()):.4f} (predicted {min(2, ky):.4f});'
           f' slope of G: {(rows[-1][3]-rows[1][3])/(rows[-1][0]-rows[1][0]):.4f}')

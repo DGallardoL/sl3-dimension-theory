@@ -1,6 +1,6 @@
 # Programs
 
-`python3 run_all.py 4` runs everything with 4 processes in about 5 minutes and writes what the programs print to the two
+`python3 run_all.py 4` runs everything with 4 processes in less than 5 minutes and writes what the programs print to the two
 `output/` folders. The files that are there now come from such a run. The first line of each file is the command.
 
 Needed: Python 3 with numpy, sympy and mpmath; and gcc. The programs were written with Claude, like the papers.

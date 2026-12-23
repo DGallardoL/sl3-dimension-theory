@@ -1,7 +1,7 @@
 """Runs the programs of this folder and writes what they print to <folder>/output/<name>.txt.
 
 Usage:  python3 run_all.py [processes] [text]
-Only the jobs whose name contains the text are run. With 4 processes everything takes about 5 minutes.
+Only the jobs whose name contains the text are run. With 4 processes everything takes less than 5 minutes.
 Needs Python 3 with numpy, sympy and mpmath, and a C compiler (gcc).
 """
 import os
