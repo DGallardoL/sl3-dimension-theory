@@ -50,9 +50,9 @@ to countable support, with an exponential moment and a version of the separation
 ### 3. The flag variety
 
 For `ν` as above, the dimension of the stationary measure on the variety of full flags of `ℝ³` is equal to its Lyapunov
-dimension, as defined by Ledrappier and Lessa (Theorem 1.1). For every discrete, Zariski dense `Γ < SL₃(ℝ)`, the conical limit set in the flag variety has
-Hausdorff dimension equal to the Falconer dimension of `Γ` (Theorem 1.3). `L²(Γ\SL₃(ℝ))` is tempered if and only if this
-dimension is at most 2 (Theorem 1.4).
+dimension, as defined by Ledrappier and Lessa (Theorem 1.1). For every discrete, Zariski dense `Γ < SL₃(ℝ)`, the conical
+limit set in the flag variety has Hausdorff dimension equal to the Falconer dimension of `Γ` (Theorem 1.3), and
+`L²(Γ\SL₃(ℝ))` is tempered if and only if this dimension is at most 2 (Theorem 1.4).
 
 This paper uses results of paper 2 and of other preprints. They are listed in its introduction.
 
